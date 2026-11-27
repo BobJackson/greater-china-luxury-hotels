@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大中华区顶奢与五星级酒店交互分布图鉴 · 五大国际集团 + 独立/本土顶奢</title>
+  <meta name="description" content="大中华区（中国大陆及港澳台）万豪、希尔顿、洲际、雅高、凯悦五大国际酒店集团，以及安缦、文华东方、四季、瑰丽、嘉佩乐、半岛、居舍、J酒店、璞丽、松赞、柏联等独立与本土顶奢酒店交互式分布图鉴。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Cpath d='M16 5.5l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L16 19.3l-5.6 3.2 1.3-6.2L7 12l6.3-.7L16 5.5z' fill='%23eab308'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('gclh-theme');
+        var theme = (stored === 'light' || stored === 'dark')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-3.5">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] mb-1">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] font-medium text-[var(--foreground)]">
+            中国大陆 · 香港 · 澳门 · 台湾
+          </span>
+          <span>数据核校至 2026 年 11 月 · 五大国际集团 + 独立国际顶奢 + 本土顶奢/隐奢</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] leading-snug">
+          大中华区顶奢与五星级酒店交互分布图鉴
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
+        <!-- Mobile Filter Toggle -->
+        <button id="mobileFilterToggle" type="button"
+          class="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+          <span>筛选条件</span>
+          <span id="mobileFilterBadge" class="hidden px-1.5 py-0.5 rounded-full text-xs bg-[var(--primary)] text-[var(--primary-foreground)]">0</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <!-- View Switcher -->
+          <div role="tablist" aria-label="视图切换"
+            class="inline-flex items-center p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium">
+            <button type="button" data-view="map" class="view-tab cursor-pointer px-2.5 sm:px-3 py-1.5 rounded-md inline-flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></svg>
+              <span>地图视图</span>
+            </button>
+            <button type="button" data-view="grid" class="view-tab cursor-pointer px-2.5 sm:px-3 py-1.5 rounded-md inline-flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span>卡片网格</span>
+            </button>
+            <button type="button" data-view="table" class="view-tab cursor-pointer px-2.5 sm:px-3 py-1.5 rounded-md inline-flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18M3 10h18M3 15h18M3 20h18"/></svg>
+              <span>对比表格</span>
+            </button>
+          </div>
+
+          <!-- Light / Dark Theme Toggle -->
+          <button id="themeToggleBtn" type="button" aria-label="切换明暗主题"
+            class="chip-btn inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]">
+            <svg data-icon="sun" class="hidden w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg data-icon="moon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span data-theme-label class="hidden sm:inline">深色</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Summary Strip -->
+    <section aria-label="统计概览" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs text-[var(--muted-foreground)]">符合条件酒店</div>
+          <div class="mt-0.5 flex items-baseline gap-1.5">
+            <span id="kpiTotal" class="text-xl font-semibold tabular-nums text-[var(--foreground)]">0</span>
+            <span id="kpiTotalSub" class="text-xs text-[var(--muted-foreground)]">/ 0 家</span>
+          </div>
+        </div>
+        <div id="kpiLuxuryTag" class="text-xs px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] tabular-nums">
+          超五星 0
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs text-[var(--muted-foreground)]">覆盖城市 / 目的地</div>
+          <div class="mt-0.5 flex items-baseline gap-1.5">
+            <span id="kpiCities" class="text-xl font-semibold tabular-nums text-[var(--foreground)]">0</span>
+            <span class="text-xs text-[var(--muted-foreground)]">城</span>
+          </div>
+        </div>
+        <div id="kpiRegionSub" class="text-xs text-right text-[var(--muted-foreground)] tabular-nums">
+          含港澳台
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs text-[var(--muted-foreground)]">平均基础房面积</div>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="kpiAvgArea" class="text-xl font-semibold tabular-nums text-[var(--foreground)]">0</span>
+            <span class="text-xs text-[var(--muted-foreground)]">㎡</span>
+          </div>
+        </div>
+        <div id="kpiOver50" class="text-xs px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] tabular-nums">
+          ≥50㎡: 0
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs text-[var(--muted-foreground)]">新开 / 近年焕新</div>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="kpiFresh" class="text-xl font-semibold tabular-nums text-[var(--foreground)]">0</span>
+            <span class="text-xs text-[var(--muted-foreground)]">家</span>
+          </div>
+        </div>
+        <div id="kpiFreshShare" class="text-xs px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)] font-medium tabular-nums">
+          0%
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Panel -->
+    <section id="filterPanel" aria-label="多维筛选面板"
+      class="hidden sm:block bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+
+      <!-- Row 1: Search, Region, Tier, Sort, Reset -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="relative flex-1 min-w-[210px]">
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="searchInput" type="search" placeholder="支持多词空格搜索（如：上海 洲际、文华东方、安缦、松赞、J酒店）"
+            class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <!-- Region Tabs -->
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" id="regionTabs">
+          <button type="button" data-region="all" class="region-btn chip-btn px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap">全部地区</button>
+          <button type="button" data-region="mainland" class="region-btn chip-btn px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap">中国大陆</button>
+          <button type="button" data-region="hk" class="region-btn chip-btn px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap">香港</button>
+          <button type="button" data-region="macau" class="region-btn chip-btn px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap">澳门</button>
+          <button type="button" data-region="taiwan" class="region-btn chip-btn px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap">台湾</button>
+        </div>
+
+        <!-- Tier Filter -->
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5" id="tierTabs">
+          <button type="button" data-tier="all" class="tier-btn chip-btn px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap">全部五星+</button>
+          <button type="button" data-tier="ultra" class="tier-btn chip-btn px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap font-medium">仅看顶奢 ★</button>
+          <button type="button" data-tier="luxury" class="tier-btn chip-btn px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap">顶奢 + 超五星</button>
+          <button type="button" data-tier="premium" class="tier-btn chip-btn px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap">标准国际五星</button>
+        </div>
+
+        <!-- Sort & Reset -->
+        <div class="flex items-center gap-2 ml-auto">
+          <select id="sortSelect" aria-label="排序方式"
+            class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+            <option value="newest">排序：最新开业 / 焕新优先</option>
+            <option value="area_desc">排序：基础房面积（大→小）</option>
+            <option value="tier">排序：顶奢 / 奢华档次优先</option>
+            <option value="city">排序：按城市 / 地区归类</option>
+          </select>
+          <button id="resetBtn" type="button"
+            class="cursor-pointer px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition whitespace-nowrap">
+            重置筛选
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Hotel Groups & Independent/Domestic Luxury Camps -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--card-border)]">
+        <span class="text-xs font-medium text-[var(--muted-foreground)] w-14 shrink-0">集团阵营</span>
+        <div id="groupChips" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
+      </div>
+
+      <!-- Row 3: Freshness (New / Renovated) & Room Area (>=50sqm etc.) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-[var(--card-border)]">
+        <!-- New / Renovated -->
+        <div class="lg:col-span-6 flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-medium text-[var(--muted-foreground)] w-14 shrink-0">新开焕新</span>
+          <div id="freshChips" class="flex flex-wrap items-center gap-1.5 flex-1">
+            <button type="button" data-fresh="all" class="fresh-btn chip-btn px-2.5 py-1 rounded-lg text-xs border">不限</button>
+            <button type="button" data-fresh="fresh" class="fresh-btn chip-btn px-2.5 py-1 rounded-lg text-xs border">新开 / 近年焕新</button>
+            <button type="button" data-fresh="new2426" class="fresh-btn chip-btn px-2.5 py-1 rounded-lg text-xs border">2024–2026 新开业</button>
+            <button type="button" data-fresh="new2123" class="fresh-btn chip-btn px-2.5 py-1 rounded-lg text-xs border">2021–2023 次新</button>
+            <button type="button" data-fresh="reno" class="fresh-btn chip-btn px-2.5 py-1 rounded-lg text-xs border">近期全面翻新</button>
+          </div>
+        </div>
+
+        <!-- Room Area Filter -->
+        <div class="lg:col-span-6 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-[var(--muted-foreground)] w-14 shrink-0">房间面积</span>
+          <div id="areaPresetChips" class="flex flex-wrap items-center gap-1">
+            <button type="button" data-area="0" class="area-btn chip-btn px-2 py-1 rounded-lg text-xs border">不限</button>
+            <button type="button" data-area="40" class="area-btn chip-btn px-2 py-1 rounded-lg text-xs border">≥40㎡</button>
+            <button type="button" data-area="45" class="area-btn chip-btn px-2 py-1 rounded-lg text-xs border">≥45㎡</button>
+            <button type="button" data-area="50" class="area-btn chip-btn px-2 py-1 rounded-lg text-xs border font-medium">≥50㎡</button>
+            <button type="button" data-area="60" class="area-btn chip-btn px-2 py-1 rounded-lg text-xs border">≥60㎡</button>
+            <button type="button" data-area="75" class="area-btn chip-btn px-2 py-1 rounded-lg text-xs border">≥75㎡</button>
+          </div>
+          <div class="flex items-center gap-2 flex-1 min-w-[140px]">
+            <input id="areaSlider" type="range" min="0" max="100" step="5" value="0" aria-label="基础房最小面积"
+              class="area-slider flex-1" />
+            <span id="areaReadout" class="text-xs font-mono tabular-nums font-medium text-[var(--foreground)] w-14 text-right shrink-0">不限</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Brands (Dynamically synced to selected groups & tier) -->
+      <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">核心品牌</span>
+            <span id="brandSelectionHint" class="text-xs text-[var(--muted-foreground)]">点击可多选品牌</span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+              <span>·</span>
+              <span class="inline-flex items-center gap-1"><span class="px-1 rounded border text-xs" style="border-color:var(--success);color:var(--success);">全量</span><span>大中华区在营全量</span></span>
+              <span class="inline-flex items-center gap-1"><span class="px-1 rounded border border-[var(--border)] text-xs text-[var(--muted-foreground)]">精选</span><span>代表旗舰（选中查看真实在营体量）</span></span>
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="clearBrandsBtn" type="button" class="hidden cursor-pointer text-xs text-[var(--link)] hover:underline">清除已选品牌</button>
+            <button id="toggleBrandsExpand" type="button" class="cursor-pointer text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">展开全部</button>
+          </div>
+        </div>
+        <div id="brandChips" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="brandScopeBanner" class="hidden px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+      </div>
+
+      <!-- Active Geographic Filter Pills (Province / City clicked from map) -->
+      <div id="activeGeoBar" class="hidden pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-[var(--muted-foreground)]">地图定位筛选：</span>
+        <div id="activeGeoTags" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Mobile Compact Quick Search Bar (shown only when filterPanel is collapsed on mobile) -->
+    <div id="mobileQuickBar" class="sm:hidden flex items-center gap-2">
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="mobileSearchInput" type="search" placeholder="搜索酒店、品牌或城市..."
+          class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+      </div>
+      <button id="mobileQuick50" type="button" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">≥50㎡</button>
+      <button id="mobileQuickFresh" type="button" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">新开焕新</button>
+    </div>
+
+    <!-- MAIN CONTENT STAGE -->
+    <main>
+      <!-- VIEW 1: MAP VIEW (Split: Interactive China SVG Map + Synced List) -->
+      <section id="viewMap" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+        <!-- Map Card -->
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+          <!-- Map Controls Bar -->
+          <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar" id="mapFocusBtns">
+              <button type="button" data-focus="all" class="focus-btn chip-btn px-2.5 py-1 rounded-md text-xs border whitespace-nowrap">全国全景</button>
+              <button type="button" data-focus="jjj" class="focus-btn chip-btn px-2.5 py-1 rounded-md text-xs border whitespace-nowrap">京津冀</button>
+              <button type="button" data-focus="yrd" class="focus-btn chip-btn px-2.5 py-1 rounded-md text-xs border whitespace-nowrap">长三角</button>
+              <button type="button" data-focus="gba" class="focus-btn chip-btn px-2.5 py-1 rounded-md text-xs border whitespace-nowrap">粤港澳大湾区</button>
+              <button type="button" data-focus="sw" class="focus-btn chip-btn px-2.5 py-1 rounded-md text-xs border whitespace-nowrap">成渝西南</button>
+              <button type="button" data-focus="hainan" class="focus-btn chip-btn px-2.5 py-1 rounded-md text-xs border whitespace-nowrap">海南度假</button>
+              <button type="button" data-focus="taiwan" class="focus-btn chip-btn px-2.5 py-1 rounded-md text-xs border whitespace-nowrap">台湾地区</button>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--content)] p-0.5 text-xs">
+                <button type="button" data-mode="cluster" class="map-mode-btn cursor-pointer px-2 py-0.5 rounded transition">城市气泡</button>
+                <button type="button" data-mode="pins" class="map-mode-btn cursor-pointer px-2 py-0.5 rounded transition">单店点位</button>
+              </div>
+              <div class="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--content)] text-xs">
+                <button id="zoomInBtn" type="button" title="放大" class="cursor-pointer px-2 py-1 hover:bg-[var(--card)] transition font-mono">+</button>
+                <button id="zoomOutBtn" type="button" title="缩小" class="cursor-pointer px-2 py-1 border-x border-[var(--border)] hover:bg-[var(--card)] transition font-mono">−</button>
+                <button id="zoomResetBtn" type="button" title="重置视野" class="cursor-pointer px-2 py-1 hover:bg-[var(--card)] transition">重置</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG Map Container -->
+          <div id="mapWrap" class="relative map-stage w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden">
+            <svg id="chinaSvg" viewBox="40 20 910 730" class="w-full h-full block" role="img" aria-label="大中华区顶奢及五星级酒店交互分布地图">
+              <g id="provincesLayer"></g>
+              <g id="labelsLayer" pointer-events="none"></g>
+              <g id="markersLayer"></g>
+            </svg>
+
+            <!-- South China Sea Inset -->
+            <div class="absolute right-2.5 bottom-2.5 w-[86px] sm:w-[98px] rounded-lg bg-[var(--card)] border border-[var(--border)] p-1.5 pointer-events-none shadow-sm">
+              <svg viewBox="0 0 80 86" class="w-full h-auto block">
+                <rect x="1" y="1" width="78" height="84" rx="4" fill="var(--content)" stroke="var(--border)" stroke-width="1"/>
+                <path d="M18,12 L26,10 L28,17 L21,20 Z" fill="var(--primary)" fill-opacity="0.22" stroke="var(--border)" stroke-width="0.8"/>
+                <path d="M58,6 L63,9 L61,19 L56,16 Z" fill="var(--primary)" fill-opacity="0.22" stroke="var(--border)" stroke-width="0.8"/>
+                <path d="M13,30 L12,40 M15,50 L18,60 M23,69 L30,76 M38,80 L48,80 M56,75 L63,67 M66,57 L68,47 M69,38 L68,28 M66,22 L64,17"
+                  fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="6 4"/>
+                <circle cx="34" cy="36" r="1.4" fill="var(--muted-foreground)"/>
+                <circle cx="48" cy="42" r="1.2" fill="var(--muted-foreground)"/>
+                <circle cx="41" cy="61" r="1.5" fill="var(--muted-foreground)"/>
+              </svg>
+              <div class="text-xs text-center text-[var(--muted-foreground)] leading-tight mt-1">南海诸岛</div>
+            </div>
+
+            <!-- Interactive Hint Overlay -->
+            <div class="absolute left-3 bottom-2.5 hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] pointer-events-none shadow-sm">
+              <span>滚轮缩放 · 拖拽平移 · 点击省份或气泡筛选</span>
+            </div>
+
+            <!-- Floating Map Tooltip -->
+            <div id="mapTooltip"
+              class="hidden absolute z-20 pointer-events-none max-w-[270px] rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-lg px-3 py-2 text-xs">
+            </div>
+          </div>
+
+          <!-- Map Legend Footer -->
+          <div class="px-3.5 py-2 border-t border-[var(--border)] bg-[var(--sidebar)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+            <div id="mapLegendGroups" class="flex flex-wrap items-center gap-x-3.5 gap-y-1"></div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1">
+                <span class="inline-block w-2.5 h-2.5 rounded-full border-2 border-[var(--warning)] bg-transparent"></span>
+                <span>顶奢旗舰</span>
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="inline-block w-2 h-2 rounded-full bg-[var(--success)]"></span>
+                <span>2024–2026新开 / 近年焕新</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Synchronized Hotel List -->
+        <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl flex flex-col overflow-hidden lg:max-h-[670px]">
+          <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
+            <div class="text-xs font-semibold text-[var(--foreground)]">
+              匹配酒店清单 <span id="sideListCount" class="font-mono font-normal text-[var(--muted-foreground)]">(0)</span>
+            </div>
+            <span id="sideListContext" class="text-xs text-[var(--muted-foreground)] truncate">大中华区</span>
+          </div>
+          <div id="sideHotelList" class="divide-y divide-[var(--card-border)] overflow-y-auto thin-scroll flex-1"></div>
+        </aside>
+      </section>
+
+      <!-- VIEW 2: CARD GRID VIEW -->
+      <section id="viewGrid" class="hidden space-y-3">
+        <div id="hotelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- VIEW 3: COMPARISON TABLE VIEW -->
+      <section id="viewTable" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="overflow-x-auto thin-scroll">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--sidebar)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)]" data-tsort="name">酒店名称</th>
+                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)]" data-tsort="group">集团</th>
+                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)]" data-tsort="brand">品牌</th>
+                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)]" data-tsort="tier">档次</th>
+                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)]" data-tsort="city">地区 / 城市</th>
+                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)] text-right" data-tsort="baseArea">基础房面积</th>
+                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)] text-right" data-tsort="rooms">客房数</th>
+                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)]" data-tsort="freshYear">开业 / 焕新</th>
+                <th class="py-2.5 px-3 font-medium min-w-[200px]">核心亮点</th>
+              </tr>
+            </thead>
+            <tbody id="hotelTableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl py-14 px-4 text-center space-y-2.5">
+        <div class="text-base font-medium text-[var(--foreground)]">当前筛选条件下暂无匹配酒店</div>
+        <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">
+          可尝试放宽房间面积下限（如从 ≥75㎡ 调整为 ≥50㎡）、取消单一品牌限制或重置地理范围。
+        </p>
+        <button id="emptyResetBtn" type="button"
+          class="cursor-pointer inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+          一键重置所有条件
+        </button>
+      </div>
+    </main>
+
+    <!-- Data Scope Footer -->
+    <footer class="pt-2 pb-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div>
+        收录口径（2026 年 11 月核校）：覆盖中国大陆 31 省市自治区及港澳台共 34 个省级行政区，涵盖五大国际集团 + 独立国际顶奢 + 中国本土顶奢/隐奢共 7 大阵营，已剔除停业与摘牌门店（如 2025.12 摘牌的北京颐和安缦、2024.06 停业的北京瑜舍、2026.04 撤牌的千岛湖洲际等）。品牌标签均明确区分「全量」（含安缦、文华东方、四季、瑰丽、嘉佩乐、半岛、居舍、卓美亚、虹夕诺雅、J酒店、URC璞系列、柏联、涵碧楼及五大集团 15 个稀缺奢华品牌共 28 个大中华区在营全量品牌）与「精选」（代表旗舰收录，点击可看实际体量）。
+      </div>
+      <div class="shrink-0">
+        房间面积指酒店标准基础房起跳面积（㎡），筹开未营业及纯服务式公寓暂不单列，具体以官网实时为准。
+      </div>
+    </footer>
+  </div>
+
+  <!-- Hotel Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div id="detailBadges" class="flex flex-wrap items-center gap-1.5 mb-1"></div>
+          <h2 id="detailTitle" class="text-base sm:text-lg font-semibold text-[var(--foreground)] leading-snug"></h2>
+          <p id="detailEn" class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate"></p>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="关闭详情"
+          class="cursor-pointer p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="detailBody" class="p-4 overflow-y-auto thin-scroll space-y-4 text-xs"></div>
+
+      <div class="px-4 py-3 border-t border-[var(--border)] bg-[var(--sidebar)] flex items-center justify-between gap-2">
+        <button id="detailLocateBtn" type="button"
+          class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>在地图上定位</span>
+        </button>
+        <button id="closeModalBtn2" type="button"
+          class="cursor-pointer px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+          关闭
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

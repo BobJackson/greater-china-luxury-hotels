@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="light"] {
+  --background: #f6f5f1;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --content: #f1f0ec;
+  --sidebar: #faf9f6;
+  --border: #dedbd3;
+  --card-border: #eae7e0;
+  --muted-foreground: #62646c;
+  --placeholder: #8a8c94;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --link: #2563eb;
+  --success: #15803d;
+  --warning: #b45309;
+
+  --chart-1: #2563eb; /* 万豪国际 */
+  --chart-2: #0891b2; /* 希尔顿 */
+  --chart-3: #ea580c; /* 洲际集团 */
+  --chart-4: #7c3aed; /* 雅高集团 */
+  --chart-5: #059669; /* 凯悦集团 */
+  --chart-6: #b47818; /* 独立国际顶奢 */
+  --chart-7: #be123c; /* 本土顶奢/隐奢 */
+}
+
+:root[data-theme="dark"] {
+  --background: #0f1115;
+  --foreground: #f4f4f5;
+  --card: #171a21;
+  --content: #1f232c;
+  --sidebar: #13161c;
+  --border: #2c3240;
+  --card-border: #232834;
+  --muted-foreground: #9ca3af;
+  --placeholder: #6b7280;
+  --primary: #eae6dc;
+  --primary-foreground: #121418;
+  --link: #60a5fa;
+  --success: #4ade80;
+  --warning: #f59e0b;
+
+  --chart-1: #60a5fa; /* 万豪国际 */
+  --chart-2: #22d3ee; /* 希尔顿 */
+  --chart-3: #fb923c; /* 洲际集团 */
+  --chart-4: #a78bfa; /* 雅高集团 */
+  --chart-5: #34d399; /* 凯悦集团 */
+  --chart-6: #eab308; /* 独立国际顶奢 */
+  --chart-7: #fb7185; /* 本土顶奢/隐奢 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+.chip-btn {
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+.chip-btn:active {
+  transform: scale(0.98);
+}
+
+.province-path {
+  transition: fill-opacity 160ms ease, stroke-width 160ms ease;
+  cursor: pointer;
+}
+.province-path:hover {
+  fill-opacity: 0.32 !important;
+}
+
+.marker-group {
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+.marker-group:hover .marker-ring {
+  stroke-opacity: 1;
+}
+
+input[type="range"].area-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--border);
+  outline: none;
+}
+input[type="range"].area-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: 2px solid var(--card);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+input[type="range"].area-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: 2px solid var(--card);
+  cursor: pointer;
+}
+
+.map-stage {
+  touch-action: none;
+  user-select: none;
+  background-color: var(--content);
+}
+
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(3px);
+}
