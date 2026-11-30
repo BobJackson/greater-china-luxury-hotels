@@ -9,6 +9,10 @@ const rootDir = path.resolve(__dirname, '..');
 
 const hotels = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/hotels.json'), 'utf8'));
 const provinces = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/provinces.json'), 'utf8'));
+const hotelImagesPath = path.join(rootDir, 'src/data/hotel-images.json');
+const hotelImages = fs.existsSync(hotelImagesPath)
+  ? JSON.parse(fs.readFileSync(hotelImagesPath, 'utf8'))
+  : {};
 
 const validGroups = new Set(Object.keys(GROUPS));
 const validTiers = new Set(Object.keys(TIER_META));
@@ -23,6 +27,8 @@ const byGroup = {};
 const byBrand = {};
 const byProvince = {};
 const cities = new Set();
+let coveredHotels = 0;
+let totalPhotos = 0;
 
 hotels.forEach((h, idx) => {
   const tag = `Row ${idx} (${h?.name || 'unknown'})`;
@@ -71,6 +77,29 @@ hotels.forEach((h, idx) => {
     errors.push(`${tag}: highlights too short`);
   }
 
+  // Validate hotel photo manifest & local asset existence
+  const media = hotelImages[String(h.id)];
+  if (!media || !media.cover || !Array.isArray(media.gallery) || media.gallery.length === 0) {
+    errors.push(`${tag}: missing cover/gallery entry in src/data/hotel-images.json`);
+  } else {
+    coveredHotels += 1;
+    totalPhotos += media.gallery.length;
+    const coverFile = path.join(rootDir, 'public', media.cover);
+    if (!fs.existsSync(coverFile) || fs.statSync(coverFile).size < 1024) {
+      errors.push(`${tag}: cover asset missing or invalid (${media.cover})`);
+    }
+    media.gallery.forEach((gItem, gi) => {
+      if (!gItem || typeof gItem.src !== 'string') {
+        errors.push(`${tag}: gallery[${gi}] missing src`);
+        return;
+      }
+      const f = path.join(rootDir, 'public', gItem.src);
+      if (!fs.existsSync(f) || fs.statSync(f).size < 1024) {
+        errors.push(`${tag}: gallery[${gi}] asset missing or invalid (${gItem.src})`);
+      }
+    });
+  }
+
   byGroup[h.group] = (byGroup[h.group] || 0) + 1;
   byBrand[h.brand] = (byBrand[h.brand] || 0) + 1;
   byProvince[h.province] = (byProvince[h.province] || 0) + 1;
@@ -95,5 +124,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `[validate-data] OK: ${hotels.length} hotels | ${Object.keys(byGroup).length} camps | ${Object.keys(byBrand).length} brands | ${Object.keys(byProvince).length} provinces | ${cities.size} cities`
+  `[validate-data] OK: ${hotels.length} hotels | ${Object.keys(byGroup).length} camps | ${Object.keys(byBrand).length} brands | ${Object.keys(byProvince).length} provinces | ${cities.size} cities | ${totalPhotos} photos (${coveredHotels}/${hotels.length} covered)`
 );
