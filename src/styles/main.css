@@ -144,3 +144,58 @@ input[type="range"].area-slider::-moz-range-thumb {
   background-color: rgba(0, 0, 0, 0.52);
   backdrop-filter: blur(3px);
 }
+
+.lightbox-backdrop {
+  background-color: rgba(8, 10, 14, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.hotel-photo-frame {
+  background-color: var(--content);
+  position: relative;
+  overflow: hidden;
+}
+
+.hotel-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hotel-card-cover-img {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hotel-item-trigger:hover .hotel-card-cover-img {
+  transform: scale(1.035);
+}
+
+.gallery-thumb {
+  transition: opacity 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.gallery-thumb[data-active="true"] {
+  opacity: 1;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1.5px var(--primary);
+}
+.gallery-thumb[data-active="false"] {
+  opacity: 0.62;
+  border-color: transparent;
+}
+.gallery-thumb[data-active="false"]:hover {
+  opacity: 0.92;
+}
+
+.lightbox-thumb[data-active="true"] {
+  opacity: 1;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+}
+.lightbox-thumb[data-active="false"] {
+  opacity: 0.5;
+  border-color: transparent;
+}
+.lightbox-thumb[data-active="false"]:hover {
+  opacity: 0.85;
+}
+

@@ -313,7 +313,7 @@
 
             <!-- Floating Map Tooltip -->
             <div id="mapTooltip"
-              class="hidden absolute z-20 pointer-events-none max-w-[270px] rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-lg px-3 py-2 text-xs">
+              class="hidden absolute z-20 pointer-events-none max-w-[288px] rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xl overflow-hidden text-xs">
             </div>
           </div>
 
@@ -398,7 +398,7 @@
 
   <!-- Hotel Detail Modal -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 border-b border-[var(--border)] flex items-start justify-between gap-3">
         <div class="min-w-0">
           <div id="detailBadges" class="flex flex-wrap items-center gap-1.5 mb-1"></div>
@@ -425,6 +425,36 @@
         </button>
       </div>
     </div>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div id="photoLightbox" class="hidden fixed inset-0 z-[60] lightbox-backdrop flex flex-col select-none" role="dialog" aria-modal="true" aria-label="高清图集灯箱">
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 text-white/90 shrink-0">
+      <div class="min-w-0">
+        <div id="lightboxTitle" class="text-sm font-medium truncate"></div>
+        <div id="lightboxMeta" class="text-xs text-white/65 mt-0.5 font-mono"></div>
+      </div>
+      <button id="lightboxCloseBtn" type="button" aria-label="退出全屏看图"
+        class="cursor-pointer p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition shrink-0">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="lightboxStage" class="relative flex-1 min-h-0 flex items-center justify-center px-3 sm:px-14 pb-2">
+      <button id="lightboxPrevBtn" type="button" aria-label="上一张"
+        class="cursor-pointer absolute left-2 sm:left-5 z-10 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 border border-white/15 text-white flex items-center justify-center transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <img id="lightboxImg" alt="" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl transition-opacity duration-200" />
+
+      <button id="lightboxNextBtn" type="button" aria-label="下一张"
+        class="cursor-pointer absolute right-2 sm:right-5 z-10 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 border border-white/15 text-white flex items-center justify-center transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div id="lightboxThumbs" class="px-4 py-3 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar shrink-0"></div>
   </div>
 
   <script type="module" src="/src/main.js"></script>

@@ -1,6 +1,7 @@
 import './styles/main.css';
 import PROVINCES from './data/provinces.json';
 import RAW_HOTELS from './data/hotels.json';
+import HOTEL_IMAGES from './data/hotel-images.json';
 import {
   GROUPS,
   TIER_META,
@@ -12,18 +13,38 @@ import {
 import { projectChina } from './lib/projection.js';
 import { initThemeToggle } from './lib/theme.js';
 
+const ASSET_BASE = import.meta.env.BASE_URL || './';
+function resolveAssetUrl(relPath) {
+  if (!relPath) return '';
+  if (/^https?:\/\//i.test(relPath)) return relPath;
+  return `${ASSET_BASE}${relPath.replace(/^\/+/, '')}`;
+}
+
 // =============================================================================
-// 1. HYDRATE HOTELS WITH PROJECTED MAP COORDINATES
+// 1. HYDRATE HOTELS WITH PROJECTED MAP COORDINATES & PHOTO GALLERIES
 // =============================================================================
 const HOTELS = RAW_HOTELS.map((h, idx) => {
+  const id = h.id ?? idx + 1;
   const [px, py] = projectChina(h.lon, h.lat);
   const freshYear = Math.max(h.openYear, h.renoYear || 0);
+  const media = HOTEL_IMAGES[String(id)];
+  const gallery = (media?.gallery || []).map((item, i) => ({
+    url: resolveAssetUrl(item.src),
+    src: item.src,
+    caption: item.caption || '',
+    w: item.w || 0,
+    h: item.h || 0,
+    index: i,
+  }));
+  const cover = media?.cover ? resolveAssetUrl(media.cover) : (gallery[0]?.url || '');
   return {
     ...h,
-    id: h.id ?? idx + 1,
+    id,
     px,
     py,
     freshYear,
+    cover,
+    gallery,
   };
 });
 
@@ -48,6 +69,9 @@ const state = {
   activeFocus: 'all',
   vb: { ...FOCUS_PRESETS.all.vb },
   selectedHotelId: null,
+  detailHotelId: null,
+  galleryIndex: 0,
+  lightboxOpen: false,
 };
 
 // =============================================================================
@@ -549,6 +573,17 @@ function renderBadgeHtml(h) {
   return out;
 }
 
+function renderFallbackThumb(h, compact = false) {
+  const g = GROUPS[h.group];
+  const label = esc(h.brand.slice(0, 6));
+  return `
+    <div class="w-full h-full flex flex-col items-center justify-center text-center px-2 select-none"
+      style="background:linear-gradient(135deg, var(--content) 0%, var(--sidebar) 100%);">
+      <span class="w-2.5 h-2.5 rounded-full mb-1" style="background:${g.color};"></span>
+      ${compact ? '' : `<span class="text-xs font-medium text-[var(--muted-foreground)] truncate max-w-full">${label}</span>`}
+    </div>`;
+}
+
 function renderSideList(sorted) {
   document.getElementById('sideListCount').textContent = `(${sorted.length})`;
   const ctx = state.city
@@ -565,26 +600,36 @@ function renderSideList(sorted) {
     const g = GROUPS[h.group];
     const st = getStatusBadge(h);
     const isSel = state.selectedHotelId === h.id;
+    const photoCount = h.gallery.length;
+    const thumbHtml = h.cover
+      ? `<div class="hotel-photo-frame w-[74px] h-[52px] rounded-lg border border-[var(--card-border)] shrink-0 mt-0.5">
+          <img src="${esc(h.cover)}" alt="${esc(h.name)}" loading="lazy" decoding="async" class="hotel-photo-img hotel-card-cover-img"
+            onerror="this.style.display='none'" />
+          ${photoCount > 1 ? `<span class="absolute right-1 bottom-1 px-1 py-px rounded bg-black/65 text-white text-[10px] font-mono leading-tight">${photoCount}图</span>` : ''}
+        </div>`
+      : `<div class="hotel-photo-frame w-[74px] h-[52px] rounded-lg border border-[var(--card-border)] shrink-0 mt-0.5">${renderFallbackThumb(h, true)}</div>`;
+
     return `
       <button type="button" data-hotel-id="${h.id}"
-        class="hotel-item-trigger cursor-pointer w-full text-left px-3.5 py-2.5 hover:bg-[var(--content)] transition flex items-start justify-between gap-2.5 ${isSel ? 'bg-[var(--content)]' : ''}">
+        class="hotel-item-trigger cursor-pointer w-full text-left px-3 py-2.5 hover:bg-[var(--content)] transition flex items-start gap-2.5 ${isSel ? 'bg-[var(--content)]' : ''}">
+        ${thumbHtml}
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-1.5 mb-0.5">
-            <span class="w-2 h-2 rounded-full shrink-0" style="background:${g.color};"></span>
-            <span class="text-xs font-medium text-[var(--foreground)] truncate">${esc(h.name)}</span>
+          <div class="flex items-center justify-between gap-1.5 mb-0.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${g.color};"></span>
+              <span class="text-xs font-medium text-[var(--foreground)] truncate">${esc(h.name)}</span>
+            </div>
+            <span class="text-[11px] px-1.5 py-px rounded border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">${h.tier === 'ultra' ? '顶奢' : (h.tier === 'luxury' ? '奢华' : '五星')}</span>
           </div>
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--muted-foreground)]">
-            <span>${esc(h.city)} · ${esc(h.district)}</span>
-            <span>·</span>
-            <span>${esc(h.brand)}</span>
+          <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[var(--muted-foreground)] truncate">
+            <span class="truncate">${esc(h.city)} · ${esc(h.brand)}</span>
           </div>
           <div class="mt-1 flex flex-wrap items-center gap-1.5">
             <span class="text-xs font-mono tabular-nums px-1.5 py-0.5 rounded bg-[var(--sidebar)] border border-[var(--card-border)] text-[var(--foreground)]">${h.baseArea}㎡起</span>
-            <span class="text-xs text-[var(--muted-foreground)]">${h.openYear}开${h.renoYear ? ` / ${h.renoYear}翻新` : ''}</span>
+            <span class="text-xs text-[var(--muted-foreground)]">${h.openYear}开${h.renoYear ? `/${String(h.renoYear).slice(2)}新` : ''}</span>
             ${st ? `<span class="text-xs font-medium" style="color:${st.kind === 'new' ? 'var(--success)' : 'var(--link)'};">${esc(st.text)}</span>` : ''}
           </div>
         </div>
-        <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] shrink-0 mt-0.5">${h.tier === 'ultra' ? '顶奢' : (h.tier === 'luxury' ? '奢华' : '五星')}</span>
       </button>`;
   }).join('');
 }
@@ -593,24 +638,46 @@ function renderGrid(sorted) {
   const grid = document.getElementById('hotelGrid');
   grid.innerHTML = sorted.map((h) => {
     const g = GROUPS[h.group];
+    const st = getStatusBadge(h);
+    const photoCount = h.gallery.length;
+    const coverHtml = h.cover
+      ? `<div class="hotel-photo-frame aspect-[16/10] w-full border-b border-[var(--card-border)]">
+          <img src="${esc(h.cover)}" alt="${esc(h.name)}" loading="lazy" decoding="async" class="hotel-photo-img hotel-card-cover-img"
+            onerror="this.style.display='none'" />
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/60 via-black/15 to-transparent"></div>
+          <div class="absolute left-2.5 top-2.5 flex items-center gap-1.5">
+            ${h.tier === 'ultra' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-black/65 text-amber-300 backdrop-blur-xs">顶奢 ★</span>` : ''}
+            ${st && st.kind === 'new' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-950/75 text-emerald-300 backdrop-blur-xs">${esc(st.text)}</span>` : ''}
+          </div>
+          ${photoCount > 0 ? `
+            <span class="absolute right-2.5 bottom-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 text-white text-[11px] font-mono backdrop-blur-xs">
+              <svg class="w-3 h-3 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg>
+              <span>${photoCount} 张实景</span>
+            </span>` : ''}
+        </div>`
+      : `<div class="hotel-photo-frame aspect-[16/10] w-full border-b border-[var(--card-border)]">${renderFallbackThumb(h)}</div>`;
+
     return `
       <article data-hotel-id="${h.id}"
-        class="hotel-item-trigger cursor-pointer bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-3.5 flex flex-col justify-between gap-3 transition">
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${renderBadgeHtml(h)}
-          </div>
-          <div>
-            <h3 class="text-sm font-semibold text-[var(--foreground)] leading-snug">${esc(h.name)}</h3>
-            <div class="text-xs text-[var(--muted-foreground)] mt-0.5 flex items-center justify-between gap-2">
-              <span class="truncate">${esc(h.province === h.city ? h.city : `${h.province} · ${h.city}`)} · ${esc(h.district)}</span>
-              <span class="shrink-0">${esc(g.short)}</span>
+        class="hotel-item-trigger cursor-pointer bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-xl overflow-hidden flex flex-col justify-between transition">
+        <div>
+          ${coverHtml}
+          <div class="p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${renderBadgeHtml(h)}
             </div>
+            <div>
+              <h3 class="text-sm font-semibold text-[var(--foreground)] leading-snug">${esc(h.name)}</h3>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 flex items-center justify-between gap-2">
+                <span class="truncate">${esc(h.province === h.city ? h.city : `${h.province} · ${h.city}`)} · ${esc(h.district)}</span>
+                <span class="shrink-0">${esc(g.short)}</span>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-2">${esc(h.highlights)}</p>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-2">${esc(h.highlights)}</p>
         </div>
 
-        <div class="pt-2.5 border-t border-[var(--card-border)] grid grid-cols-3 gap-2 text-xs">
+        <div class="mx-3.5 mb-3.5 pt-2.5 border-t border-[var(--card-border)] grid grid-cols-3 gap-2 text-xs">
           <div>
             <div class="text-[var(--muted-foreground)]">基础房面积</div>
             <div class="font-mono tabular-nums font-semibold text-[var(--foreground)] mt-0.5">${h.baseArea} ㎡起</div>
@@ -678,10 +745,150 @@ function renderTable(sorted) {
   }).join('');
 }
 
+function getActiveDetailHotel() {
+  if (!state.detailHotelId) return null;
+  return HOTELS.find((x) => x.id === state.detailHotelId) || null;
+}
+
+function preloadGalleryNeighbors(gallery, idx) {
+  if (!gallery || gallery.length <= 1) return;
+  const prev = gallery[(idx - 1 + gallery.length) % gallery.length];
+  const next = gallery[(idx + 1) % gallery.length];
+  [prev, next].forEach((item) => {
+    if (item?.url) {
+      const img = new Image();
+      img.src = item.url;
+    }
+  });
+}
+
+function renderDetailGalleryHtml(h) {
+  if (!h.gallery.length) return '';
+  const cur = h.gallery[0];
+  const multi = h.gallery.length > 1;
+  return `
+    <div id="detailGallery" class="space-y-2">
+      <div id="detailGalleryStage"
+        class="hotel-photo-frame group relative aspect-[16/10] w-full rounded-xl border border-[var(--border)] bg-zinc-950/90 cursor-zoom-in select-none">
+        <img id="detailGalleryImg" src="${esc(cur.url)}" alt="${esc(h.name)}" decoding="async"
+          class="hotel-photo-img transition-opacity duration-200" />
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+        ${multi ? `
+          <button id="galleryPrevBtn" type="button" aria-label="上一张图片"
+            class="cursor-pointer absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 border border-white/15 text-white flex items-center justify-center transition sm:opacity-85 sm:group-hover:opacity-100">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button id="galleryNextBtn" type="button" aria-label="下一张图片"
+            class="cursor-pointer absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 border border-white/15 text-white flex items-center justify-center transition sm:opacity-85 sm:group-hover:opacity-100">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>` : ''}
+
+        <div class="absolute right-2.5 top-2.5 z-10 flex items-center gap-1.5">
+          <span id="galleryCounter" class="px-2 py-0.5 rounded-md bg-black/65 text-white text-xs font-mono tabular-nums backdrop-blur-xs">1 / ${h.gallery.length}</span>
+          <button id="galleryFullscreenBtn" type="button" title="全屏看图"
+            class="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 hover:bg-black/85 text-white text-xs backdrop-blur-xs transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            <span class="hidden sm:inline">全屏</span>
+          </button>
+        </div>
+
+        <div class="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2 text-xs text-white/95">
+          <span id="galleryCaption" class="truncate font-medium">${esc(cur.caption ? `${cur.caption} · 实景参考` : `${h.name} · 实景参考`)}</span>
+          ${multi ? `<span class="hidden sm:inline text-[11px] text-white/70 shrink-0">← → 切换 · 点击全屏</span>` : `<span class="hidden sm:inline text-[11px] text-white/70 shrink-0">点击全屏查看</span>`}
+        </div>
+      </div>
+
+      ${multi ? `
+        <div id="detailGalleryThumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          ${h.gallery.map((item, i) => `
+            <button type="button" data-gallery-idx="${i}" data-active="${i === 0 ? 'true' : 'false'}"
+              aria-label="查看第 ${i + 1} 张图片"
+              class="gallery-thumb cursor-pointer relative w-[84px] sm:w-[96px] aspect-[16/10] rounded-lg overflow-hidden border-2 shrink-0 bg-[var(--content)]">
+              <img src="${esc(item.url)}" alt="${esc(h.name)} ${i + 1}" loading="lazy" decoding="async" class="hotel-photo-img" />
+              ${item.caption ? `<span class="pointer-events-none absolute inset-x-0 bottom-0 px-1 py-px bg-black/60 text-white text-[10px] truncate text-center">${esc(item.caption)}</span>` : ''}
+            </button>`).join('')}
+        </div>` : ''}
+    </div>`;
+}
+
+function setGalleryIndex(newIdx) {
+  const h = getActiveDetailHotel();
+  if (!h || !h.gallery.length) return;
+  const total = h.gallery.length;
+  const idx = ((newIdx % total) + total) % total;
+  state.galleryIndex = idx;
+  const item = h.gallery[idx];
+
+  const mainImg = document.getElementById('detailGalleryImg');
+  if (mainImg) {
+    mainImg.src = item.url;
+    mainImg.alt = `${h.name} ${item.caption || ''}`.trim();
+  }
+  const counter = document.getElementById('galleryCounter');
+  if (counter) counter.textContent = `${idx + 1} / ${total}`;
+  const caption = document.getElementById('galleryCaption');
+  if (caption) {
+    caption.textContent = item.caption ? `${item.caption} · 实景参考` : `${h.name} · 实景参考`;
+  }
+  document.querySelectorAll('#detailGalleryThumbs .gallery-thumb').forEach((btn) => {
+    const active = Number(btn.dataset.galleryIdx) === idx;
+    btn.dataset.active = active ? 'true' : 'false';
+    if (active) btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+  });
+
+  if (state.lightboxOpen) {
+    syncLightboxView();
+  }
+  preloadGalleryNeighbors(h.gallery, idx);
+}
+
+function syncLightboxView() {
+  const h = getActiveDetailHotel();
+  if (!h || !h.gallery.length) return;
+  const total = h.gallery.length;
+  const idx = Math.max(0, Math.min(total - 1, state.galleryIndex));
+  const item = h.gallery[idx];
+  document.getElementById('lightboxTitle').textContent = h.name;
+  document.getElementById('lightboxMeta').textContent = `${idx + 1} / ${total}${item.caption ? ` · ${item.caption}` : ''}`;
+  const img = document.getElementById('lightboxImg');
+  img.src = item.url;
+  img.alt = `${h.name} ${item.caption || ''}`.trim();
+
+  const showArrows = total > 1;
+  document.getElementById('lightboxPrevBtn').classList.toggle('hidden', !showArrows);
+  document.getElementById('lightboxNextBtn').classList.toggle('hidden', !showArrows);
+
+  const thumbs = document.getElementById('lightboxThumbs');
+  thumbs.innerHTML = showArrows
+    ? h.gallery.map((gItem, i) => `
+        <button type="button" data-lb-idx="${i}" data-active="${i === idx ? 'true' : 'false'}"
+          class="lightbox-thumb cursor-pointer w-[76px] aspect-[16/10] rounded-md overflow-hidden border-2 shrink-0 bg-zinc-900">
+          <img src="${esc(gItem.url)}" alt="${esc(h.name)} ${i + 1}" class="hotel-photo-img" />
+        </button>`).join('')
+    : '';
+}
+
+function openLightbox(idx) {
+  const h = getActiveDetailHotel();
+  if (!h || !h.gallery.length) return;
+  if (typeof idx === 'number') state.galleryIndex = idx;
+  state.lightboxOpen = true;
+  syncLightboxView();
+  document.getElementById('photoLightbox').classList.remove('hidden');
+}
+
+function closeLightbox() {
+  state.lightboxOpen = false;
+  document.getElementById('photoLightbox').classList.add('hidden');
+}
+
 function openHotelDetail(id) {
   const h = HOTELS.find((x) => x.id === id);
   if (!h) return;
   state.selectedHotelId = id;
+  state.detailHotelId = id;
+  state.galleryIndex = 0;
   const g = GROUPS[h.group];
   document.getElementById('detailBadges').innerHTML = renderBadgeHtml(h);
   document.getElementById('detailTitle').textContent = h.name;
@@ -693,6 +900,8 @@ function openHotelDetail(id) {
     .slice(0, 6);
 
   document.getElementById('detailBody').innerHTML = `
+    ${renderDetailGalleryHtml(h)}
+
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
       <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5">
         <div class="text-[var(--muted-foreground)]">基础房面积</div>
@@ -753,12 +962,16 @@ function openHotelDetail(id) {
       </div>` : ''}
   `;
 
+  document.getElementById('detailBody').scrollTop = 0;
   document.getElementById('detailLocateBtn').dataset.id = String(h.id);
   document.getElementById('detailModal').classList.remove('hidden');
+  preloadGalleryNeighbors(h.gallery, 0);
   if (state.view === 'map') renderMapMarkers(currentFiltered);
 }
 
 function closeHotelDetail() {
+  closeLightbox();
+  state.detailHotelId = null;
   document.getElementById('detailModal').classList.add('hidden');
 }
 
@@ -972,12 +1185,96 @@ function bindEvents() {
   document.getElementById('closeModalBtn').addEventListener('click', closeHotelDetail);
   document.getElementById('closeModalBtn2').addEventListener('click', closeHotelDetail);
   document.getElementById('detailModal').addEventListener('click', (e) => {
-    if (e.target.id === 'detailModal') closeHotelDetail();
+    if (e.target.id === 'detailModal') {
+      closeHotelDetail();
+      return;
+    }
+    if (e.target.closest('#galleryPrevBtn')) {
+      setGalleryIndex(state.galleryIndex - 1);
+      return;
+    }
+    if (e.target.closest('#galleryNextBtn')) {
+      setGalleryIndex(state.galleryIndex + 1);
+      return;
+    }
+    if (e.target.closest('#galleryFullscreenBtn')) {
+      openLightbox(state.galleryIndex);
+      return;
+    }
+    const thumb = e.target.closest('.gallery-thumb');
+    if (thumb) {
+      setGalleryIndex(Number(thumb.dataset.galleryIdx));
+      return;
+    }
+    if (e.target.closest('#detailGalleryStage')) {
+      openLightbox(state.galleryIndex);
+      return;
+    }
     const jump = e.target.closest('.jump-hotel-btn');
     if (jump) openHotelDetail(Number(jump.dataset.jumpHotel));
   });
+
+  // Lightbox controls
+  document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrevBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    setGalleryIndex(state.galleryIndex - 1);
+  });
+  document.getElementById('lightboxNextBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    setGalleryIndex(state.galleryIndex + 1);
+  });
+  document.getElementById('photoLightbox').addEventListener('click', (e) => {
+    const thumb = e.target.closest('.lightbox-thumb');
+    if (thumb) {
+      setGalleryIndex(Number(thumb.dataset.lbIdx));
+      return;
+    }
+    if (e.target.id === 'photoLightbox' || e.target.id === 'lightboxStage') {
+      closeLightbox();
+    }
+  });
+
+  // Touch swipe support for modal gallery and fullscreen lightbox
+  const bindSwipe = (containerEl, matchSelector) => {
+    let touchX = null;
+    let touchY = null;
+    containerEl.addEventListener('touchstart', (e) => {
+      if (matchSelector && !e.target.closest(matchSelector)) return;
+      if (e.touches.length !== 1) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    containerEl.addEventListener('touchend', (e) => {
+      if (touchX === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      touchY = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        setGalleryIndex(state.galleryIndex + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+  };
+  bindSwipe(document.getElementById('detailModal'), '#detailGalleryStage');
+  bindSwipe(document.getElementById('photoLightbox'), '#lightboxStage');
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeHotelDetail();
+    if (e.key === 'Escape') {
+      if (state.lightboxOpen) closeLightbox();
+      else if (state.detailHotelId !== null) closeHotelDetail();
+      return;
+    }
+    if (state.detailHotelId === null) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setGalleryIndex(state.galleryIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setGalleryIndex(state.galleryIndex + 1);
+    }
   });
   document.getElementById('detailLocateBtn').addEventListener('click', (e) => {
     const id = Number(e.currentTarget.dataset.id);
@@ -1040,6 +1337,12 @@ function bindEvents() {
   let moved = false;
   let startPt = null;
   let startVb = null;
+  let lastTooltipKey = '';
+
+  function hideTooltip() {
+    lastTooltipKey = '';
+    tooltip.classList.add('hidden');
+  }
 
   function clientToSvg(cx, cy) {
     const rect = svg.getBoundingClientRect();
@@ -1051,8 +1354,8 @@ function bindEvents() {
 
   function positionTooltip(lx, ly, rect) {
     tooltip.classList.remove('hidden');
-    const tw = tooltip.offsetWidth || 220;
-    const th = tooltip.offsetHeight || 72;
+    const tw = tooltip.offsetWidth || 240;
+    const th = tooltip.offsetHeight || 90;
     const left = lx + 14 + tw > rect.width ? Math.max(8, lx - tw - 14) : lx + 14;
     const top = ly + 14 + th > rect.height ? Math.max(8, ly - th - 14) : ly + 14;
     tooltip.style.left = `${left}px`;
@@ -1100,7 +1403,7 @@ function bindEvents() {
           w: startVb.w,
           h: startVb.h,
         });
-        tooltip.classList.add('hidden');
+        hideTooltip();
         return;
       }
     }
@@ -1116,47 +1419,93 @@ function bindEvents() {
     if (pin) {
       const h = HOTELS.find((x) => x.id === Number(pin.dataset.id));
       if (h) {
-        const g = GROUPS[h.group];
-        const st = getStatusBadge(h);
-        tooltip.innerHTML = `
-          <div class="flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
-            <span class="w-2 h-2 rounded-full shrink-0" style="background:${g.color};"></span>
-            <span>${esc(h.name)}</span>
-          </div>
-          <div class="text-[var(--muted-foreground)] mt-0.5">${esc(g.short)} · ${esc(h.brand)} · ${TIER_META[h.tier].label}</div>
-          <div class="mt-1 flex items-center gap-2 font-mono text-[var(--foreground)]">
-            <span>${h.baseArea}㎡起</span>
-            <span>·</span>
-            <span>${h.openYear}开${h.renoYear ? `/${h.renoYear}翻新` : ''}</span>
-            ${st ? `<span style="color:${st.kind === 'new' ? 'var(--success)' : 'var(--link)'};">${esc(st.text)}</span>` : ''}
-          </div>
-          <div class="text-[var(--muted-foreground)] mt-1">点击查看完整档案</div>`;
+        const key = `pin:${h.id}`;
+        if (lastTooltipKey !== key) {
+          lastTooltipKey = key;
+          const g = GROUPS[h.group];
+          const st = getStatusBadge(h);
+          const photoCnt = h.gallery.length;
+          const coverBlock = h.cover
+            ? `<div class="hotel-photo-frame w-[264px] h-[136px] border-b border-[var(--card-border)]">
+                <img src="${esc(h.cover)}" alt="${esc(h.name)}" class="hotel-photo-img" onerror="this.parentElement.style.display='none'" />
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/55 to-transparent"></div>
+                ${photoCnt > 1 ? `<span class="absolute right-2 bottom-1.5 px-1.5 py-0.5 rounded bg-black/65 text-white text-[10px] font-mono">${photoCnt} 张实景</span>` : ''}
+              </div>`
+            : '';
+          tooltip.innerHTML = `
+            ${coverBlock}
+            <div class="px-3 py-2.5">
+              <div class="flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${g.color};"></span>
+                <span class="truncate">${esc(h.name)}</span>
+              </div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">${esc(g.short)} · ${esc(h.brand)} · ${TIER_META[h.tier].label}</div>
+              <div class="mt-1 flex items-center gap-2 font-mono text-[var(--foreground)]">
+                <span>${h.baseArea}㎡起</span>
+                <span>·</span>
+                <span>${h.openYear}开${h.renoYear ? `/${h.renoYear}翻新` : ''}</span>
+                ${st ? `<span style="color:${st.kind === 'new' ? 'var(--success)' : 'var(--link)'};">${esc(st.text)}</span>` : ''}
+              </div>
+              <div class="text-[var(--link)] mt-1">点击查看完整档案与多图相册</div>
+            </div>`;
+        }
         positionTooltip(lx, ly, rect);
         return;
       }
     } else if (cityMarker) {
       const cityName = cityMarker.dataset.city;
       const items = currentFiltered.filter((h) => h.city === cityName);
-      const freshCnt = items.filter(isHotelFresh).length;
-      const maxArea = Math.max(...items.map((x) => x.baseArea));
-      const topSample = items.slice(0, 3).map((x) => x.name).join('、');
-      tooltip.innerHTML = `
-        <div class="font-semibold text-[var(--foreground)]">${esc(cityName)} · ${items.length} 家匹配酒店</div>
-        <div class="text-[var(--muted-foreground)] mt-0.5">基础房最高 ${maxArea}㎡起${freshCnt ? ` · 含 ${freshCnt} 家新开/焕新` : ''}</div>
-        <div class="text-[var(--muted-foreground)] mt-1 leading-snug">${esc(topSample)}${items.length > 3 ? ' 等' : ''}</div>
-        <div class="mt-1 font-medium text-[var(--link)]">点击聚焦该城市并展开清单</div>`;
+      const key = `city:${cityName}:${items.length}`;
+      if (lastTooltipKey !== key) {
+        lastTooltipKey = key;
+        const freshCnt = items.filter(isHotelFresh).length;
+        const maxArea = Math.max(...items.map((x) => x.baseArea));
+        const topSample = items.slice(0, 3).map((x) => x.name).join('、');
+        const covers = items.filter((x) => x.cover).slice(0, 3);
+        let stripHtml = '';
+        if (covers.length === 1) {
+          stripHtml = `
+            <div class="hotel-photo-frame w-[264px] h-[112px] border-b border-[var(--card-border)]">
+              <img src="${esc(covers[0].cover)}" alt="${esc(covers[0].name)}" class="hotel-photo-img" />
+            </div>`;
+        } else if (covers.length === 2) {
+          stripHtml = `
+            <div class="grid grid-cols-2 gap-0.5 w-[264px] h-[88px] bg-[var(--card-border)] border-b border-[var(--card-border)]">
+              ${covers.map((c) => `<div class="hotel-photo-frame w-full h-full"><img src="${esc(c.cover)}" alt="${esc(c.name)}" class="hotel-photo-img" /></div>`).join('')}
+            </div>`;
+        } else if (covers.length >= 3) {
+          stripHtml = `
+            <div class="grid grid-cols-3 gap-0.5 w-[264px] h-[76px] bg-[var(--card-border)] border-b border-[var(--card-border)]">
+              ${covers.map((c) => `<div class="hotel-photo-frame w-full h-full"><img src="${esc(c.cover)}" alt="${esc(c.name)}" class="hotel-photo-img" /></div>`).join('')}
+            </div>`;
+        }
+        tooltip.innerHTML = `
+          ${stripHtml}
+          <div class="px-3 py-2.5">
+            <div class="font-semibold text-[var(--foreground)]">${esc(cityName)} · ${items.length} 家匹配酒店</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">基础房最高 ${maxArea}㎡起${freshCnt ? ` · 含 ${freshCnt} 家新开/焕新` : ''}</div>
+            <div class="text-[var(--muted-foreground)] mt-1 leading-snug">${esc(topSample)}${items.length > 3 ? ' 等' : ''}</div>
+            <div class="mt-1 font-medium text-[var(--link)]">点击聚焦该城市并展开清单</div>
+          </div>`;
+      }
       positionTooltip(lx, ly, rect);
       return;
     } else if (prov) {
       const pName = prov.dataset.prov;
       const cnt = filterHotels({ ignoreGeo: true }).filter((h) => h.province === pName).length;
-      tooltip.innerHTML = `
-        <div class="font-semibold text-[var(--foreground)]">${esc(pName)}</div>
-        <div class="text-[var(--muted-foreground)] mt-0.5">${cnt > 0 ? `当前条件下命中 ${cnt} 家酒店 · 点击筛选` : '当前条件下暂无命中酒店'}</div>`;
+      const key = `prov:${pName}:${cnt}`;
+      if (lastTooltipKey !== key) {
+        lastTooltipKey = key;
+        tooltip.innerHTML = `
+          <div class="px-3 py-2">
+            <div class="font-semibold text-[var(--foreground)]">${esc(pName)}</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${cnt > 0 ? `当前条件下命中 ${cnt} 家酒店 · 点击筛选` : '当前条件下暂无命中酒店'}</div>
+          </div>`;
+      }
       positionTooltip(lx, ly, rect);
       return;
     }
-    tooltip.classList.add('hidden');
+    hideTooltip();
   });
 
   svg.addEventListener('pointerup', (e) => {
@@ -1204,7 +1553,7 @@ function bindEvents() {
   });
 
   svg.addEventListener('pointerleave', () => {
-    tooltip.classList.add('hidden');
+    hideTooltip();
   });
 }
 
