@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "大中华区顶奢与五星级酒店交互分布图鉴（中国大陆及港澳台 · 7 大阵营 · 361 家核校物业）",
+  "description": "大中华区顶奢与五星级酒店交互分布图鉴（中国大陆及港澳台 · 7 大阵营 · 363 家核校物业）",
   "scripts": {
     "dev": "vite",
     "build": "npm run validate && vite build",
