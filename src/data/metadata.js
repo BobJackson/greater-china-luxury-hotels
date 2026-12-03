@@ -82,7 +82,7 @@ export const BRAND_SCOPE = {
   'W酒店':              { type: 'curated', marketTotal: '约10家',   note: '覆盖 10 家核心在营 W 酒店（含上海外滩、西安、成都、厦门、长沙、广州、苏州及港澳台）' },
   '君悦':               { type: 'curated', marketTotal: '约16家',   note: '覆盖 15 家核心在营君悦（含北上广深、杭蓉西肥沈连昆、三亚及港澳台）' },
   '费尔蒙':             { type: 'curated', marketTotal: '约9家',    note: '覆盖 8 家在营旗舰，并追踪 2026.12 百年文保焕新大连宾馆费尔蒙与 2027 上半年杭州西湖花港费尔蒙' },
-  '悦榕庄':             { type: 'curated', marketTotal: '约17家',   note: '覆盖 11 家核心在营悦榕庄（含 2026 峨眉山、2025 珠海凤凰湾、2024 苏州/东莞及沪澳杭丽等）' },
+  '悦榕庄':             { type: 'curated', marketTotal: '约17家',   note: '覆盖 12 家核心在营悦榕庄（含 2026 峨眉山、2025 珠海凤凰湾、2024 苏州狮山/阳澄湖双店与东莞及沪澳杭丽等）' },
   '洲至奢选':           { type: 'curated', marketTotal: '约10家',   note: '覆盖 7 家代表在营门店（含上海双店、香港双店、2026 重庆 TFT、广州香岚、杭州华夏之心）' },
   '凯悦臻选':           { type: 'curated', marketTotal: '约9家',    note: '覆盖 4 家代表在营门店，并追踪 2027 筹开上海天安千树与武汉风貌东湖 2 座地标凯悦臻选' },
   'SLH合作奢华':        { type: 'curated', marketTotal: '代表精选', note: '收录北京怡亨、上海素凯泰等希尔顿×SLH深度合作顶奢/奢华代表物业' },
