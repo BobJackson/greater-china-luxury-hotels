@@ -8358,5 +8358,25 @@
     "maxArea": 240,
     "rooms": 230,
     "highlights": "预计2026年底启幕，钓鱼台美高梅全新时尚奢华品牌美高梅美幻（Mirage）中国首店，毗邻深圳小梅沙美高梅酒店，约230间全海景客房主打滨海演艺社交与当代娱乐度假"
+  },
+  {
+    "id": 414,
+    "name": "阳澄湖悦榕庄",
+    "en": "Banyan Tree Yangcheng Lake",
+    "group": "accor",
+    "brand": "悦榕庄",
+    "tier": "ultra",
+    "region": "mainland",
+    "province": "江苏",
+    "city": "苏州",
+    "district": "相城区阳澄湖镇撑岸路1号（“美人腿”半岛东侧）",
+    "lon": 120.789,
+    "lat": 31.458,
+    "openYear": 2024,
+    "renoYear": null,
+    "baseArea": 66,
+    "maxArea": 116,
+    "rooms": 70,
+    "highlights": "2024年8月开业，坐落阳澄湖“美人腿”半岛东侧、三面环水，由B+H与YANG联袂以“湖光叠梦”理念打造，70间客房及别墅（66㎡起）全配露台私汤泡池，运河水系贯通全园，与阳澄湖悦柳酒店双品牌毗邻"
   }
 ]
