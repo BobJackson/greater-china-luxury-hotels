@@ -16,6 +16,8 @@
   --link: #2563eb;
   --success: #15803d;
   --warning: #b45309;
+  --upcoming: #0369a1;
+  --upcoming-soft: rgba(3, 105, 161, 0.10);
 
   --chart-1: #2563eb; /* 万豪国际 */
   --chart-2: #0891b2; /* 希尔顿 */
@@ -41,6 +43,8 @@
   --link: #60a5fa;
   --success: #4ade80;
   --warning: #f59e0b;
+  --upcoming: #38bdf8;
+  --upcoming-soft: rgba(56, 189, 248, 0.14);
 
   --chart-1: #60a5fa; /* 万豪国际 */
   --chart-2: #22d3ee; /* 希尔顿 */

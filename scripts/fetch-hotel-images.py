@@ -57,9 +57,9 @@ BAD_TITLE_WORDS = (
 
 GOOD_TITLE_WORDS = (
     "酒店", "度假", "套房", "客房", "大堂", "泳池", "外观", "建筑",
-    "实景", "实拍", "设计", "奢华", "开业", "启幕", "景观", "海景",
+    "实景", "实拍", "效果图", "设计", "奢华", "开业", "启幕", "景观", "海景",
     "江景", "湖景", "山景", "花园", "餐厅", "酒廊", "水疗", "别墅",
-    "hotel", "resort", "suite", "lobby", "pool", "exterior",
+    "hotel", "resort", "suite", "lobby", "pool", "exterior", "rendering",
 )
 
 SCENE_TAGS = [
@@ -467,21 +467,26 @@ def process_hotel(hotel: dict, searcher: RateLimitedSearcher, max_photos: int = 
             valid = [r for r in results if r is not None]
             pick_diverse(valid)
 
-    # Stage 1: Exact Chinese hotel name
-    raw1 = searcher.search_baidu(hotel["name"], count=24, pn=0)
+    is_upcoming = hotel.get("status") == "upcoming"
+
+    # Stage 1: Exact Chinese hotel name (with rendering boost for upcoming properties)
+    q1 = f"{hotel['name']} 效果图" if is_upcoming else hotel["name"]
+    raw1 = searcher.search_baidu(q1, count=24, pn=0)
     try_pool(extract_candidates(hotel, raw1), max_try=18)
 
     # Stage 2: Secondary architectural/room query if fewer than max_photos
     if len(accepted) < max_photos:
-        raw2 = searcher.search_baidu(f"{hotel['name']} 客房 泳池 建筑", count=18, pn=0)
-        try_pool(extract_candidates(hotel, raw2), max_try=14)
+        q2 = hotel["name"] if is_upcoming else f"{hotel['name']} 客房 泳池 建筑"
+        raw2 = searcher.search_baidu(q2, count=20, pn=0)
+        try_pool(extract_candidates(hotel, raw2), max_try=16)
 
     # Stage 3: Page 2 of primary query & hotel exterior/lobby query
     if len(accepted) < max_photos:
-        raw2b = searcher.search_baidu(hotel["name"], count=24, pn=24)
+        raw2b = searcher.search_baidu(q1, count=24, pn=24)
         try_pool(extract_candidates(hotel, raw2b), max_try=16)
     if len(accepted) < max_photos:
-        raw2c = searcher.search_baidu(f"{hotel['name']} 外观 大堂 酒店实景", count=18, pn=0)
+        q3 = f"{hotel['name']} 建筑 设计 室内" if is_upcoming else f"{hotel['name']} 外观 大堂 酒店实景"
+        raw2c = searcher.search_baidu(q3, count=18, pn=0)
         try_pool(extract_candidates(hotel, raw2c), max_try=14)
 
     # Stage 4: English hotel name if fewer than 3 photos
