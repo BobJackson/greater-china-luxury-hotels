@@ -19,14 +19,19 @@ const validTiers = new Set(Object.keys(TIER_META));
 const validRegions = new Set(Object.keys(REGION_LABELS));
 const validProvinces = new Set(provinces.map((p) => p.n));
 
+const validStatuses = new Set(['open', 'upcoming']);
+
 const errors = [];
 const seenIds = new Set();
 const seenCn = new Set();
 const seenEn = new Set();
 const byGroup = {};
 const byBrand = {};
+const openByBrand = {};
 const byProvince = {};
 const cities = new Set();
+let openCount = 0;
+let upcomingCount = 0;
 let coveredHotels = 0;
 let totalPhotos = 0;
 
@@ -50,6 +55,20 @@ hotels.forEach((h, idx) => {
   if (!validProvinces.has(h.province)) errors.push(`${tag}: province "${h.province}" not in provinces.json`);
   if (!h.city || typeof h.city !== 'string') errors.push(`${tag}: invalid city`);
   if (!h.district || typeof h.district !== 'string') errors.push(`${tag}: invalid district`);
+
+  const status = h.status || 'open';
+  if (!validStatuses.has(status)) errors.push(`${tag}: invalid status "${h.status}"`);
+  if (status === 'upcoming') {
+    upcomingCount += 1;
+    if (!h.expectedOpen || typeof h.expectedOpen !== 'string' || h.expectedOpen.trim().length < 2) {
+      errors.push(`${tag}: upcoming hotel missing expectedOpen`);
+    }
+    if (h.openYear < 2026 || h.openYear > 2027) {
+      errors.push(`${tag}: upcoming hotel openYear (${h.openYear}) outside 2026–2027`);
+    }
+  } else {
+    openCount += 1;
+  }
 
   if (typeof h.lon !== 'number' || h.lon < 73 || h.lon > 136) errors.push(`${tag}: lon out of range (${h.lon})`);
   if (typeof h.lat !== 'number' || h.lat < 18 || h.lat > 54) errors.push(`${tag}: lat out of range (${h.lat})`);
@@ -102,6 +121,9 @@ hotels.forEach((h, idx) => {
 
   byGroup[h.group] = (byGroup[h.group] || 0) + 1;
   byBrand[h.brand] = (byBrand[h.brand] || 0) + 1;
+  if (status !== 'upcoming') {
+    openByBrand[h.brand] = (openByBrand[h.brand] || 0) + 1;
+  }
   byProvince[h.province] = (byProvince[h.province] || 0) + 1;
   cities.add(h.city);
 });
@@ -110,9 +132,10 @@ for (const [brand, sc] of Object.entries(BRAND_SCOPE)) {
   const actual = byBrand[brand] || 0;
   if (actual === 0) errors.push(`BRAND_SCOPE "${brand}" has 0 properties in hotels.json`);
   if (sc.type === 'full') {
+    const openActual = openByBrand[brand] || 0;
     const expected = parseInt(String(sc.marketTotal), 10);
-    if (actual !== expected) {
-      errors.push(`Full brand "${brand}" mismatch: actual=${actual}, marketTotal=${sc.marketTotal}`);
+    if (openActual !== expected) {
+      errors.push(`Full brand "${brand}" open-count mismatch: openActual=${openActual}, marketTotal=${sc.marketTotal}`);
     }
   }
 }
@@ -124,5 +147,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `[validate-data] OK: ${hotels.length} hotels | ${Object.keys(byGroup).length} camps | ${Object.keys(byBrand).length} brands | ${Object.keys(byProvince).length} provinces | ${cities.size} cities | ${totalPhotos} photos (${coveredHotels}/${hotels.length} covered)`
+  `[validate-data] OK: ${hotels.length} hotels (${openCount} open + ${upcomingCount} upcoming) | ${Object.keys(byGroup).length} camps | ${Object.keys(byBrand).length} brands | ${Object.keys(byProvince).length} provinces | ${cities.size} cities | ${totalPhotos} photos (${coveredHotels}/${hotels.length} covered)`
 );

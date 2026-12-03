@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>大中华区顶奢与五星级酒店交互分布图鉴 · 五大国际集团 + 独立/本土顶奢</title>
-  <meta name="description" content="大中华区（中国大陆及港澳台）万豪、希尔顿、洲际、雅高、凯悦五大国际酒店集团，以及安缦、文华东方、四季、瑰丽、嘉佩乐、半岛、居舍、J酒店、璞丽、松赞、柏联等独立与本土顶奢酒店交互式分布图鉴。" />
+  <meta name="description" content="大中华区（中国大陆及港澳台）万豪、希尔顿、洲际、雅高、凯悦五大国际酒店集团，以及安缦、文华东方、四季、瑰丽、嘉佩乐、半岛、居舍、J酒店、璞丽、松赞、柏联等独立与本土顶奢酒店交互式分布图鉴，同步追踪 2026 年底及 2027 年即将开业五星与奢华新店。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Cpath d='M16 5.5l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L16 19.3l-5.6 3.2 1.3-6.2L7 12l6.3-.7L16 5.5z' fill='%23eab308'/%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -29,7 +29,7 @@
           <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] font-medium text-[var(--foreground)]">
             中国大陆 · 香港 · 澳门 · 台湾
           </span>
-          <span>数据核校至 2026 年 11 月 · 五大国际集团 + 独立国际顶奢 + 本土顶奢/隐奢</span>
+          <span>数据核校至 2026 年 12 月 · 五大国际集团 + 独立国际顶奢 + 本土顶奢/隐奢 · 含 2026年底–2027 即将开业追踪</span>
         </div>
         <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] leading-snug">
           大中华区顶奢与五星级酒店交互分布图鉴
@@ -116,15 +116,21 @@
       </div>
 
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-        <div>
-          <div class="text-xs text-[var(--muted-foreground)]">新开 / 近年焕新</div>
-          <div class="mt-0.5 flex items-baseline gap-1">
+        <div class="min-w-0">
+          <div id="kpiFreshLabel" class="text-xs text-[var(--muted-foreground)]">新开焕新 / 筹开</div>
+          <div class="mt-0.5 flex items-baseline gap-1.5">
             <span id="kpiFresh" class="text-xl font-semibold tabular-nums text-[var(--foreground)]">0</span>
-            <span class="text-xs text-[var(--muted-foreground)]">家</span>
+            <span id="kpiFreshUnit" class="text-xs text-[var(--muted-foreground)]">家</span>
           </div>
         </div>
-        <div id="kpiFreshShare" class="text-xs px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)] font-medium tabular-nums">
-          0%
+        <div class="flex flex-col items-end gap-1 shrink-0">
+          <div id="kpiFreshShare" class="text-xs px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)] font-medium tabular-nums">
+            0%
+          </div>
+          <div id="kpiUpcomingPill" class="hidden text-[11px] px-1.5 py-px rounded border font-medium tabular-nums"
+            style="color:var(--upcoming);border-color:var(--upcoming);background:var(--upcoming-soft);">
+            筹开 0
+          </div>
         </div>
       </div>
     </section>
@@ -137,7 +143,7 @@
       <div class="flex flex-wrap items-center gap-2.5">
         <div class="relative flex-1 min-w-[210px]">
           <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input id="searchInput" type="search" placeholder="支持多词空格搜索（如：上海 洲际、文华东方、安缦、松赞、J酒店）"
+          <input id="searchInput" type="search" placeholder="支持多词空格搜索（如：上海 洲际、文华东方、安缦、嘉佩乐、松赞）"
             class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
         </div>
 
@@ -163,6 +169,7 @@
           <select id="sortSelect" aria-label="排序方式"
             class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
             <option value="newest">排序：最新开业 / 焕新优先</option>
+            <option value="upcoming">排序：即将开业优先</option>
             <option value="area_desc">排序：基础房面积（大→小）</option>
             <option value="tier">排序：顶奢 / 奢华档次优先</option>
             <option value="city">排序：按城市 / 地区归类</option>
@@ -172,6 +179,30 @@
             重置筛选
           </button>
         </div>
+      </div>
+
+      <!-- Row 1.5: Opening Status (In-operation vs Upcoming 2026年底–2027) -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--card-border)]">
+        <span class="text-xs font-medium text-[var(--muted-foreground)] w-14 shrink-0">开业状态</span>
+        <div id="statusTabs" class="flex flex-wrap items-center gap-1.5 flex-1">
+          <button type="button" data-status="all" class="status-btn chip-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap">
+            <span>全部物业</span>
+            <span data-status-count="all" class="font-mono opacity-80">0</span>
+          </button>
+          <button type="button" data-status="open" class="status-btn chip-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span>
+            <span>仅看在营</span>
+            <span data-status-count="open" class="font-mono opacity-80">0</span>
+          </button>
+          <button type="button" data-status="upcoming" class="status-btn chip-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap font-medium">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:var(--upcoming);"></span>
+            <span>即将开业（2026年底–2027）</span>
+            <span data-status-count="upcoming" class="font-mono opacity-80">0</span>
+          </button>
+        </div>
+        <span class="hidden xl:inline text-xs text-[var(--muted-foreground)]">
+          同步追踪 2026 年底及 2027 年备受瞩目的五星与奢华旗舰新店
+        </span>
       </div>
 
       <!-- Row 2: Hotel Groups & Independent/Domestic Luxury Camps -->
@@ -242,14 +273,15 @@
     </section>
 
     <!-- Mobile Compact Quick Search Bar (shown only when filterPanel is collapsed on mobile) -->
-    <div id="mobileQuickBar" class="sm:hidden flex items-center gap-2">
-      <div class="relative flex-1">
-        <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+    <div id="mobileQuickBar" class="sm:hidden flex items-center gap-1.5">
+      <div class="relative flex-1 min-w-0">
+        <svg class="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
         <input id="mobileSearchInput" type="search" placeholder="搜索酒店、品牌或城市..."
-          class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+          class="w-full pl-8 pr-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
       </div>
-      <button id="mobileQuick50" type="button" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">≥50㎡</button>
-      <button id="mobileQuickFresh" type="button" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">新开焕新</button>
+      <button id="mobileQuickUpcoming" type="button" class="chip-btn px-2 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">即将开业</button>
+      <button id="mobileQuick50" type="button" class="chip-btn px-2 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">≥50㎡</button>
+      <button id="mobileQuickFresh" type="button" class="chip-btn px-2 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">新开焕新</button>
     </div>
 
     <!-- MAIN CONTENT STAGE -->
@@ -329,6 +361,10 @@
                 <span class="inline-block w-2 h-2 rounded-full bg-[var(--success)]"></span>
                 <span>2024–2026新开 / 近年焕新</span>
               </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-transparent" style="border: 1.5px dashed var(--upcoming);"></span>
+                <span>即将开业（2026年底–2027）</span>
+              </span>
             </div>
           </div>
         </div>
@@ -363,7 +399,7 @@
                 <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)]" data-tsort="city">地区 / 城市</th>
                 <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)] text-right" data-tsort="baseArea">基础房面积</th>
                 <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)] text-right" data-tsort="rooms">客房数</th>
-                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)]" data-tsort="freshYear">开业 / 焕新</th>
+                <th class="py-2.5 px-3 font-medium whitespace-nowrap cursor-pointer hover:text-[var(--foreground)]" data-tsort="freshYear">开业 / 筹开</th>
                 <th class="py-2.5 px-3 font-medium min-w-[200px]">核心亮点</th>
               </tr>
             </thead>
@@ -388,10 +424,10 @@
     <!-- Data Scope Footer -->
     <footer class="pt-2 pb-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
       <div>
-        收录口径（2026 年 11 月核校）：覆盖中国大陆 31 省市自治区及港澳台共 34 个省级行政区，涵盖五大国际集团 + 独立国际顶奢 + 中国本土顶奢/隐奢共 7 大阵营，已剔除停业与摘牌门店（如 2025.12 摘牌的北京颐和安缦、2024.06 停业的北京瑜舍、2026.04 撤牌的千岛湖洲际等）。品牌标签均明确区分「全量」（含安缦、文华东方、四季、瑰丽、嘉佩乐、半岛、居舍、卓美亚、虹夕诺雅、J酒店、URC璞系列、柏联、涵碧楼及五大集团 15 个稀缺奢华品牌共 28 个大中华区在营全量品牌）与「精选」（代表旗舰收录，点击可看实际体量）。
+        收录口径（2026 年 12 月核校）：覆盖中国大陆 31 省市自治区及港澳台共 34 个省级行政区，涵盖五大国际集团 + 独立国际顶奢 + 中国本土顶奢/隐奢共 7 大阵营，已剔除停业与摘牌门店（如 2025.12 摘牌的北京颐和安缦、2024.06 停业的北京瑜舍、2026.04 撤牌的千岛湖洲际等）。品牌「全量」与「精选」标签均对应大中华区在营门店统计（28 个稀缺/顶奢品牌在营全量收录）；另同步精选追踪 50 家 2026 年底及 2027 年即将开业五星与奢华旗舰项目。
       </div>
       <div class="shrink-0">
-        房间面积指酒店标准基础房起跳面积（㎡），筹开未营业及纯服务式公寓暂不单列，具体以官网实时为准。
+        房间面积指酒店标准基础房起跳面积（㎡），纯服务式公寓暂不单列；筹开项目开业时间与客房参数以酒店官方公告为准。
       </div>
     </footer>
   </div>

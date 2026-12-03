@@ -23,10 +23,33 @@ function resolveAssetUrl(relPath) {
 // =============================================================================
 // 1. HYDRATE HOTELS WITH PROJECTED MAP COORDINATES & PHOTO GALLERIES
 // =============================================================================
+function computeUpcomingChronoKey(openYear, expectedOpen) {
+  const s = String(expectedOpen || '');
+  const monthMatch = s.match(/(\d{4})年(\d{1,2})月/);
+  if (monthMatch) {
+    return Number(monthMatch[1]) * 100 + Number(monthMatch[2]);
+  }
+  const y = openYear || 2027;
+  if (s.includes('年初') || s.includes('Q1')) return y * 100 + 1.5;
+  if (s.includes('春季')) return y * 100 + 3.5;
+  if (s.includes('Q2')) return y * 100 + 5;
+  if (s.includes('上半年')) return y * 100 + 5.5;
+  if (s.includes('年中')) return y * 100 + 6.5;
+  if (s.includes('Q3')) return y * 100 + 8;
+  if (s.includes('下半年')) return y * 100 + 9.5;
+  if (s.includes('Q4')) return y * 100 + 11;
+  if (s.includes('年底')) return y * 100 + 12.2;
+  return y * 100 + 12.8;
+}
+
 const HOTELS = RAW_HOTELS.map((h, idx) => {
   const id = h.id ?? idx + 1;
   const [px, py] = projectChina(h.lon, h.lat);
+  const status = h.status === 'upcoming' ? 'upcoming' : 'open';
+  const isUpcoming = status === 'upcoming';
+  const expectedOpen = h.expectedOpen || '';
   const freshYear = Math.max(h.openYear, h.renoYear || 0);
+  const upcomingChrono = isUpcoming ? computeUpcomingChronoKey(h.openYear, expectedOpen) : 999999;
   const media = HOTEL_IMAGES[String(id)];
   const gallery = (media?.gallery || []).map((item, i) => ({
     url: resolveAssetUrl(item.src),
@@ -40,6 +63,10 @@ const HOTELS = RAW_HOTELS.map((h, idx) => {
   return {
     ...h,
     id,
+    status,
+    isUpcoming,
+    expectedOpen,
+    upcomingChrono,
     px,
     py,
     freshYear,
@@ -54,6 +81,7 @@ const HOTELS = RAW_HOTELS.map((h, idx) => {
 const state = {
   view: 'map',           // 'map' | 'grid' | 'table'
   search: '',
+  status: 'all',         // 'all' | 'open' | 'upcoming'
   region: 'all',         // 'all' | 'mainland' | 'hk' | 'macau' | 'taiwan'
   tier: 'all',           // 'all' | 'ultra' | 'luxury' | 'premium'
   groups: new Set(),     // empty = all 7 camps
@@ -62,7 +90,7 @@ const state = {
   minArea: 0,            // 0 = unlimited, or 30..100
   province: null,        // clicked province on map
   city: null,            // clicked city bubble on map
-  sort: 'newest',        // 'newest' | 'area_desc' | 'tier' | 'city'
+  sort: 'newest',        // 'newest' | 'upcoming' | 'area_desc' | 'tier' | 'city'
   tableSort: { key: 'freshYear', dir: 'desc' },
   brandsExpanded: false,
   mapMode: 'cluster',    // 'cluster' | 'pins'
@@ -85,11 +113,13 @@ const esc = (s) =>
     .replace(/"/g, '&quot;');
 
 function isHotelFresh(h) {
+  if (h.isUpcoming) return false;
   return h.openYear >= 2023 || (h.renoYear !== null && h.renoYear >= 2022);
 }
 
 function matchesFreshness(h, mode) {
   if (mode === 'all') return true;
+  if (h.isUpcoming) return false;
   if (mode === 'fresh') return isHotelFresh(h);
   if (mode === 'new2426') return h.openYear >= 2024;
   if (mode === 'new2123') return h.openYear >= 2021 && h.openYear <= 2023;
@@ -98,6 +128,9 @@ function matchesFreshness(h, mode) {
 }
 
 function getStatusBadge(h) {
+  if (h.isUpcoming) {
+    return { text: h.expectedOpen ? `预计 ${h.expectedOpen}` : '即将开业', kind: 'upcoming' };
+  }
   if (h.openYear >= 2024) return { text: `${h.openYear} 新开`, kind: 'new' };
   if (h.renoYear && h.renoYear >= 2022) return { text: `${h.renoYear} 翻新焕新`, kind: 'reno' };
   if (h.openYear >= 2021) return { text: `${h.openYear} 次新`, kind: 'subnew' };
@@ -105,9 +138,20 @@ function getStatusBadge(h) {
   return null;
 }
 
-function filterHotels({ ignoreGroups = false, ignoreBrands = false, ignoreGeo = false } = {}) {
+function getStatusColor(kind) {
+  if (kind === 'upcoming') return 'var(--upcoming)';
+  if (kind === 'new') return 'var(--success)';
+  if (kind === 'reno') return 'var(--link)';
+  return 'var(--muted-foreground)';
+}
+
+function filterHotels({ ignoreStatus = false, ignoreGroups = false, ignoreBrands = false, ignoreGeo = false } = {}) {
   const tokens = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return HOTELS.filter((h) => {
+    if (!ignoreStatus) {
+      if (state.status === 'open' && h.isUpcoming) return false;
+      if (state.status === 'upcoming' && !h.isUpcoming) return false;
+    }
     if (!ignoreGroups && state.groups.size > 0 && !state.groups.has(h.group)) return false;
     if (!ignoreBrands && state.brands.size > 0 && !state.brands.has(h.brand)) return false;
     if (state.region !== 'all' && h.region !== state.region) return false;
@@ -118,7 +162,8 @@ function filterHotels({ ignoreGroups = false, ignoreBrands = false, ignoreGeo = 
     if (!ignoreGeo && state.province && h.province !== state.province) return false;
     if (!ignoreGeo && state.city && h.city !== state.city) return false;
     if (tokens.length) {
-      const hay = `${h.name} ${h.en} ${h.brand} ${GROUPS[h.group].name} ${h.province} ${h.city} ${h.district} ${h.highlights}`.toLowerCase();
+      const statusWords = h.isUpcoming ? `即将开业 筹开 预告 ${h.expectedOpen}` : '在营';
+      const hay = `${h.name} ${h.en} ${h.brand} ${GROUPS[h.group].name} ${h.province} ${h.city} ${h.district} ${h.highlights} ${statusWords}`.toLowerCase();
       if (!tokens.every((t) => hay.includes(t))) return false;
     }
     return true;
@@ -132,13 +177,30 @@ function sortHotels(list) {
     const m = dir === 'asc' ? 1 : -1;
     arr.sort((a, b) => {
       if (key === 'tier') return (TIER_META[a.tier].rank - TIER_META[b.tier].rank) * m;
+      if (key === 'freshYear') {
+        const av = a.isUpcoming ? a.openYear + 0.5 : a.freshYear;
+        const bv = b.isUpcoming ? b.openYear + 0.5 : b.freshYear;
+        return ((av - bv) || (b.upcomingChrono - a.upcomingChrono)) * m;
+      }
       if (typeof a[key] === 'number') return (a[key] - b[key]) * m;
       return String(a[key]).localeCompare(String(b[key]), 'zh-CN') * m;
     });
     return arr;
   }
-  if (state.sort === 'newest') {
-    arr.sort((a, b) => (b.freshYear - a.freshYear) || (b.openYear - a.openYear) || (b.baseArea - a.baseArea));
+  if (state.sort === 'upcoming') {
+    arr.sort(
+      (a, b) =>
+        (Number(b.isUpcoming) - Number(a.isUpcoming)) ||
+        (a.isUpcoming && b.isUpcoming
+          ? (a.upcomingChrono - b.upcomingChrono) || (TIER_META[a.tier].rank - TIER_META[b.tier].rank) || (b.baseArea - a.baseArea)
+          : (b.freshYear - a.freshYear) || (b.openYear - a.openYear) || (b.baseArea - a.baseArea))
+    );
+  } else if (state.sort === 'newest') {
+    if (state.status === 'upcoming') {
+      arr.sort((a, b) => (a.upcomingChrono - b.upcomingChrono) || (TIER_META[a.tier].rank - TIER_META[b.tier].rank) || (b.baseArea - a.baseArea));
+    } else {
+      arr.sort((a, b) => (b.freshYear - a.freshYear) || (Number(b.isUpcoming) - Number(a.isUpcoming)) || (b.openYear - a.openYear) || (b.baseArea - a.baseArea));
+    }
   } else if (state.sort === 'area_desc') {
     arr.sort((a, b) => (b.baseArea - a.baseArea) || (b.maxArea - a.maxArea) || (b.freshYear - a.freshYear));
   } else if (state.sort === 'tier') {
@@ -152,6 +214,7 @@ function sortHotels(list) {
 function countActiveFilters() {
   let n = 0;
   if (state.search.trim()) n++;
+  if (state.status !== 'all') n++;
   if (state.region !== 'all') n++;
   if (state.tier !== 'all') n++;
   if (state.groups.size > 0) n++;
@@ -185,6 +248,25 @@ function renderFilters(filtered) {
     btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
   });
 
+  // Opening Status Tabs + live counts
+  const baseForStatus = filterHotels({ ignoreStatus: true });
+  const statusCounts = {
+    all: baseForStatus.length,
+    open: baseForStatus.filter((h) => !h.isUpcoming).length,
+    upcoming: baseForStatus.filter((h) => h.isUpcoming).length,
+  };
+  document.querySelectorAll('.status-btn').forEach((b) => {
+    const key = b.dataset.status;
+    const active = key === state.status;
+    styleToggleBtn(b, active);
+    if (!active && key === 'upcoming') {
+      b.style.borderColor = 'var(--upcoming)';
+      b.style.backgroundColor = 'var(--upcoming-soft)';
+    }
+    const countEl = b.querySelector('[data-status-count]');
+    if (countEl) countEl.textContent = statusCounts[key] ?? 0;
+  });
+
   document.querySelectorAll('.region-btn').forEach((b) => styleToggleBtn(b, b.dataset.region === state.region));
   document.querySelectorAll('.tier-btn').forEach((b) => styleToggleBtn(b, b.dataset.tier === state.tier));
   document.querySelectorAll('.fresh-btn').forEach((b) => styleToggleBtn(b, b.dataset.fresh === state.freshness));
@@ -193,6 +275,12 @@ function renderFilters(filtered) {
   document.getElementById('areaSlider').value = state.minArea;
   document.getElementById('areaReadout').textContent = state.minArea > 0 ? `≥${state.minArea}㎡` : '不限';
 
+  const mbUpcomingBtn = document.getElementById('mobileQuickUpcoming');
+  styleToggleBtn(mbUpcomingBtn, state.status === 'upcoming');
+  if (state.status !== 'upcoming') {
+    mbUpcomingBtn.style.borderColor = 'var(--upcoming)';
+    mbUpcomingBtn.style.color = 'var(--upcoming)';
+  }
   styleToggleBtn(document.getElementById('mobileQuick50'), state.minArea >= 50);
   styleToggleBtn(document.getElementById('mobileQuickFresh'), state.freshness === 'fresh');
   const activeCnt = countActiveFilters();
@@ -313,7 +401,7 @@ function renderFilters(filtered) {
     noticeParts.push(`<div>${badge}<strong class="text-[var(--foreground)] font-medium">${esc(bName)}</strong>（大中华区在营${esc(sc.marketTotal)}）：${esc(sc.note)}</div>`);
   });
   if (state.city === '上海' || state.province === '上海' || qLower.includes('上海')) {
-    noticeParts.push(`<div><span class="px-1 rounded border text-xs mr-1" style="border-color:var(--success);color:var(--success);">上海顶奢/奢华全量</span><strong class="text-[var(--foreground)] font-medium">上海地区说明</strong>：五大集团全部「顶奢 + 奢华·超五星」(39 家) + 独立国际顶奢(养云安缦、浦东文华东方、建业里嘉佩乐、上海半岛、上海居舍共 5 家) + 本土顶奢(上海中心J酒店、上海璞丽、朱家角安麓共 3 家) 合计 47 家核心超五星/顶奢已全面收录；标准国际五星为代表旗舰精选。</div>`);
+    noticeParts.push(`<div><span class="px-1 rounded border text-xs mr-1" style="border-color:var(--success);color:var(--success);">上海顶奢/奢华全量</span><strong class="text-[var(--foreground)] font-medium">上海地区说明</strong>：在营五大集团全部「顶奢 + 奢华·超五星」(39 家) + 独立国际顶奢(养云安缦、浦东文华东方、建业里嘉佩乐、上海半岛、上海居舍共 5 家) + 本土顶奢(上海中心J酒店、上海璞丽、朱家角安麓共 3 家) 合计 47 家核心超五星/顶奢已全面收录；另同步追踪上海 2027 年筹开旗舰（四季、金桥瑞吉、浦西艾迪逊、外滩丽世、天安千树凯悦臻选、浦东机场洲际等）。</div>`);
   }
   if (noticeParts.length > 0) {
     scopeBanner.innerHTML = noticeParts.join('');
@@ -345,6 +433,9 @@ function renderFilters(filtered) {
   const ultraCnt = filtered.filter((h) => h.tier === 'ultra').length;
   const luxCnt = filtered.filter((h) => TIER_META[h.tier].groupKey === 'luxury').length;
   const freshCnt = filtered.filter(isHotelFresh).length;
+  const upcomingCnt = filtered.filter((h) => h.isUpcoming).length;
+  const upcoming2026Cnt = filtered.filter((h) => h.isUpcoming && h.openYear === 2026).length;
+  const upcoming2027Cnt = filtered.filter((h) => h.isUpcoming && h.openYear === 2027).length;
   const over50Cnt = filtered.filter((h) => h.baseArea >= 50).length;
   const avgArea = filtered.length ? Math.round(filtered.reduce((s, h) => s + h.baseArea, 0) / filtered.length) : 0;
   const hmtCnt = filtered.filter((h) => h.region !== 'mainland').length;
@@ -358,8 +449,31 @@ function renderFilters(filtered) {
   document.getElementById('kpiRegionSub').textContent = `港澳台 ${hmtCnt} 家`;
   document.getElementById('kpiAvgArea').textContent = avgArea;
   document.getElementById('kpiOver50').textContent = `≥50㎡: ${over50Cnt} 家`;
-  document.getElementById('kpiFresh').textContent = freshCnt;
-  document.getElementById('kpiFreshShare').textContent = filtered.length ? `${Math.round((freshCnt * 100) / filtered.length)}%` : '0%';
+
+  const kpiFreshLabel = document.getElementById('kpiFreshLabel');
+  const kpiFreshEl = document.getElementById('kpiFresh');
+  const kpiFreshShareEl = document.getElementById('kpiFreshShare');
+  const kpiUpcomingPill = document.getElementById('kpiUpcomingPill');
+
+  if (state.status === 'upcoming') {
+    kpiFreshLabel.textContent = '即将开业';
+    kpiFreshEl.textContent = upcomingCnt;
+    kpiFreshShareEl.classList.add('hidden');
+    kpiUpcomingPill.classList.remove('hidden');
+    kpiUpcomingPill.textContent = `26底 ${upcoming2026Cnt} · 27年 ${upcoming2027Cnt}`;
+  } else {
+    kpiFreshLabel.textContent = upcomingCnt > 0 ? '新开焕新 / 筹开' : '新开 / 近年焕新';
+    kpiFreshEl.textContent = freshCnt;
+    kpiFreshShareEl.classList.remove('hidden');
+    const openCnt = filtered.length - upcomingCnt;
+    kpiFreshShareEl.textContent = openCnt > 0 ? `${Math.round((freshCnt * 100) / openCnt)}%` : '0%';
+    if (upcomingCnt > 0) {
+      kpiUpcomingPill.classList.remove('hidden');
+      kpiUpcomingPill.textContent = `筹开 ${upcomingCnt}`;
+    } else {
+      kpiUpcomingPill.classList.add('hidden');
+    }
+  }
 }
 
 // =============================================================================
@@ -484,6 +598,9 @@ function renderMapMarkers(filtered) {
       const cnt = c.items.length;
       const baseR = (cnt === 1 ? 6.8 : Math.min(18.5, 8.6 + Math.sqrt(cnt) * 2.4)) * k;
       const hasFresh = c.items.some(isHotelFresh);
+      const upcomingCnt = c.items.filter((x) => x.isUpcoming).length;
+      const hasUpcoming = upcomingCnt > 0;
+      const allUpcoming = upcomingCnt === cnt;
       const hasUltra = c.items.some((x) => x.tier === 'ultra');
       const domGroup = Object.entries(c.groups).sort((a, b) => b[1] - a[1])[0][0];
       const fill = GROUPS[domGroup].color;
@@ -491,7 +608,12 @@ function renderMapMarkers(filtered) {
 
       const groupEntries = Object.entries(c.groups);
       let ringSvg = '';
-      if (groupEntries.length > 1) {
+      if (allUpcoming) {
+        if (hasUltra) {
+          ringSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(baseR + 1.3 * k).toFixed(2)}" fill="none" stroke="var(--warning)" stroke-width="${(1.2 * k).toFixed(2)}" stroke-opacity="0.88"/>`;
+        }
+        ringSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(baseR + (hasUltra ? 2.9 : 1.9) * k).toFixed(2)}" fill="none" stroke="var(--upcoming)" stroke-width="${(1.5 * k).toFixed(2)}" stroke-dasharray="${(2.8 * k).toFixed(2)} ${(1.8 * k).toFixed(2)}" stroke-opacity="0.95"/>`;
+      } else if (groupEntries.length > 1) {
         const circ = 2 * Math.PI * (baseR + 1.4 * k);
         let offset = 0;
         groupEntries.forEach(([gid, gcnt]) => {
@@ -507,9 +629,10 @@ function renderMapMarkers(filtered) {
         <g class="marker-group city-marker" data-city="${esc(c.city)}">
           ${isSelectedCity ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(baseR + 4.5 * k).toFixed(2)}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="${(1.4 * k).toFixed(2)}"/>` : ''}
           ${ringSvg}
-          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${baseR.toFixed(2)}" fill="${fill}" fill-opacity="0.92" stroke="var(--card)" stroke-width="${(1.3 * k).toFixed(2)}" />
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${baseR.toFixed(2)}" fill="${fill}" fill-opacity="${allUpcoming ? '0.86' : '0.92'}" stroke="var(--card)" stroke-width="${(1.3 * k).toFixed(2)}" />
           ${cnt > 1 ? `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${(baseR * 0.96).toFixed(2)}" font-weight="700" fill="var(--card)" pointer-events="none">${cnt}</text>` : ''}
           ${hasFresh ? `<circle cx="${(cx + baseR * 0.72).toFixed(1)}" cy="${(cy - baseR * 0.72).toFixed(1)}" r="${(2.6 * k).toFixed(2)}" fill="var(--success)" stroke="var(--card)" stroke-width="${(0.9 * k).toFixed(2)}" />` : ''}
+          ${hasUpcoming ? `<circle cx="${(cx + baseR * 0.72).toFixed(1)}" cy="${(allUpcoming && !hasFresh ? cy - baseR * 0.72 : cy + baseR * 0.72).toFixed(1)}" r="${(2.5 * k).toFixed(2)}" fill="var(--upcoming)" stroke="var(--card)" stroke-width="${(0.9 * k).toFixed(2)}" />` : ''}
         </g>`;
     });
     mLayer.innerHTML = html;
@@ -525,27 +648,31 @@ function renderMapMarkers(filtered) {
     let html = '';
     cityBuckets.forEach((list) => {
       list.sort((a, b) => TIER_META[a.tier].rank - TIER_META[b.tier].rank);
-      list.forEach((h, i) => {
+      for (let i = list.length - 1; i >= 0; i--) {
+        const h = list[i];
         let x = h.px;
         let y = h.py;
         if (list.length > 1 && i > 0) {
           const angle = i * 2.39996;
-          const dist = (3.6 + Math.sqrt(i) * 4.4) * k;
+          const dist = (5.4 + Math.sqrt(i) * 4.8) * k;
           x += Math.cos(angle) * dist;
           y += Math.sin(angle) * dist;
         }
         const gColor = GROUPS[h.group].color;
         const isUltra = h.tier === 'ultra';
         const fresh = isHotelFresh(h);
+        const upcoming = h.isUpcoming;
         const selected = state.selectedHotelId === h.id;
         html += `
           <g class="marker-group hotel-pin" data-id="${h.id}">
             ${selected ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(pinR * 2.1).toFixed(2)}" fill="var(--primary)" fill-opacity="0.24" stroke="var(--primary)" stroke-width="${(1.3 * k).toFixed(2)}"/>` : ''}
-            ${isUltra ? `<circle class="marker-ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(pinR + 1.7 * k).toFixed(2)}" fill="none" stroke="var(--warning)" stroke-width="${(1.4 * k).toFixed(2)}" stroke-opacity="0.9"/>` : ''}
-            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pinR.toFixed(2)}" fill="${gColor}" stroke="var(--card)" stroke-width="${(1.2 * k).toFixed(2)}" />
+            ${isUltra ? `<circle class="marker-ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(pinR + (upcoming ? 1.2 : 1.7) * k).toFixed(2)}" fill="none" stroke="var(--warning)" stroke-width="${(1.3 * k).toFixed(2)}" stroke-opacity="0.9"/>` : ''}
+            ${upcoming ? `<circle class="marker-ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(pinR + (isUltra ? 2.7 : 2.1) * k).toFixed(2)}" fill="none" stroke="var(--upcoming)" stroke-width="${(1.45 * k).toFixed(2)}" stroke-dasharray="${(2.4 * k).toFixed(2)} ${(1.6 * k).toFixed(2)}" stroke-opacity="0.96"/>` : ''}
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pinR.toFixed(2)}" fill="${gColor}" fill-opacity="${upcoming ? '0.88' : '1'}" stroke="var(--card)" stroke-width="${(1.2 * k).toFixed(2)}" />
             ${fresh ? `<circle cx="${(x + pinR * 0.72).toFixed(1)}" cy="${(y - pinR * 0.72).toFixed(1)}" r="${(2.1 * k).toFixed(2)}" fill="var(--success)" stroke="var(--card)" stroke-width="${(0.7 * k).toFixed(2)}" />` : ''}
+            ${upcoming ? `<circle cx="${(x + pinR * 0.72).toFixed(1)}" cy="${(y - pinR * 0.72).toFixed(1)}" r="${(2.2 * k).toFixed(2)}" fill="var(--upcoming)" stroke="var(--card)" stroke-width="${(0.75 * k).toFixed(2)}" />` : ''}
           </g>`;
-      });
+      }
     });
     mLayer.innerHTML = html;
   }
@@ -567,8 +694,9 @@ function renderBadgeHtml(h) {
     </span>
     <span class="px-1.5 py-0.5 rounded-md text-xs border ${tierCls}">${TIER_META[h.tier].label}</span>`;
   if (st) {
-    const stColor = st.kind === 'new' ? 'var(--success)' : (st.kind === 'reno' ? 'var(--link)' : 'var(--muted-foreground)');
-    out += `<span class="px-1.5 py-0.5 rounded-md text-xs font-medium border bg-[var(--content)]" style="color:${stColor};border-color:${stColor};">${esc(st.text)}</span>`;
+    const stColor = getStatusColor(st.kind);
+    const bgStyle = st.kind === 'upcoming' ? 'var(--upcoming-soft)' : 'var(--content)';
+    out += `<span class="px-1.5 py-0.5 rounded-md text-xs font-medium border" style="color:${stColor};border-color:${stColor};background:${bgStyle};">${esc(st.text)}</span>`;
   }
   return out;
 }
@@ -586,10 +714,11 @@ function renderFallbackThumb(h, compact = false) {
 
 function renderSideList(sorted) {
   document.getElementById('sideListCount').textContent = `(${sorted.length})`;
-  const ctx = state.city
+  const geoCtx = state.city
     ? `${state.province} · ${state.city}`
     : (state.province ? `${state.province}` : (state.region !== 'all' ? REGION_LABELS[state.region] : '大中华区全景'));
-  document.getElementById('sideListContext').textContent = ctx;
+  const statusSuffix = state.status === 'upcoming' ? ' · 即将开业' : (state.status === 'open' ? ' · 仅在营' : '');
+  document.getElementById('sideListContext').textContent = `${geoCtx}${statusSuffix}`;
 
   const el = document.getElementById('sideHotelList');
   if (!sorted.length) {
@@ -605,9 +734,15 @@ function renderSideList(sorted) {
       ? `<div class="hotel-photo-frame w-[74px] h-[52px] rounded-lg border border-[var(--card-border)] shrink-0 mt-0.5">
           <img src="${esc(h.cover)}" alt="${esc(h.name)}" loading="lazy" decoding="async" class="hotel-photo-img hotel-card-cover-img"
             onerror="this.style.display='none'" />
+          ${h.isUpcoming ? `<span class="absolute left-1 top-1 px-1 py-px rounded bg-sky-950/85 text-sky-200 text-[9px] font-medium leading-tight">筹开</span>` : ''}
           ${photoCount > 1 ? `<span class="absolute right-1 bottom-1 px-1 py-px rounded bg-black/65 text-white text-[10px] font-mono leading-tight">${photoCount}图</span>` : ''}
         </div>`
       : `<div class="hotel-photo-frame w-[74px] h-[52px] rounded-lg border border-[var(--card-border)] shrink-0 mt-0.5">${renderFallbackThumb(h, true)}</div>`;
+
+    const metaRowHtml = h.isUpcoming
+      ? `<span class="text-xs font-medium" style="color:var(--upcoming);">预计 ${esc(h.expectedOpen)} 开业</span>`
+      : `<span class="text-xs text-[var(--muted-foreground)]">${h.openYear}开${h.renoYear ? `/${String(h.renoYear).slice(2)}新` : ''}</span>
+         ${st ? `<span class="text-xs font-medium" style="color:${getStatusColor(st.kind)};">${esc(st.text)}</span>` : ''}`;
 
     return `
       <button type="button" data-hotel-id="${h.id}"
@@ -626,8 +761,7 @@ function renderSideList(sorted) {
           </div>
           <div class="mt-1 flex flex-wrap items-center gap-1.5">
             <span class="text-xs font-mono tabular-nums px-1.5 py-0.5 rounded bg-[var(--sidebar)] border border-[var(--card-border)] text-[var(--foreground)]">${h.baseArea}㎡起</span>
-            <span class="text-xs text-[var(--muted-foreground)]">${h.openYear}开${h.renoYear ? `/${String(h.renoYear).slice(2)}新` : ''}</span>
-            ${st ? `<span class="text-xs font-medium" style="color:${st.kind === 'new' ? 'var(--success)' : 'var(--link)'};">${esc(st.text)}</span>` : ''}
+            ${metaRowHtml}
           </div>
         </div>
       </button>`;
@@ -640,19 +774,22 @@ function renderGrid(sorted) {
     const g = GROUPS[h.group];
     const st = getStatusBadge(h);
     const photoCount = h.gallery.length;
+    const photoLabel = h.isUpcoming ? `${photoCount} 张效果图` : `${photoCount} 张实景`;
     const coverHtml = h.cover
       ? `<div class="hotel-photo-frame aspect-[16/10] w-full border-b border-[var(--card-border)]">
           <img src="${esc(h.cover)}" alt="${esc(h.name)}" loading="lazy" decoding="async" class="hotel-photo-img hotel-card-cover-img"
             onerror="this.style.display='none'" />
           <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/60 via-black/15 to-transparent"></div>
-          <div class="absolute left-2.5 top-2.5 flex items-center gap-1.5">
+          <div class="absolute left-2.5 top-2.5 flex flex-wrap items-center gap-1.5">
             ${h.tier === 'ultra' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-black/65 text-amber-300 backdrop-blur-xs">顶奢 ★</span>` : ''}
-            ${st && st.kind === 'new' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-950/75 text-emerald-300 backdrop-blur-xs">${esc(st.text)}</span>` : ''}
+            ${h.isUpcoming
+              ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-950/85 text-sky-200 backdrop-blur-xs">即将开业 · ${esc(h.expectedOpen)}</span>`
+              : (st && st.kind === 'new' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-950/75 text-emerald-300 backdrop-blur-xs">${esc(st.text)}</span>` : '')}
           </div>
           ${photoCount > 0 ? `
             <span class="absolute right-2.5 bottom-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/65 text-white text-[11px] font-mono backdrop-blur-xs">
               <svg class="w-3 h-3 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg>
-              <span>${photoCount} 张实景</span>
+              <span>${photoLabel}</span>
             </span>` : ''}
         </div>`
       : `<div class="hotel-photo-frame aspect-[16/10] w-full border-b border-[var(--card-border)]">${renderFallbackThumb(h)}</div>`;
@@ -687,8 +824,10 @@ function renderGrid(sorted) {
             <div class="font-mono tabular-nums text-[var(--foreground)] mt-0.5">至 ${h.maxArea} ㎡</div>
           </div>
           <div class="text-right">
-            <div class="text-[var(--muted-foreground)]">开业 / 翻新</div>
-            <div class="font-mono tabular-nums text-[var(--foreground)] mt-0.5">${h.openYear}${h.renoYear ? `/${String(h.renoYear).slice(2)}新` : ''}</div>
+            <div class="text-[var(--muted-foreground)]">${h.isUpcoming ? '预计开业' : '开业 / 翻新'}</div>
+            ${h.isUpcoming
+              ? `<div class="font-medium tabular-nums mt-0.5 truncate" style="color:var(--upcoming);">${esc(h.expectedOpen)}</div>`
+              : `<div class="font-mono tabular-nums text-[var(--foreground)] mt-0.5">${h.openYear}${h.renoYear ? `/${String(h.renoYear).slice(2)}新` : ''}</div>`}
           </div>
         </div>
       </article>`;
@@ -714,7 +853,10 @@ function renderTable(sorted) {
     return `
       <tr data-hotel-id="${h.id}" class="hotel-item-trigger cursor-pointer hover:bg-[var(--content)] transition">
         <td class="py-2.5 px-3 font-medium text-[var(--foreground)] whitespace-nowrap">
-          <div>${esc(h.name)}</div>
+          <div class="flex items-center gap-1.5">
+            <span>${esc(h.name)}</span>
+            ${h.isUpcoming ? `<span class="px-1.5 py-px rounded text-[10px] font-medium border" style="color:var(--upcoming);border-color:var(--upcoming);background:var(--upcoming-soft);">筹开</span>` : ''}
+          </div>
           <div class="text-xs font-normal text-[var(--muted-foreground)]">${esc(h.district)}</div>
         </td>
         <td class="py-2.5 px-3 whitespace-nowrap">
@@ -736,9 +878,11 @@ function renderTable(sorted) {
         </td>
         <td class="py-2.5 px-3 whitespace-nowrap text-right font-mono tabular-nums text-[var(--muted-foreground)]">${h.rooms}</td>
         <td class="py-2.5 px-3 whitespace-nowrap font-mono tabular-nums">
-          <span>${h.openYear}开</span>
-          ${h.renoYear ? `<span class="ml-1" style="color:var(--link);">${h.renoYear}翻新</span>` : ''}
-          ${st && st.kind === 'new' ? `<span class="ml-1 font-sans font-medium" style="color:var(--success);">新开</span>` : ''}
+          ${h.isUpcoming
+            ? `<span class="font-sans font-medium" style="color:var(--upcoming);">预计 ${esc(h.expectedOpen)}</span>`
+            : `<span>${h.openYear}开</span>
+               ${h.renoYear ? `<span class="ml-1" style="color:var(--link);">${h.renoYear}翻新</span>` : ''}
+               ${st && st.kind === 'new' ? `<span class="ml-1 font-sans font-medium" style="color:var(--success);">新开</span>` : ''}`}
         </td>
         <td class="py-2.5 px-3 text-[var(--muted-foreground)] max-w-[280px] truncate" title="${esc(h.highlights)}">${esc(h.highlights)}</td>
       </tr>`;
@@ -762,10 +906,15 @@ function preloadGalleryNeighbors(gallery, idx) {
   });
 }
 
+function getPhotoCaptionSuffix(h) {
+  return h.isUpcoming ? '效果图 / 筹开参考' : '实景参考';
+}
+
 function renderDetailGalleryHtml(h) {
   if (!h.gallery.length) return '';
   const cur = h.gallery[0];
   const multi = h.gallery.length > 1;
+  const suffix = getPhotoCaptionSuffix(h);
   return `
     <div id="detailGallery" class="space-y-2">
       <div id="detailGalleryStage"
@@ -773,6 +922,11 @@ function renderDetailGalleryHtml(h) {
         <img id="detailGalleryImg" src="${esc(cur.url)}" alt="${esc(h.name)}" decoding="async"
           class="hotel-photo-img transition-opacity duration-200" />
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+        ${h.isUpcoming ? `
+          <span class="absolute left-2.5 top-2.5 z-10 px-2 py-0.5 rounded-md bg-sky-950/85 text-sky-200 text-xs font-medium backdrop-blur-xs">
+            即将开业 · 预计 ${esc(h.expectedOpen)}
+          </span>` : ''}
 
         ${multi ? `
           <button id="galleryPrevBtn" type="button" aria-label="上一张图片"
@@ -794,7 +948,7 @@ function renderDetailGalleryHtml(h) {
         </div>
 
         <div class="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2 text-xs text-white/95">
-          <span id="galleryCaption" class="truncate font-medium">${esc(cur.caption ? `${cur.caption} · 实景参考` : `${h.name} · 实景参考`)}</span>
+          <span id="galleryCaption" class="truncate font-medium">${esc(cur.caption ? `${cur.caption} · ${suffix}` : `${h.name} · ${suffix}`)}</span>
           ${multi ? `<span class="hidden sm:inline text-[11px] text-white/70 shrink-0">← → 切换 · 点击全屏</span>` : `<span class="hidden sm:inline text-[11px] text-white/70 shrink-0">点击全屏查看</span>`}
         </div>
       </div>
@@ -819,6 +973,7 @@ function setGalleryIndex(newIdx) {
   const idx = ((newIdx % total) + total) % total;
   state.galleryIndex = idx;
   const item = h.gallery[idx];
+  const suffix = getPhotoCaptionSuffix(h);
 
   const mainImg = document.getElementById('detailGalleryImg');
   if (mainImg) {
@@ -829,7 +984,7 @@ function setGalleryIndex(newIdx) {
   if (counter) counter.textContent = `${idx + 1} / ${total}`;
   const caption = document.getElementById('galleryCaption');
   if (caption) {
-    caption.textContent = item.caption ? `${item.caption} · 实景参考` : `${h.name} · 实景参考`;
+    caption.textContent = item.caption ? `${item.caption} · ${suffix}` : `${h.name} · ${suffix}`;
   }
   document.querySelectorAll('#detailGalleryThumbs .gallery-thumb').forEach((btn) => {
     const active = Number(btn.dataset.galleryIdx) === idx;
@@ -850,7 +1005,8 @@ function syncLightboxView() {
   const idx = Math.max(0, Math.min(total - 1, state.galleryIndex));
   const item = h.gallery[idx];
   document.getElementById('lightboxTitle').textContent = h.name;
-  document.getElementById('lightboxMeta').textContent = `${idx + 1} / ${total}${item.caption ? ` · ${item.caption}` : ''}`;
+  const upcomingSuffix = h.isUpcoming ? ` · 预计 ${h.expectedOpen} 开业（效果图参考）` : '';
+  document.getElementById('lightboxMeta').textContent = `${idx + 1} / ${total}${item.caption ? ` · ${item.caption}` : ''}${upcomingSuffix}`;
   const img = document.getElementById('lightboxImg');
   img.src = item.url;
   img.alt = `${h.name} ${item.caption || ''}`.trim();
@@ -899,8 +1055,19 @@ function openHotelDetail(id) {
     .sort((a, b) => TIER_META[a.tier].rank - TIER_META[b.tier].rank)
     .slice(0, 6);
 
+  const upcomingNoticeHtml = h.isUpcoming
+    ? `<div class="rounded-lg px-3 py-2 border text-xs leading-relaxed flex items-start gap-2"
+        style="background:var(--upcoming-soft);border-color:var(--upcoming);color:var(--foreground);">
+        <span class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background:var(--upcoming);"></span>
+        <div>
+          <span class="font-medium" style="color:var(--upcoming);">即将开业预告（预计 ${esc(h.expectedOpen)}）</span>：当前展示为公开效果图或筹建阶段参考影像，最终开业时间、客房体量及基础房面积请以酒店官方启幕公告为准。
+        </div>
+      </div>`
+    : '';
+
   document.getElementById('detailBody').innerHTML = `
     ${renderDetailGalleryHtml(h)}
+    ${upcomingNoticeHtml}
 
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
       <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5">
@@ -912,8 +1079,10 @@ function openHotelDetail(id) {
         <div class="text-base font-semibold font-mono tabular-nums text-[var(--foreground)] mt-0.5">${h.maxArea} ㎡</div>
       </div>
       <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5">
-        <div class="text-[var(--muted-foreground)]">开业 / 翻新</div>
-        <div class="text-sm font-semibold font-mono tabular-nums text-[var(--foreground)] mt-1">${h.openYear} 年${h.renoYear ? ` / ${h.renoYear} 焕新` : ''}</div>
+        <div class="text-[var(--muted-foreground)]">${h.isUpcoming ? '预计开业' : '开业 / 翻新'}</div>
+        ${h.isUpcoming
+          ? `<div class="text-sm font-semibold tabular-nums mt-1" style="color:var(--upcoming);">${esc(h.expectedOpen)}</div>`
+          : `<div class="text-sm font-semibold font-mono tabular-nums text-[var(--foreground)] mt-1">${h.openYear} 年${h.renoYear ? ` / ${h.renoYear} 焕新` : ''}</div>`}
       </div>
       <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5">
         <div class="text-[var(--muted-foreground)]">客房总数</div>
@@ -956,6 +1125,7 @@ function openHotelDetail(id) {
               class="jump-hotel-btn cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs text-[var(--foreground)] transition">
               <span class="w-2 h-2 rounded-full" style="background:${GROUPS[x.group].color};"></span>
               <span>${esc(x.name)}</span>
+              ${x.isUpcoming ? `<span class="text-[10px] px-1 rounded font-medium" style="color:var(--upcoming);background:var(--upcoming-soft);">筹开</span>` : ''}
               <span class="font-mono text-[var(--muted-foreground)]">${x.baseArea}㎡</span>
             </button>`).join('')}
         </div>
@@ -1009,6 +1179,7 @@ function renderAll() {
 // =============================================================================
 function resetAllFilters() {
   state.search = '';
+  state.status = 'all';
   state.region = 'all';
   state.tier = 'all';
   state.groups.clear();
@@ -1050,13 +1221,29 @@ function bindEvents() {
   document.getElementById('searchInput').addEventListener('input', (e) => handleSearch(e.target.value));
   document.getElementById('mobileSearchInput').addEventListener('input', (e) => handleSearch(e.target.value));
 
+  document.getElementById('mobileQuickUpcoming').addEventListener('click', () => {
+    state.status = state.status === 'upcoming' ? 'all' : 'upcoming';
+    if (state.status === 'upcoming') state.freshness = 'all';
+    renderAll();
+  });
   document.getElementById('mobileQuick50').addEventListener('click', () => {
     state.minArea = state.minArea >= 50 ? 0 : 50;
     renderAll();
   });
   document.getElementById('mobileQuickFresh').addEventListener('click', () => {
     state.freshness = state.freshness === 'fresh' ? 'all' : 'fresh';
+    if (state.freshness === 'fresh' && state.status === 'upcoming') state.status = 'all';
     renderAll();
+  });
+
+  document.querySelectorAll('.status-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.status = btn.dataset.status;
+      if (state.status === 'upcoming') {
+        state.freshness = 'all';
+      }
+      renderAll();
+    });
   });
 
   document.querySelectorAll('.region-btn').forEach((btn) => {
@@ -1088,6 +1275,9 @@ function bindEvents() {
   document.querySelectorAll('.fresh-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.freshness = btn.dataset.fresh;
+      if (state.freshness !== 'all' && state.status === 'upcoming') {
+        state.status = 'all';
+      }
       renderAll();
     });
   });
@@ -1429,9 +1619,18 @@ function bindEvents() {
             ? `<div class="hotel-photo-frame w-[264px] h-[136px] border-b border-[var(--card-border)]">
                 <img src="${esc(h.cover)}" alt="${esc(h.name)}" class="hotel-photo-img" onerror="this.parentElement.style.display='none'" />
                 <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/55 to-transparent"></div>
-                ${photoCnt > 1 ? `<span class="absolute right-2 bottom-1.5 px-1.5 py-0.5 rounded bg-black/65 text-white text-[10px] font-mono">${photoCnt} 张实景</span>` : ''}
+                ${h.isUpcoming ? `<span class="absolute left-2 top-1.5 px-1.5 py-0.5 rounded bg-sky-950/85 text-sky-200 text-[10px] font-medium">即将开业</span>` : ''}
+                ${photoCnt > 1 ? `<span class="absolute right-2 bottom-1.5 px-1.5 py-0.5 rounded bg-black/65 text-white text-[10px] font-mono">${photoCnt} 张${h.isUpcoming ? '效果图' : '实景'}</span>` : ''}
               </div>`
             : '';
+          const pinMetaRow = h.isUpcoming
+            ? `<span>${h.baseArea}㎡起</span>
+               <span>·</span>
+               <span class="font-sans font-medium" style="color:var(--upcoming);">预计 ${esc(h.expectedOpen)} 开业</span>`
+            : `<span>${h.baseArea}㎡起</span>
+               <span>·</span>
+               <span>${h.openYear}开${h.renoYear ? `/${h.renoYear}翻新` : ''}</span>
+               ${st ? `<span style="color:${getStatusColor(st.kind)};">${esc(st.text)}</span>` : ''}`;
           tooltip.innerHTML = `
             ${coverBlock}
             <div class="px-3 py-2.5">
@@ -1441,12 +1640,9 @@ function bindEvents() {
               </div>
               <div class="text-[var(--muted-foreground)] mt-0.5">${esc(g.short)} · ${esc(h.brand)} · ${TIER_META[h.tier].label}</div>
               <div class="mt-1 flex items-center gap-2 font-mono text-[var(--foreground)]">
-                <span>${h.baseArea}㎡起</span>
-                <span>·</span>
-                <span>${h.openYear}开${h.renoYear ? `/${h.renoYear}翻新` : ''}</span>
-                ${st ? `<span style="color:${st.kind === 'new' ? 'var(--success)' : 'var(--link)'};">${esc(st.text)}</span>` : ''}
+                ${pinMetaRow}
               </div>
-              <div class="text-[var(--link)] mt-1">点击查看完整档案与多图相册</div>
+              <div class="text-[var(--link)] mt-1">点击查看完整档案与${h.isUpcoming ? '效果图集' : '多图相册'}</div>
             </div>`;
         }
         positionTooltip(lx, ly, rect);
@@ -1455,7 +1651,8 @@ function bindEvents() {
     } else if (cityMarker) {
       const cityName = cityMarker.dataset.city;
       const items = currentFiltered.filter((h) => h.city === cityName);
-      const key = `city:${cityName}:${items.length}`;
+      const upcomingCnt = items.filter((x) => x.isUpcoming).length;
+      const key = `city:${cityName}:${items.length}:${upcomingCnt}:${state.status}`;
       if (lastTooltipKey !== key) {
         lastTooltipKey = key;
         const freshCnt = items.filter(isHotelFresh).length;
@@ -1479,11 +1676,17 @@ function bindEvents() {
               ${covers.map((c) => `<div class="hotel-photo-frame w-full h-full"><img src="${esc(c.cover)}" alt="${esc(c.name)}" class="hotel-photo-img" /></div>`).join('')}
             </div>`;
         }
+        const cityMetaParts = [`基础房最高 ${maxArea}㎡起`];
+        if (freshCnt) cityMetaParts.push(`含 ${freshCnt} 家新开/焕新`);
+        if (upcomingCnt) {
+          const upLabel = upcomingCnt === items.length ? '全部为即将开业' : `含 ${upcomingCnt} 家即将开业`;
+          cityMetaParts.push(`<span style="color:var(--upcoming);font-weight:500;">${upLabel}</span>`);
+        }
         tooltip.innerHTML = `
           ${stripHtml}
           <div class="px-3 py-2.5">
             <div class="font-semibold text-[var(--foreground)]">${esc(cityName)} · ${items.length} 家匹配酒店</div>
-            <div class="text-[var(--muted-foreground)] mt-0.5">基础房最高 ${maxArea}㎡起${freshCnt ? ` · 含 ${freshCnt} 家新开/焕新` : ''}</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${cityMetaParts.join(' · ')}</div>
             <div class="text-[var(--muted-foreground)] mt-1 leading-snug">${esc(topSample)}${items.length > 3 ? ' 等' : ''}</div>
             <div class="mt-1 font-medium text-[var(--link)]">点击聚焦该城市并展开清单</div>
           </div>`;
