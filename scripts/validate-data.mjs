@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GROUPS, TIER_META, REGION_LABELS, BRAND_SCOPE } from '../src/data/metadata.js';
+import { GROUPS, TIER_META, REGION_LABELS, STAY_TYPES, THEMES, BRAND_SCOPE } from '../src/data/metadata.js';
 import { projectChina } from '../src/lib/projection.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -17,6 +17,8 @@ const hotelImages = fs.existsSync(hotelImagesPath)
 const validGroups = new Set(Object.keys(GROUPS));
 const validTiers = new Set(Object.keys(TIER_META));
 const validRegions = new Set(Object.keys(REGION_LABELS));
+const validStayTypes = new Set(Object.keys(STAY_TYPES));
+const validThemes = new Set(Object.keys(THEMES));
 const validProvinces = new Set(provinces.map((p) => p.n));
 
 const validStatuses = new Set(['open', 'upcoming']);
@@ -29,6 +31,8 @@ const byGroup = {};
 const byBrand = {};
 const openByBrand = {};
 const byProvince = {};
+const byStayType = {};
+const byTheme = {};
 const cities = new Set();
 let openCount = 0;
 let upcomingCount = 0;
@@ -96,6 +100,24 @@ hotels.forEach((h, idx) => {
     errors.push(`${tag}: highlights too short`);
   }
 
+  if (!validStayTypes.has(h.stayType)) {
+    errors.push(`${tag}: invalid stayType "${h.stayType}"`);
+  } else {
+    byStayType[h.stayType] = (byStayType[h.stayType] || 0) + 1;
+  }
+
+  if (!Array.isArray(h.themes)) {
+    errors.push(`${tag}: themes must be an array`);
+  } else {
+    const seenThemes = new Set();
+    h.themes.forEach((t) => {
+      if (!validThemes.has(t)) errors.push(`${tag}: invalid theme "${t}"`);
+      if (seenThemes.has(t)) errors.push(`${tag}: duplicate theme "${t}"`);
+      seenThemes.add(t);
+      byTheme[t] = (byTheme[t] || 0) + 1;
+    });
+  }
+
   // Validate hotel photo manifest & local asset existence
   const media = hotelImages[String(h.id)];
   if (!media || !media.cover || !Array.isArray(media.gallery) || media.gallery.length === 0) {
@@ -146,6 +168,10 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+const resortTotal = (byStayType.resort || 0) + (byStayType.urban_resort || 0);
 console.log(
-  `[validate-data] OK: ${hotels.length} hotels (${openCount} open + ${upcomingCount} upcoming) | ${Object.keys(byGroup).length} camps | ${Object.keys(byBrand).length} brands | ${Object.keys(byProvince).length} provinces | ${cities.size} cities | ${totalPhotos} photos (${coveredHotels}/${hotels.length} covered)`
+  `[validate-data] OK: ${hotels.length} hotels (${openCount} open + ${upcomingCount} upcoming) | ${resortTotal} resort (${byStayType.resort || 0} destination + ${byStayType.urban_resort || 0} urban-resort) | ${Object.keys(byGroup).length} camps | ${Object.keys(byBrand).length} brands | ${Object.keys(byProvince).length} provinces | ${cities.size} cities | ${totalPhotos} photos (${coveredHotels}/${hotels.length} covered)`
+);
+console.log(
+  `[validate-data] Themes: ${Object.keys(THEMES).map((k) => `${THEMES[k].label}=${byTheme[k] || 0}`).join(' | ')}`
 );

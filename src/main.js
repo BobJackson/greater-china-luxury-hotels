@@ -6,6 +6,8 @@ import {
   GROUPS,
   TIER_META,
   REGION_LABELS,
+  STAY_TYPES,
+  THEMES,
   FOCUS_PRESETS,
   BRAND_SCOPE,
   getBrandScope,
@@ -60,6 +62,8 @@ const HOTELS = RAW_HOTELS.map((h, idx) => {
     index: i,
   }));
   const cover = media?.cover ? resolveAssetUrl(media.cover) : (gallery[0]?.url || '');
+  const stayType = STAY_TYPES[h.stayType] ? h.stayType : 'urban';
+  const themes = Array.isArray(h.themes) ? h.themes.filter((t) => Boolean(THEMES[t])) : [];
   return {
     ...h,
     id,
@@ -67,6 +71,8 @@ const HOTELS = RAW_HOTELS.map((h, idx) => {
     isUpcoming,
     expectedOpen,
     upcomingChrono,
+    stayType,
+    themes,
     px,
     py,
     freshYear,
@@ -82,6 +88,8 @@ const state = {
   view: 'map',           // 'map' | 'grid' | 'table'
   search: '',
   status: 'all',         // 'all' | 'open' | 'upcoming'
+  stayType: 'all',       // 'all' | 'resort_all' | 'resort' | 'urban_resort' | 'urban'
+  themes: new Set(),     // empty = all; non-empty = AND intersection
   region: 'all',         // 'all' | 'mainland' | 'hk' | 'macau' | 'taiwan'
   tier: 'all',           // 'all' | 'ultra' | 'luxury' | 'premium'
   groups: new Set(),     // empty = all 7 camps
@@ -145,12 +153,46 @@ function getStatusColor(kind) {
   return 'var(--muted-foreground)';
 }
 
-function filterHotels({ ignoreStatus = false, ignoreGroups = false, ignoreBrands = false, ignoreGeo = false } = {}) {
+const THEME_ICONS = {
+  hotspring: '<path d="M8 10c0-1.5 1-2 1-3.5S8 4.5 8 3M12 10c0-1.5 1-2 1-3.5S12 4.5 12 3M16 10c0-1.5 1-2 1-3.5S16 4.5 16 3"/><path d="M4 14h16a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/>',
+  ski: '<path d="M12 2v20M4.93 7.5l14.14 9M19.07 7.5L4.93 16.5"/><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>',
+  beach: '<path d="M2 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M12 14V5"/><path d="M12 5a7 7 0 0 1 6.5 4.5H5.5A7 7 0 0 1 12 5z"/>',
+  mountain: '<path d="M3 19l6.5-11 4.5 7 3-4.5L21 19H3z"/>',
+  lake: '<path d="M2 13c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M7 9a5 5 0 0 1 10 0"/>',
+  family: '<circle cx="9" cy="7" r="2.5"/><path d="M4 19v-1a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v1"/><circle cx="17" cy="9.5" r="2"/><path d="M16 14.5a3.5 3.5 0 0 1 4 3.5v1"/>',
+  heritage: '<path d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M2 18h20M12 3l9 5H3l9-5z"/>',
+};
+
+function renderThemeIconSvg(themeId, cls = 'w-3.5 h-3.5 shrink-0', color = '') {
+  const paths = THEME_ICONS[themeId] || '';
+  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="${color || 'currentColor'}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+
+function matchesStayType(h, mode) {
+  if (mode === 'all') return true;
+  if (mode === 'resort_all') return h.stayType === 'resort' || h.stayType === 'urban_resort';
+  return h.stayType === mode;
+}
+
+function filterHotels({
+  ignoreStatus = false,
+  ignoreStayType = false,
+  ignoreThemes = false,
+  ignoreGroups = false,
+  ignoreBrands = false,
+  ignoreGeo = false,
+} = {}) {
   const tokens = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return HOTELS.filter((h) => {
     if (!ignoreStatus) {
       if (state.status === 'open' && h.isUpcoming) return false;
       if (state.status === 'upcoming' && !h.isUpcoming) return false;
+    }
+    if (!ignoreStayType && !matchesStayType(h, state.stayType)) return false;
+    if (!ignoreThemes && state.themes.size > 0) {
+      for (const t of state.themes) {
+        if (!h.themes.includes(t)) return false;
+      }
     }
     if (!ignoreGroups && state.groups.size > 0 && !state.groups.has(h.group)) return false;
     if (!ignoreBrands && state.brands.size > 0 && !state.brands.has(h.brand)) return false;
@@ -163,7 +205,10 @@ function filterHotels({ ignoreStatus = false, ignoreGroups = false, ignoreBrands
     if (!ignoreGeo && state.city && h.city !== state.city) return false;
     if (tokens.length) {
       const statusWords = h.isUpcoming ? `即将开业 筹开 预告 ${h.expectedOpen}` : '在营';
-      const hay = `${h.name} ${h.en} ${h.brand} ${GROUPS[h.group].name} ${h.province} ${h.city} ${h.district} ${h.highlights} ${statusWords}`.toLowerCase();
+      const stayMeta = STAY_TYPES[h.stayType];
+      const stayWords = `${stayMeta.label} ${stayMeta.short} ${h.stayType !== 'urban' ? '度假酒店 度假村' : '商务 城市酒店'}`;
+      const themeWords = h.themes.map((t) => `${THEMES[t].label} ${THEMES[t].keywords}`).join(' ');
+      const hay = `${h.name} ${h.en} ${h.brand} ${GROUPS[h.group].name} ${h.province} ${h.city} ${h.district} ${h.highlights} ${statusWords} ${stayWords} ${themeWords}`.toLowerCase();
       if (!tokens.every((t) => hay.includes(t))) return false;
     }
     return true;
@@ -215,6 +260,8 @@ function countActiveFilters() {
   let n = 0;
   if (state.search.trim()) n++;
   if (state.status !== 'all') n++;
+  if (state.stayType !== 'all') n++;
+  if (state.themes.size > 0) n++;
   if (state.region !== 'all') n++;
   if (state.tier !== 'all') n++;
   if (state.groups.size > 0) n++;
@@ -267,6 +314,58 @@ function renderFilters(filtered) {
     if (countEl) countEl.textContent = statusCounts[key] ?? 0;
   });
 
+  // StayType Tabs + live counts
+  const baseForStay = filterHotels({ ignoreStayType: true });
+  const stayCounts = {
+    all: baseForStay.length,
+    resort_all: baseForStay.filter((h) => h.stayType === 'resort' || h.stayType === 'urban_resort').length,
+    resort: baseForStay.filter((h) => h.stayType === 'resort').length,
+    urban_resort: baseForStay.filter((h) => h.stayType === 'urban_resort').length,
+    urban: baseForStay.filter((h) => h.stayType === 'urban').length,
+  };
+  document.querySelectorAll('.stay-btn').forEach((b) => {
+    const key = b.dataset.stay;
+    const active = key === state.stayType;
+    styleToggleBtn(b, active);
+    const countEl = b.querySelector('[data-stay-count]');
+    if (countEl) countEl.textContent = stayCounts[key] ?? 0;
+  });
+
+  // Specialty Theme Chips (AND intersection multi-select with live faceted counts)
+  const baseForThemes = filterHotels({ ignoreThemes: true });
+  const tContainer = document.getElementById('themeChips');
+  tContainer.innerHTML = Object.values(THEMES).map((t) => {
+    const active = state.themes.has(t.id);
+    const count = state.themes.size === 0
+      ? baseForThemes.filter((h) => h.themes.includes(t.id)).length
+      : (active ? filtered.length : filtered.filter((h) => h.themes.includes(t.id)).length);
+    const dimmed = !active && count === 0;
+    const tip = active
+      ? `已选「${t.label}」（当前同时满足 ${count} 家），点击取消`
+      : (count === 0
+          ? `当前筛选条件下暂无同时满足「${t.label}」的酒店`
+          : `${t.label}（${t.desc}）：${state.themes.size > 0 ? `叠加后命中 ${count} 家` : `命中 ${count} 家`}`);
+    return `
+      <button type="button" data-theme="${t.id}" title="${esc(tip)}"
+        class="theme-chip chip-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap"
+        style="background:${active ? 'var(--primary)' : 'var(--content)'};color:${active ? 'var(--primary-foreground)' : 'var(--foreground)'};border-color:${active ? 'var(--primary)' : 'var(--border)'};${dimmed ? 'opacity:0.46;' : ''}">
+        ${renderThemeIconSvg(t.id, 'w-3.5 h-3.5 shrink-0', active ? 'currentColor' : t.color)}
+        <span>${esc(t.label)}</span>
+        <span class="font-mono opacity-80">${count}</span>
+        ${active ? '<span class="opacity-80 ml-0.5 leading-none">×</span>' : ''}
+      </button>`;
+  }).join('');
+
+  document.getElementById('clearThemesBtn').classList.toggle('hidden', state.themes.size === 0);
+  const themeHintEl = document.getElementById('themeHint');
+  if (state.themes.size === 0) {
+    themeHintEl.textContent = '可多选，同时满足';
+  } else if (state.themes.size === 1) {
+    themeHintEl.textContent = '已选 1 项 · 可再选求交集';
+  } else {
+    themeHintEl.textContent = `已选 ${state.themes.size} 项（同时满足）`;
+  }
+
   document.querySelectorAll('.region-btn').forEach((b) => styleToggleBtn(b, b.dataset.region === state.region));
   document.querySelectorAll('.tier-btn').forEach((b) => styleToggleBtn(b, b.dataset.tier === state.tier));
   document.querySelectorAll('.fresh-btn').forEach((b) => styleToggleBtn(b, b.dataset.fresh === state.freshness));
@@ -275,6 +374,9 @@ function renderFilters(filtered) {
   document.getElementById('areaSlider').value = state.minArea;
   document.getElementById('areaReadout').textContent = state.minArea > 0 ? `≥${state.minArea}㎡` : '不限';
 
+  styleToggleBtn(document.getElementById('mobileQuickResort'), state.stayType === 'resort_all' || state.stayType === 'resort');
+  styleToggleBtn(document.getElementById('mobileQuickHotspring'), state.themes.has('hotspring'));
+  styleToggleBtn(document.getElementById('mobileQuickSki'), state.themes.has('ski'));
   const mbUpcomingBtn = document.getElementById('mobileQuickUpcoming');
   styleToggleBtn(mbUpcomingBtn, state.status === 'upcoming');
   if (state.status !== 'upcoming') {
@@ -693,12 +795,47 @@ function renderBadgeHtml(h) {
       ${esc(h.brand)}
     </span>
     <span class="px-1.5 py-0.5 rounded-md text-xs border ${tierCls}">${TIER_META[h.tier].label}</span>`;
+  if (h.stayType !== 'urban') {
+    out += `<span class="px-1.5 py-0.5 rounded-md text-xs border border-[var(--border)] bg-[var(--sidebar)] text-[var(--muted-foreground)]">${esc(STAY_TYPES[h.stayType].label)}</span>`;
+  }
   if (st) {
     const stColor = getStatusColor(st.kind);
     const bgStyle = st.kind === 'upcoming' ? 'var(--upcoming-soft)' : 'var(--content)';
     out += `<span class="px-1.5 py-0.5 rounded-md text-xs font-medium border" style="color:${stColor};border-color:${stColor};background:${bgStyle};">${esc(st.text)}</span>`;
   }
   return out;
+}
+
+function renderThemePillsHtml(h, { compact = false, clickable = false, max = 99 } = {}) {
+  if (!h.themes || !h.themes.length) return '';
+  const shown = h.themes.slice(0, max);
+  const rest = h.themes.length - shown.length;
+  const pills = shown.map((tid) => {
+    const t = THEMES[tid];
+    if (!t) return '';
+    if (clickable) {
+      return `
+        <button type="button" data-filter-theme="${t.id}" title="${esc(`点击筛选「${t.label}」酒店（${t.desc}）`)}"
+          class="detail-theme-filter cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] transition">
+          ${renderThemeIconSvg(t.id, 'w-3.5 h-3.5 shrink-0', t.color)}
+          <span>${esc(t.label)}</span>
+        </button>`;
+    }
+    if (compact) {
+      return `
+        <span class="inline-flex items-center gap-1 px-1.5 py-px rounded text-[11px] bg-[var(--sidebar)] border border-[var(--card-border)] text-[var(--muted-foreground)]">
+          <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${t.color};"></span>
+          <span>${esc(t.short)}</span>
+        </span>`;
+    }
+    return `
+      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]">
+        ${renderThemeIconSvg(t.id, 'w-3 h-3 shrink-0', t.color)}
+        <span>${esc(t.label)}</span>
+      </span>`;
+  }).join('');
+  const more = rest > 0 ? `<span class="text-[11px] text-[var(--muted-foreground)] font-mono">+${rest}</span>` : '';
+  return pills + more;
 }
 
 function renderFallbackThumb(h, compact = false) {
@@ -717,8 +854,15 @@ function renderSideList(sorted) {
   const geoCtx = state.city
     ? `${state.province} · ${state.city}`
     : (state.province ? `${state.province}` : (state.region !== 'all' ? REGION_LABELS[state.region] : '大中华区全景'));
-  const statusSuffix = state.status === 'upcoming' ? ' · 即将开业' : (state.status === 'open' ? ' · 仅在营' : '');
-  document.getElementById('sideListContext').textContent = `${geoCtx}${statusSuffix}`;
+  const ctxParts = [geoCtx];
+  if (state.stayType === 'resort_all') ctxParts.push('度假酒店');
+  else if (state.stayType !== 'all') ctxParts.push(STAY_TYPES[state.stayType].label);
+  if (state.themes.size > 0) {
+    ctxParts.push(Array.from(state.themes).map((t) => THEMES[t].short).join('+'));
+  }
+  if (state.status === 'upcoming') ctxParts.push('即将开业');
+  else if (state.status === 'open') ctxParts.push('仅在营');
+  document.getElementById('sideListContext').textContent = ctxParts.join(' · ');
 
   const el = document.getElementById('sideHotelList');
   if (!sorted.length) {
@@ -763,6 +907,7 @@ function renderSideList(sorted) {
             <span class="text-xs font-mono tabular-nums px-1.5 py-0.5 rounded bg-[var(--sidebar)] border border-[var(--card-border)] text-[var(--foreground)]">${h.baseArea}㎡起</span>
             ${metaRowHtml}
           </div>
+          ${h.themes.length ? `<div class="mt-1 flex flex-wrap items-center gap-1">${renderThemePillsHtml(h, { compact: true, max: 3 })}</div>` : ''}
         </div>
       </button>`;
   }).join('');
@@ -811,6 +956,7 @@ function renderGrid(sorted) {
               </div>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-2">${esc(h.highlights)}</p>
+            ${h.themes.length ? `<div class="flex flex-wrap items-center gap-1 pt-0.5">${renderThemePillsHtml(h)}</div>` : ''}
           </div>
         </div>
 
@@ -884,7 +1030,10 @@ function renderTable(sorted) {
                ${h.renoYear ? `<span class="ml-1" style="color:var(--link);">${h.renoYear}翻新</span>` : ''}
                ${st && st.kind === 'new' ? `<span class="ml-1 font-sans font-medium" style="color:var(--success);">新开</span>` : ''}`}
         </td>
-        <td class="py-2.5 px-3 text-[var(--muted-foreground)] max-w-[280px] truncate" title="${esc(h.highlights)}">${esc(h.highlights)}</td>
+        <td class="py-2.5 px-3 text-[var(--muted-foreground)] max-w-[300px]" title="${esc(h.highlights)}">
+          ${h.themes.length ? `<div class="flex flex-wrap items-center gap-1 mb-1">${renderThemePillsHtml(h, { compact: true, max: 3 })}</div>` : ''}
+          <div class="truncate">${esc(h.highlights)}</div>
+        </td>
       </tr>`;
   }).join('');
 }
@@ -1105,11 +1254,22 @@ function openHotelDetail(id) {
     </div>
 
     <div class="space-y-1.5">
-      <div class="font-medium text-[var(--foreground)]">位置与集团归属</div>
+      <div class="font-medium text-[var(--foreground)]">位置、定位与集团归属</div>
       <div class="text-[var(--muted-foreground)] leading-relaxed">
-        所属阵营：<span class="text-[var(--foreground)] font-medium">${esc(g.name)}（${esc(g.en)}）</span> · 区域：<span class="text-[var(--foreground)]">${REGION_LABELS[h.region]} / ${esc(h.province)} / ${esc(h.city)}（${esc(h.district)}）</span>
+        所属阵营：<span class="text-[var(--foreground)] font-medium">${esc(g.name)}（${esc(g.en)}）</span> · 定位：<span class="text-[var(--foreground)] font-medium">${esc(STAY_TYPES[h.stayType].label)}</span> · 区域：<span class="text-[var(--foreground)]">${REGION_LABELS[h.region]} / ${esc(h.province)} / ${esc(h.city)}（${esc(h.district)}）</span>
       </div>
     </div>
+
+    ${h.themes.length ? `
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-medium text-[var(--foreground)]">度假与特色标签</span>
+          <span class="text-[11px] text-[var(--muted-foreground)]">点击标签快速筛选同类酒店</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${renderThemePillsHtml(h, { clickable: true })}
+        </div>
+      </div>` : ''}
 
     <div class="space-y-1.5">
       <div class="font-medium text-[var(--foreground)]">标志性亮点</div>
@@ -1180,6 +1340,8 @@ function renderAll() {
 function resetAllFilters() {
   state.search = '';
   state.status = 'all';
+  state.stayType = 'all';
+  state.themes.clear();
   state.region = 'all';
   state.tier = 'all';
   state.groups.clear();
@@ -1221,6 +1383,20 @@ function bindEvents() {
   document.getElementById('searchInput').addEventListener('input', (e) => handleSearch(e.target.value));
   document.getElementById('mobileSearchInput').addEventListener('input', (e) => handleSearch(e.target.value));
 
+  document.getElementById('mobileQuickResort').addEventListener('click', () => {
+    state.stayType = (state.stayType === 'resort_all' || state.stayType === 'resort') ? 'all' : 'resort_all';
+    renderAll();
+  });
+  document.getElementById('mobileQuickHotspring').addEventListener('click', () => {
+    if (state.themes.has('hotspring')) state.themes.delete('hotspring');
+    else state.themes.add('hotspring');
+    renderAll();
+  });
+  document.getElementById('mobileQuickSki').addEventListener('click', () => {
+    if (state.themes.has('ski')) state.themes.delete('ski');
+    else state.themes.add('ski');
+    renderAll();
+  });
   document.getElementById('mobileQuickUpcoming').addEventListener('click', () => {
     state.status = state.status === 'upcoming' ? 'all' : 'upcoming';
     if (state.status === 'upcoming') state.freshness = 'all';
@@ -1244,6 +1420,27 @@ function bindEvents() {
       }
       renderAll();
     });
+  });
+
+  document.querySelectorAll('.stay-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.stayType = btn.dataset.stay;
+      renderAll();
+    });
+  });
+
+  document.getElementById('themeChips').addEventListener('click', (e) => {
+    const btn = e.target.closest('.theme-chip');
+    if (!btn) return;
+    const tid = btn.dataset.theme;
+    if (state.themes.has(tid)) state.themes.delete(tid);
+    else state.themes.add(tid);
+    renderAll();
+  });
+
+  document.getElementById('clearThemesBtn').addEventListener('click', () => {
+    state.themes.clear();
+    renderAll();
   });
 
   document.querySelectorAll('.region-btn').forEach((btn) => {
@@ -1401,7 +1598,18 @@ function bindEvents() {
       return;
     }
     const jump = e.target.closest('.jump-hotel-btn');
-    if (jump) openHotelDetail(Number(jump.dataset.jumpHotel));
+    if (jump) {
+      openHotelDetail(Number(jump.dataset.jumpHotel));
+      return;
+    }
+    const themeFilterBtn = e.target.closest('.detail-theme-filter');
+    if (themeFilterBtn) {
+      const tid = themeFilterBtn.dataset.filterTheme;
+      closeHotelDetail();
+      state.themes.clear();
+      state.themes.add(tid);
+      renderAll();
+    }
   });
 
   // Lightbox controls
@@ -1638,7 +1846,8 @@ function bindEvents() {
                 <span class="w-2 h-2 rounded-full shrink-0" style="background:${g.color};"></span>
                 <span class="truncate">${esc(h.name)}</span>
               </div>
-              <div class="text-[var(--muted-foreground)] mt-0.5">${esc(g.short)} · ${esc(h.brand)} · ${TIER_META[h.tier].label}</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">${esc(g.short)} · ${esc(h.brand)} · ${TIER_META[h.tier].label}${h.stayType !== 'urban' ? ` · ${esc(STAY_TYPES[h.stayType].short)}` : ''}</div>
+              ${h.themes.length ? `<div class="mt-1 flex flex-wrap items-center gap-1">${renderThemePillsHtml(h, { compact: true, max: 3 })}</div>` : ''}
               <div class="mt-1 flex items-center gap-2 font-mono text-[var(--foreground)]">
                 ${pinMetaRow}
               </div>

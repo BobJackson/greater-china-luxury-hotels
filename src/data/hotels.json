@@ -17,7 +17,9 @@
     "baseArea": 55,
     "maxArea": 380,
     "rooms": 119,
-    "highlights": "亮马河私密艺术花园，米其林星级意餐与24小时客房早餐"
+    "highlights": "亮马河私密艺术花园，米其林星级意餐与24小时客房早餐",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 2,
@@ -37,7 +39,11 @@
     "baseArea": 62,
     "maxArea": 400,
     "rooms": 82,
-    "highlights": "历史总商会与现代摩天双楼合璧，绝佳外滩与陆家嘴天际线"
+    "highlights": "历史总商会与现代摩天双楼合璧，绝佳外滩与陆家嘴天际线",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 3,
@@ -57,7 +63,11 @@
     "baseArea": 158,
     "maxArea": 428,
     "rooms": 87,
-    "highlights": "中国首家丽思卡尔顿隐世，全独栋藏式奢华别墅直面雪山森林"
+    "highlights": "中国首家丽思卡尔顿隐世，全独栋藏式奢华别墅直面雪山森林",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 4,
@@ -77,7 +87,9 @@
     "baseArea": 52,
     "maxArea": 320,
     "rooms": 204,
-    "highlights": "2026年3月开业，华中首家丽思卡尔顿（万豪在华第700家里程碑），踞330米云端基础房52㎡起"
+    "highlights": "2026年3月开业，华中首家丽思卡尔顿（万豪在华第700家里程碑），踞330米云端基础房52㎡起",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 5,
@@ -97,7 +109,9 @@
     "baseArea": 50,
     "maxArea": 248,
     "rooms": 190,
-    "highlights": "2025年新启幕，姑苏老城与现代园林意境交融的顶奢新作"
+    "highlights": "2025年新启幕，姑苏老城与现代园林意境交融的顶奢新作",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 6,
@@ -117,7 +131,9 @@
     "baseArea": 50,
     "maxArea": 410,
     "rooms": 285,
-    "highlights": "雄踞国金中心高空，Flair顶层露台酒吧直面东方明珠与外滩"
+    "highlights": "雄踞国金中心高空，Flair顶层露台酒吧直面东方明珠与外滩",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 7,
@@ -137,7 +153,9 @@
     "baseArea": 38,
     "maxArea": 260,
     "rooms": 593,
-    "highlights": "南京西路地标经典焕新，行政酒廊与意式餐饮口碑出众"
+    "highlights": "南京西路地标经典焕新，行政酒廊与意式餐饮口碑出众",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 8,
@@ -157,7 +175,9 @@
     "baseArea": 42,
     "maxArea": 360,
     "rooms": 305,
-    "highlights": "毗邻SKP，经典英伦庄园风格与高水准丽思行政礼遇"
+    "highlights": "毗邻SKP，经典英伦庄园风格与高水准丽思行政礼遇",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 9,
@@ -177,7 +197,9 @@
     "baseArea": 50,
     "maxArea": 280,
     "rooms": 252,
-    "highlights": "金融街核心现代东方美学，基础房50㎡起配宽敞大理石浴缸"
+    "highlights": "金融街核心现代东方美学，基础房50㎡起配宽敞大理石浴缸",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 10,
@@ -197,7 +219,9 @@
     "baseArea": 50,
     "maxArea": 350,
     "rooms": 295,
-    "highlights": "立于德基广场云端，梁志天操刀融合民国风华与现代奢华"
+    "highlights": "立于德基广场云端，梁志天操刀融合民国风华与现代奢华",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 11,
@@ -217,7 +241,9 @@
     "baseArea": 50,
     "maxArea": 280,
     "rooms": 283,
-    "highlights": "西北奢华标杆，盛唐建筑语汇与顶级行政酒廊餐饮体验"
+    "highlights": "西北奢华标杆，盛唐建筑语汇与顶级行政酒廊餐饮体验",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 12,
@@ -237,7 +263,9 @@
     "baseArea": 50,
     "maxArea": 320,
     "rooms": 352,
-    "highlights": "西南首家丽思卡尔顿，融入川西院落与茶馆文化，水疗出众"
+    "highlights": "西南首家丽思卡尔顿，融入川西院落与茶馆文化，水疗出众",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 13,
@@ -257,7 +285,9 @@
     "baseArea": 50,
     "maxArea": 330,
     "rooms": 351,
-    "highlights": "珠江新城经典欧式奢华，米其林二星丽轩中餐厅坐镇"
+    "highlights": "珠江新城经典欧式奢华，米其林二星丽轩中餐厅坐镇",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 14,
@@ -277,7 +307,9 @@
     "baseArea": 50,
     "maxArea": 420,
     "rooms": 280,
-    "highlights": "福田CBD核心，翻新后呈现现代雅致格调，毗邻会展中心"
+    "highlights": "福田CBD核心，翻新后呈现现代雅致格调，毗邻会展中心",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 15,
@@ -297,7 +329,9 @@
     "baseArea": 50,
     "maxArea": 310,
     "rooms": 366,
-    "highlights": "东北高空奢华地标，50㎡起眺望松花江四季与冰雪天际线"
+    "highlights": "东北高空奢华地标，50㎡起眺望松花江四季与冰雪天际线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 16,
@@ -317,7 +351,12 @@
     "baseArea": 60,
     "maxArea": 350,
     "rooms": 446,
-    "highlights": "亚龙湾亲子与海滨顶奢常青树，近年焕新客房并拥私属沙滩"
+    "highlights": "亚龙湾亲子与海滨顶奢常青树，近年焕新客房并拥私属沙滩",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 17,
@@ -337,7 +376,9 @@
     "baseArea": 60,
     "maxArea": 320,
     "rooms": 191,
-    "highlights": "中国首家高尔夫球场丽思卡尔顿，基础房60㎡起尽览果岭绿意"
+    "highlights": "中国首家高尔夫球场丽思卡尔顿，基础房60㎡起尽览果岭绿意",
+    "stayType": "resort",
+    "themes": []
   },
   {
     "id": 18,
@@ -357,7 +398,11 @@
     "baseArea": 50,
     "maxArea": 380,
     "rooms": 277,
-    "highlights": "欧式新古典宫殿建筑地标，基础房50㎡起，外事接待级奢华服务"
+    "highlights": "欧式新古典宫殿建筑地标，基础房50㎡起，外事接待级奢华服务",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 19,
@@ -377,7 +422,9 @@
     "baseArea": 50,
     "maxArea": 415,
     "rooms": 312,
-    "highlights": "坐落ICC 102-118层全球最高云端酒店之一，俯瞰维港全景"
+    "highlights": "坐落ICC 102-118层全球最高云端酒店之一，俯瞰维港全景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 20,
@@ -397,7 +444,9 @@
     "baseArea": 105,
     "maxArea": 400,
     "rooms": 236,
-    "highlights": "全球首家全套房丽思卡尔顿，基础套房105㎡起尽享极致空间"
+    "highlights": "全球首家全套房丽思卡尔顿，基础套房105㎡起尽享极致空间",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 21,
@@ -417,7 +466,9 @@
     "baseArea": 52,
     "maxArea": 320,
     "rooms": 289,
-    "highlights": "2025年3月开业，前海湾新晋高空奢华，深圳第二家瑞吉"
+    "highlights": "2025年3月开业，前海湾新晋高空奢华，深圳第二家瑞吉",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 22,
@@ -437,7 +488,9 @@
     "baseArea": 45,
     "maxArea": 288,
     "rooms": 192,
-    "highlights": "2024年10月焕新启幕（瑞吉全球第60家），十六铺外滩一线江景与海派Art Deco私邸"
+    "highlights": "2024年10月焕新启幕（瑞吉全球第60家），十六铺外滩一线江景与海派Art Deco私邸",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 23,
@@ -457,7 +510,11 @@
     "baseArea": 42,
     "maxArea": 260,
     "rooms": 258,
-    "highlights": "亚太首家瑞吉，毗邻使馆区，拥天然地下温泉水疗与私家花园"
+    "highlights": "亚太首家瑞吉，毗邻使馆区，拥天然地下温泉水疗与私家花园",
+    "stayType": "urban",
+    "themes": [
+      "hotspring"
+    ]
   },
   {
     "id": 24,
@@ -477,7 +534,9 @@
     "baseArea": 46,
     "maxArea": 280,
     "rooms": 491,
-    "highlights": "BESPOKE艺术收藏馆式空间，经典英式管家与马刀开香槟仪式"
+    "highlights": "BESPOKE艺术收藏馆式空间，经典英式管家与马刀开香槟仪式",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 25,
@@ -497,7 +556,9 @@
     "baseArea": 46,
     "maxArea": 325,
     "rooms": 290,
-    "highlights": "雄踞441.8米京基100大厦75-100层云端，96层空中大堂俯瞰深港双城天际线"
+    "highlights": "雄踞441.8米京基100大厦75-100层云端，96层空中大堂俯瞰深港双城天际线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 26,
@@ -517,7 +578,9 @@
     "baseArea": 65,
     "maxArea": 325,
     "rooms": 279,
-    "highlights": "紧邻太古里与IFS，全系豪华客房65㎡起配3.7米挑高，空间傲视西南城中奢华"
+    "highlights": "紧邻太古里与IFS，全系豪华客房65㎡起配3.7米挑高，空间傲视西南城中奢华",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 27,
@@ -537,7 +600,9 @@
     "baseArea": 44,
     "maxArea": 427,
     "rooms": 274,
-    "highlights": "建筑大师SOM操刀海河畔标志性悬浮方块建筑，步行即达意式风情区与解放桥"
+    "highlights": "建筑大师SOM操刀海河畔标志性悬浮方块建筑，步行即达意式风情区与解放桥",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 28,
@@ -557,7 +622,9 @@
     "baseArea": 50,
     "maxArea": 350,
     "rooms": 231,
-    "highlights": "盘踞海天中心58-78层云端，50㎡起俯瞰浮山湾与红瓦绿树"
+    "highlights": "盘踞海天中心58-78层云端，50㎡起俯瞰浮山湾与红瓦绿树",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 29,
@@ -577,7 +644,9 @@
     "baseArea": 48,
     "maxArea": 300,
     "rooms": 188,
-    "highlights": "高铁枢纽旁云端奢华，服务口碑长期领跑华中高端市场"
+    "highlights": "高铁枢纽旁云端奢华，服务口碑长期领跑华中高端市场",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 30,
@@ -597,7 +666,9 @@
     "baseArea": 60,
     "maxArea": 340,
     "rooms": 251,
-    "highlights": "基础房60㎡起，隔海直望澳门塔与港珠澳大桥璀璨夜景"
+    "highlights": "基础房60㎡起，隔海直望澳门塔与港珠澳大桥璀璨夜景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 31,
@@ -617,7 +688,11 @@
     "baseArea": 52,
     "maxArea": 290,
     "rooms": 162,
-    "highlights": "高原顶奢标杆，全弥散供氧、金色泳池与远眺布达拉宫景观"
+    "highlights": "高原顶奢标杆，全弥散供氧、金色泳池与远眺布达拉宫景观",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 32,
@@ -637,7 +712,12 @@
     "baseArea": 73,
     "maxArea": 450,
     "rooms": 396,
-    "highlights": "基础房73㎡起，游艇码头、透明恒温泳池与大片私密海景别墅"
+    "highlights": "基础房73㎡起，游艇码头、透明恒温泳池与大片私密海景别墅",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 33,
@@ -657,7 +737,9 @@
     "baseArea": 50,
     "maxArea": 240,
     "rooms": 129,
-    "highlights": "傅厚民操刀新派港式府邸美学，双米其林二星餐厅（润与L'Envol）"
+    "highlights": "傅厚民操刀新派港式府邸美学，双米其林二星餐厅（润与L'Envol）",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 34,
@@ -677,7 +759,9 @@
     "baseArea": 53,
     "maxArea": 477,
     "rooms": 400,
-    "highlights": "基础房53㎡起，24小时瑞吉管家与高雅爵士风情瑞吉酒吧"
+    "highlights": "基础房53㎡起，24小时瑞吉管家与高雅爵士风情瑞吉酒吧",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 35,
@@ -697,7 +781,12 @@
     "baseArea": 60,
     "maxArea": 360,
     "rooms": 151,
-    "highlights": "2026年6月正式开业，中国第三家艾迪逊，隐匿苍山半山直面洱海，基础房60㎡起"
+    "highlights": "2026年6月正式开业，中国第三家艾迪逊，隐匿苍山半山直面洱海，基础房60㎡起",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "lake"
+    ]
   },
   {
     "id": 36,
@@ -717,7 +806,11 @@
     "baseArea": 43,
     "maxArea": 190,
     "rooms": 145,
-    "highlights": "伊恩·施拉格极简潮流奢华，百年电力大楼改造，顶楼露台直望浦东"
+    "highlights": "伊恩·施拉格极简潮流奢华，百年电力大楼改造，顶楼露台直望浦东",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 37,
@@ -737,7 +830,11 @@
     "baseArea": 63,
     "maxArea": 340,
     "rooms": 512,
-    "highlights": "2万㎡人造私人海洋、极简原木设计美学与星空吧顶流打卡地"
+    "highlights": "2万㎡人造私人海洋、极简原木设计美学与星空吧顶流打卡地",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 38,
@@ -757,7 +854,9 @@
     "baseArea": 42,
     "maxArea": 260,
     "rooms": 2405,
-    "highlights": "2025年2月焕新启幕（原澳门喜来登全面升级），英伦梅菲尔奢雅格调"
+    "highlights": "2025年2月焕新启幕（原澳门喜来登全面升级），英伦梅菲尔奢雅格调",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 39,
@@ -777,7 +876,9 @@
     "baseArea": 48,
     "maxArea": 240,
     "rooms": 316,
-    "highlights": "浦东经典奢华物业（原上海瑞吉），基础房48㎡起，大中华区现存6家翡世之选之一"
+    "highlights": "浦东经典奢华物业（原上海瑞吉），基础房48㎡起，大中华区现存6家翡世之选之一",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 40,
@@ -797,7 +898,9 @@
     "baseArea": 45,
     "maxArea": 215,
     "rooms": 205,
-    "highlights": "一线钱塘江景，法式新古典建筑语汇与开阔江景露台"
+    "highlights": "一线钱塘江景，法式新古典建筑语汇与开阔江景露台",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 41,
@@ -817,7 +920,11 @@
     "baseArea": 48,
     "maxArea": 270,
     "rooms": 304,
-    "highlights": "紧邻扎哈·哈迪德设计艺术中心，演绎现代桃花源诗意美学"
+    "highlights": "紧邻扎哈·哈迪德设计艺术中心，演绎现代桃花源诗意美学",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 42,
@@ -837,7 +944,11 @@
     "baseArea": 50,
     "maxArea": 360,
     "rooms": 292,
-    "highlights": "依山面海巴伐利亚古堡地标，50㎡起俯瞰星海广场与黄海"
+    "highlights": "依山面海巴伐利亚古堡地标，50㎡起俯瞰星海广场与黄海",
+    "stayType": "urban_resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 43,
@@ -857,7 +968,9 @@
     "baseArea": 48,
     "maxArea": 300,
     "rooms": 290,
-    "highlights": "广西云端奢华地标，盘踞400米摩天高楼顶部，融入壮乡莲韵"
+    "highlights": "广西云端奢华地标，盘踞400米摩天高楼顶部，融入壮乡莲韵",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 44,
@@ -877,7 +990,9 @@
     "baseArea": 37,
     "maxArea": 258,
     "rooms": 557,
-    "highlights": "扎哈事务所建筑新作，大中华区首设专业音乐录制室W Sound Suite"
+    "highlights": "扎哈事务所建筑新作，大中华区首设专业音乐录制室W Sound Suite",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 45,
@@ -897,7 +1012,9 @@
     "baseArea": 46,
     "maxArea": 388,
     "rooms": 374,
-    "highlights": "北外滩标志性霓虹江景露台泳池，将海派潮流与先锋设计拉满"
+    "highlights": "北外滩标志性霓虹江景露台泳池，将海派潮流与先锋设计拉满",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 46,
@@ -917,7 +1034,9 @@
     "baseArea": 63,
     "maxArea": 360,
     "rooms": 385,
-    "highlights": "亚洲最大W酒店之一，基础房63㎡起，盛唐迷宫光影与南湖景致"
+    "highlights": "亚洲最大W酒店之一，基础房63㎡起，盛唐迷宫光影与南湖景致",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 47,
@@ -937,7 +1056,9 @@
     "baseArea": 50,
     "maxArea": 300,
     "rooms": 297,
-    "highlights": "基础房50㎡起，将大熊猫、竹林与川蜀潮酷夜生活融为一体"
+    "highlights": "基础房50㎡起，将大熊猫、竹林与川蜀潮酷夜生活融为一体",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 48,
@@ -957,7 +1078,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 293,
-    "highlights": "以闽南音乐与海洋霓虹为灵感，潮流年轻客群的鹭岛聚场"
+    "highlights": "以闽南音乐与海洋霓虹为灵感，潮流年轻客群的鹭岛聚场",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 49,
@@ -977,7 +1100,9 @@
     "baseArea": 52,
     "maxArea": 280,
     "rooms": 345,
-    "highlights": "基础房52㎡起，星际赛博风格与潮流酒吧契合星城不夜基因"
+    "highlights": "基础房52㎡起，星际赛博风格与潮流酒吧契合星城不夜基因",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 50,
@@ -997,7 +1122,9 @@
     "baseArea": 46,
     "maxArea": 340,
     "rooms": 317,
-    "highlights": "中国内地首家W酒店，Yabu Pushelberg设计客房近年完成焕新"
+    "highlights": "中国内地首家W酒店，Yabu Pushelberg设计客房近年完成焕新",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 51,
@@ -1017,7 +1144,9 @@
     "baseArea": 46,
     "maxArea": 320,
     "rooms": 379,
-    "highlights": "悬浮园林先锋设计，直连苏州中心并俯瞰金鸡湖与东方之门"
+    "highlights": "悬浮园林先锋设计，直连苏州中心并俯瞰金鸡湖与东方之门",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 52,
@@ -1037,7 +1166,9 @@
     "baseArea": 40,
     "maxArea": 200,
     "rooms": 393,
-    "highlights": "76楼全港最高户外恒温泳池WET，直通圆方商场与机场快线"
+    "highlights": "76楼全港最高户外恒温泳池WET，直通圆方商场与机场快线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 53,
@@ -1057,7 +1188,9 @@
     "baseArea": 43,
     "maxArea": 365,
     "rooms": 405,
-    "highlights": "信义区核心潮流地标，部分房型直面台北101，客房近年微调翻新"
+    "highlights": "信义区核心潮流地标，部分房型直面台北101，客房近年微调翻新",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 54,
@@ -1077,7 +1210,9 @@
     "baseArea": 41,
     "maxArea": 205,
     "rooms": 413,
-    "highlights": "2026年11月启幕，万豪国际大中华区第800家里程碑酒店，三线地铁交汇枢纽"
+    "highlights": "2026年11月启幕，万豪国际大中华区第800家里程碑酒店，三线地铁交汇枢纽",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 55,
@@ -1097,7 +1232,9 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 298,
-    "highlights": "2024年2月全新开业，山西首家JW万豪奢华旗舰，领衔三晋高端商旅"
+    "highlights": "2024年2月全新开业，山西首家JW万豪奢华旗舰，领衔三晋高端商旅",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 56,
@@ -1117,7 +1254,9 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 333,
-    "highlights": "西北首家JW万豪，静谧东方雅苑风格与开阔高空城景"
+    "highlights": "西北首家JW万豪，静谧东方雅苑风格与开阔高空城景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 57,
@@ -1137,7 +1276,9 @@
     "baseArea": 46,
     "maxArea": 240,
     "rooms": 287,
-    "highlights": "城南高空商务奢华代表，行政酒廊与餐饮口碑稳健"
+    "highlights": "城南高空商务奢华代表，行政酒廊与餐饮口碑稳健",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 58,
@@ -1157,7 +1298,9 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 248,
-    "highlights": "宁夏奢华酒店天花板，塞上江南意境与高端宴会商务配置"
+    "highlights": "宁夏奢华酒店天花板，塞上江南意境与高端宴会商务配置",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 59,
@@ -1177,7 +1320,11 @@
     "baseArea": 45,
     "maxArea": 220,
     "rooms": 265,
-    "highlights": "2021年开业（万豪上海第50店），三面环金海湖与上海之鱼生态公园，城市微度假热门"
+    "highlights": "2021年开业（万豪上海第50店），三面环金海湖与上海之鱼生态公园，城市微度假热门",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 60,
@@ -1197,7 +1344,9 @@
     "baseArea": 45,
     "maxArea": 270,
     "rooms": 515,
-    "highlights": "中国首家JW侯爵（原上海鲁能JW万豪侯爵），SOM建筑设计配震撼中庭与开阔黄浦江景"
+    "highlights": "中国首家JW侯爵（原上海鲁能JW万豪侯爵），SOM建筑设计配震撼中庭与开阔黄浦江景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 61,
@@ -1217,7 +1366,9 @@
     "baseArea": 38,
     "maxArea": 240,
     "rooms": 333,
-    "highlights": "盘踞人民广场明天广场38层以上高空，标志性高层图书馆酒廊俯瞰浦西与浦东全景"
+    "highlights": "盘踞人民广场明天广场38层以上高空，标志性高层图书馆酒廊俯瞰浦西与浦东全景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 62,
@@ -1237,7 +1388,9 @@
     "baseArea": 48,
     "maxArea": 280,
     "rooms": 416,
-    "highlights": "傲踞280米郑州地标“大玉米”千玺广场云端，全景俯瞰如意湖"
+    "highlights": "傲踞280米郑州地标“大玉米”千玺广场云端，全景俯瞰如意湖",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 63,
@@ -1257,7 +1410,9 @@
     "baseArea": 42,
     "maxArea": 240,
     "rooms": 588,
-    "highlights": "毗邻SKP与丽思卡尔顿，2023年完成客房全面翻新焕发新生"
+    "highlights": "毗邻SKP与丽思卡尔顿，2023年完成客房全面翻新焕发新生",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 64,
@@ -1277,7 +1432,11 @@
     "baseArea": 68,
     "maxArea": 400,
     "rooms": 160,
-    "highlights": "原三亚御海棠豪华精选2019翻牌升级，西班牙庄园低密全庭院，基础房68㎡起"
+    "highlights": "原三亚御海棠豪华精选2019翻牌升级，西班牙庄园低密全庭院，基础房68㎡起",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 65,
@@ -1297,7 +1456,12 @@
     "baseArea": 54,
     "maxArea": 260,
     "rooms": 435,
-    "highlights": "依山傍大东海湾，基础房54㎡起，大型亲子水乐园与便捷市区位置兼得"
+    "highlights": "依山傍大东海湾，基础房54㎡起，大型亲子水乐园与便捷市区位置兼得",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 66,
@@ -1317,7 +1481,9 @@
     "baseArea": 34,
     "maxArea": 210,
     "rooms": 608,
-    "highlights": "金钟核心商旅常青树，翻新客房雅致高效，万豪金殿米其林星级"
+    "highlights": "金钟核心商旅常青树，翻新客房雅致高效，万豪金殿米其林星级",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 67,
@@ -1337,7 +1503,11 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 1015,
-    "highlights": "亚洲最大JW万豪，直享天浪淘园空中冲浪池，家庭与商务双优"
+    "highlights": "亚洲最大JW万豪，直享天浪淘园空中冲浪池，家庭与商务双优",
+    "stayType": "urban_resort",
+    "themes": [
+      "family"
+    ]
   },
   {
     "id": 68,
@@ -1357,7 +1527,9 @@
     "baseArea": 40,
     "maxArea": 220,
     "rooms": 671,
-    "highlights": "2026年9月盛大启幕，京城首家万豪侯爵旗舰，毗邻鸟巢与国家会议中心二期"
+    "highlights": "2026年9月盛大启幕，京城首家万豪侯爵旗舰，毗邻鸟巢与国家会议中心二期",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 69,
@@ -1377,7 +1549,9 @@
     "baseArea": 38,
     "maxArea": 220,
     "rooms": 712,
-    "highlights": "人民广场绝对市中心，升级为侯爵旗舰并完成客房翻新"
+    "highlights": "人民广场绝对市中心，升级为侯爵旗舰并完成客房翻新",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 70,
@@ -1397,7 +1571,9 @@
     "baseArea": 44,
     "maxArea": 240,
     "rooms": 340,
-    "highlights": "CCD设计南山云端高空商务标杆，直眺深圳湾与春笋"
+    "highlights": "CCD设计南山云端高空商务标杆，直眺深圳湾与春笋",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 71,
@@ -1417,7 +1593,9 @@
     "baseArea": 40,
     "maxArea": 260,
     "rooms": 502,
-    "highlights": "大直水岸国际会展五星，高楼层坐拥松山机场与台北101远景"
+    "highlights": "大直水岸国际会展五星，高楼层坐拥松山机场与台北101远景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 72,
@@ -1437,7 +1615,9 @@
     "baseArea": 46,
     "maxArea": 280,
     "rooms": 700,
-    "highlights": "南台湾最大国际五星，基础房46㎡起配大型水疗及宴会设施"
+    "highlights": "南台湾最大国际五星，基础房46㎡起配大型水疗及宴会设施",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 73,
@@ -1457,7 +1637,9 @@
     "baseArea": 45,
     "maxArea": 200,
     "rooms": 295,
-    "highlights": "2025年新启幕，沿袭新一代焕活康体设计理念与天梦之床"
+    "highlights": "2025年新启幕，沿袭新一代焕活康体设计理念与天梦之床",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 74,
@@ -1477,7 +1659,9 @@
     "baseArea": 45,
     "maxArea": 190,
     "rooms": 280,
-    "highlights": "2025新开业，长江沿岸三峡门户国际五星新地标"
+    "highlights": "2025新开业，长江沿岸三峡门户国际五星新地标",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 75,
@@ -1497,7 +1681,9 @@
     "baseArea": 42,
     "maxArea": 200,
     "rooms": 310,
-    "highlights": "包河核心老牌五星，毗邻包公园与万达广场，2021焕新客房与天梦之床"
+    "highlights": "包河核心老牌五星，毗邻包公园与万达广场，2021焕新客房与天梦之床",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 76,
@@ -1517,7 +1703,12 @@
     "baseArea": 55,
     "maxArea": 280,
     "rooms": 448,
-    "highlights": "基础房55㎡起，拥有400米河道泳池并紧邻三亚国际免税城"
+    "highlights": "基础房55㎡起，拥有400米河道泳池并紧邻三亚国际免税城",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 77,
@@ -1537,7 +1728,12 @@
     "baseArea": 46,
     "maxArea": 200,
     "rooms": 205,
-    "highlights": "北台湾人气国际五星度假村，全房带山景阳台及海岛风情泳池"
+    "highlights": "北台湾人气国际五星度假村，全房带山景阳台及海岛风情泳池",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "family"
+    ]
   },
   {
     "id": 78,
@@ -1557,7 +1753,9 @@
     "baseArea": 33,
     "maxArea": 170,
     "rooms": 782,
-    "highlights": "尖沙咀维港一线经典，2024年完成客房现代化翻新升级"
+    "highlights": "尖沙咀维港一线经典，2024年完成客房现代化翻新升级",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 79,
@@ -1577,7 +1775,9 @@
     "baseArea": 33,
     "maxArea": 180,
     "rooms": 688,
-    "highlights": "台北老牌旗舰五星，坐拥米其林二星请客楼中餐厅"
+    "highlights": "台北老牌旗舰五星，坐拥米其林二星请客楼中餐厅",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 80,
@@ -1597,7 +1797,12 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 511,
-    "highlights": "坐拥亚龙湾C位优质白沙滩，近年翻新升级亲子与海景客房"
+    "highlights": "坐拥亚龙湾C位优质白沙滩，近年翻新升级亲子与海景客房",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 81,
@@ -1617,7 +1822,9 @@
     "baseArea": 42,
     "maxArea": 200,
     "rooms": 390,
-    "highlights": "合肥北城商务与会展代表五星，配套宽阔无柱宴会厅与康体设施"
+    "highlights": "合肥北城商务与会展代表五星，配套宽阔无柱宴会厅与康体设施",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 82,
@@ -1637,7 +1844,9 @@
     "baseArea": 42,
     "maxArea": 210,
     "rooms": 352,
-    "highlights": "草原青城老牌国际五星商务核心，毗邻新华广场，2020翻新升级"
+    "highlights": "草原青城老牌国际五星商务核心，毗邻新华广场，2020翻新升级",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 83,
@@ -1657,7 +1866,9 @@
     "baseArea": 45,
     "maxArea": 220,
     "rooms": 344,
-    "highlights": "红谷滩核心直望赣江与滕王阁灯光秀夜景，南昌核心商务五星"
+    "highlights": "红谷滩核心直望赣江与滕王阁灯光秀夜景，南昌核心商务五星",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 84,
@@ -1677,7 +1888,9 @@
     "baseArea": 42,
     "maxArea": 180,
     "rooms": 260,
-    "highlights": "2025新开业，法式艺术格调结合新板特区四铁共构枢纽"
+    "highlights": "2025新开业，法式艺术格调结合新板特区四铁共构枢纽",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 85,
@@ -1697,7 +1910,9 @@
     "baseArea": 38,
     "maxArea": 220,
     "rooms": 160,
-    "highlights": "信义区艺术收藏名店，探索厨房自助与寒舍食谱粤菜极具人气"
+    "highlights": "信义区艺术收藏名店，探索厨房自助与寒舍食谱粤菜极具人气",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 86,
@@ -1717,7 +1932,9 @@
     "baseArea": 42,
     "maxArea": 240,
     "rooms": 761,
-    "highlights": "南京路摩天双尖塔地标，2024完成全面客房翻新重现法式风情"
+    "highlights": "南京路摩天双尖塔地标，2024完成全面客房翻新重现法式风情",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 87,
@@ -1737,7 +1954,9 @@
     "baseArea": 45,
     "maxArea": 210,
     "rooms": 196,
-    "highlights": "直面六和塔与钱塘江一桥，极简文艺风格高性价比五星"
+    "highlights": "直面六和塔与钱塘江一桥，极简文艺风格高性价比五星",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 88,
@@ -1757,7 +1976,9 @@
     "baseArea": 45,
     "maxArea": 220,
     "rooms": 337,
-    "highlights": "如恩设计融合中原龙门石窟意象与法式艺术先锋设计，郑州颜值标杆"
+    "highlights": "如恩设计融合中原龙门石窟意象与法式艺术先锋设计，郑州颜值标杆",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 89,
@@ -1777,7 +1998,9 @@
     "baseArea": 32,
     "maxArea": 160,
     "rooms": 858,
-    "highlights": "直连香港会展中心，翻新海景房坐拥维港烟花视角"
+    "highlights": "直连香港会展中心，翻新海景房坐拥维港烟花视角",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 90,
@@ -1797,7 +2020,9 @@
     "baseArea": 36,
     "maxArea": 150,
     "rooms": 104,
-    "highlights": "紧邻士林官邸绿意，顶楼无边际泳池远眺阳明山景"
+    "highlights": "紧邻士林官邸绿意，顶楼无边际泳池远眺阳明山景",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 91,
@@ -1817,7 +2042,9 @@
     "baseArea": 42,
     "maxArea": 210,
     "rooms": 340,
-    "highlights": "融入苗银蜡染民族风情的观山湖核心国际五星，紧邻观山湖公园"
+    "highlights": "融入苗银蜡染民族风情的观山湖核心国际五星，紧邻观山湖公园",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 92,
@@ -1837,7 +2064,12 @@
     "baseArea": 58,
     "maxArea": 280,
     "rooms": 507,
-    "highlights": "基础房58㎡起，热带花园与大型泻湖泳池备受亲子客群青睐"
+    "highlights": "基础房58㎡起，热带花园与大型泻湖泳池备受亲子客群青睐",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 93,
@@ -1857,7 +2089,9 @@
     "baseArea": 32,
     "maxArea": 180,
     "rooms": 818,
-    "highlights": "2025年换牌加入傲途格精选并焕新，直瞰维园与铜锣湾繁华"
+    "highlights": "2025年换牌加入傲途格精选并焕新，直瞰维园与铜锣湾繁华",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 94,
@@ -1877,7 +2111,11 @@
     "baseArea": 54,
     "maxArea": 230,
     "rooms": 216,
-    "highlights": "中国首家傲途格精选，基础房54㎡起，法式色彩与无边际海景泳池"
+    "highlights": "中国首家傲途格精选，基础房54㎡起，法式色彩与无边际海景泳池",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 95,
@@ -1897,7 +2135,9 @@
     "baseArea": 52,
     "maxArea": 290,
     "rooms": 204,
-    "highlights": "2025年10月盛大启幕，全球第三座双华尔道夫城市新作，超90%江景配阳台"
+    "highlights": "2025年10月盛大启幕，全球第三座双华尔道夫城市新作，超90%江景配阳台",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 96,
@@ -1917,7 +2157,11 @@
     "baseArea": 48,
     "maxArea": 266,
     "rooms": 260,
-    "highlights": "外滩2号百年上海总会传奇历史建筑与现代塔楼合璧，廊吧闻名遐迩"
+    "highlights": "外滩2号百年上海总会传奇历史建筑与现代塔楼合璧，廊吧闻名遐迩",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 97,
@@ -1937,7 +2181,11 @@
     "baseArea": 50,
     "maxArea": 240,
     "rooms": 175,
-    "highlights": "全铜主体建筑与明代四合院独栋套房并存，紫金阁蝉联米其林星级"
+    "highlights": "全铜主体建筑与明代四合院独栋套房并存，紫金阁蝉联米其林星级",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 98,
@@ -1957,7 +2205,9 @@
     "baseArea": 50,
     "maxArea": 330,
     "rooms": 289,
-    "highlights": "50㎡起高空Art Deco典范，空中大堂羿庭下午茶与高空恒温泳池"
+    "highlights": "50㎡起高空Art Deco典范，空中大堂羿庭下午茶与高空恒温泳池",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 99,
@@ -1977,7 +2227,9 @@
     "baseArea": 55,
     "maxArea": 280,
     "rooms": 245,
-    "highlights": "南洋华侨庄园美学典范，基础房55㎡起，鲜承中餐厅黑珍珠口碑极佳"
+    "highlights": "南洋华侨庄园美学典范，基础房55㎡起，鲜承中餐厅黑珍珠口碑极佳",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 100,
@@ -1997,7 +2249,9 @@
     "baseArea": 52,
     "maxArea": 250,
     "rooms": 275,
-    "highlights": "2024年新开业，高踞38-55层以东方悬城为灵感，基础房52㎡起"
+    "highlights": "2024年新开业，高踞38-55层以东方悬城为灵感，基础房52㎡起",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 101,
@@ -2017,7 +2271,9 @@
     "baseArea": 56,
     "maxArea": 280,
     "rooms": 300,
-    "highlights": "Yabu Pushelberg操刀，基础房56㎡起，现代艺术与前海湾景致俱佳"
+    "highlights": "Yabu Pushelberg操刀，基础房56㎡起，现代艺术与前海湾景致俱佳",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 102,
@@ -2037,7 +2293,9 @@
     "baseArea": 42,
     "maxArea": 260,
     "rooms": 728,
-    "highlights": "2022年翻新换牌为沪上最大康莱德，66层高空坐拥人民广场全景"
+    "highlights": "2022年翻新换牌为沪上最大康莱德，66层高空坐拥人民广场全景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 103,
@@ -2057,7 +2315,9 @@
     "baseArea": 52,
     "maxArea": 290,
     "rooms": 289,
-    "highlights": "马岩松MAD标志性建筑外观，基础房52㎡起直望CCTV大裤衩天际线"
+    "highlights": "马岩松MAD标志性建筑外观，基础房52㎡起直望CCTV大裤衩天际线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 104,
@@ -2077,7 +2337,9 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 309,
-    "highlights": "紧邻天汇广场与珠江，西关满洲窗元素融入现代奢华空间"
+    "highlights": "紧邻天汇广场与珠江，西关满洲窗元素融入现代奢华空间",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 105,
@@ -2097,7 +2359,9 @@
     "baseArea": 50,
     "maxArea": 280,
     "rooms": 324,
-    "highlights": "来福士双子塔高空全景，基础房50㎡起直瞰市民中心与钱塘江"
+    "highlights": "来福士双子塔高空全景，基础房50㎡起直瞰市民中心与钱塘江",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 106,
@@ -2117,7 +2381,9 @@
     "baseArea": 60,
     "maxArea": 320,
     "rooms": 241,
-    "highlights": "双子塔云端瞰海，基础房60㎡起全景直望鼓浪屿与厦门大学"
+    "highlights": "双子塔云端瞰海，基础房60㎡起全景直望鼓浪屿与厦门大学",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 107,
@@ -2137,7 +2403,9 @@
     "baseArea": 50,
     "maxArea": 300,
     "rooms": 315,
-    "highlights": "东北最高高空奢华酒店，88层空中大堂俯瞰盛京城景"
+    "highlights": "东北最高高空奢华酒店，88层空中大堂俯瞰盛京城景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 108,
@@ -2157,7 +2425,9 @@
     "baseArea": 48,
     "maxArea": 270,
     "rooms": 375,
-    "highlights": "融合意式风情与工业遗产美学，华北高颜值质感康莱德"
+    "highlights": "融合意式风情与工业遗产美学，华北高颜值质感康莱德",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 109,
@@ -2177,7 +2447,11 @@
     "baseArea": 50,
     "maxArea": 260,
     "rooms": 161,
-    "highlights": "2021新开业，群山环抱的低层藏羌院落建筑，基础房50㎡起带露台"
+    "highlights": "2021新开业，群山环抱的低层藏羌院落建筑，基础房50㎡起带露台",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 110,
@@ -2197,7 +2471,9 @@
     "baseArea": 50,
     "maxArea": 240,
     "rooms": 260,
-    "highlights": "新疆首家国际奢华旗舰，基础房50㎡起融入西域丝路美学"
+    "highlights": "新疆首家国际奢华旗舰，基础房50㎡起融入西域丝路美学",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 111,
@@ -2217,7 +2493,11 @@
     "baseArea": 63,
     "maxArea": 430,
     "rooms": 101,
-    "highlights": "法式海滨庄园全别墅+宽敞客房格局，63㎡起私密宁静"
+    "highlights": "法式海滨庄园全别墅+宽敞客房格局，63㎡起私密宁静",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 112,
@@ -2237,7 +2517,9 @@
     "baseArea": 42,
     "maxArea": 225,
     "rooms": 513,
-    "highlights": "金钟太古广场经典高空奢华，基础房42㎡在港岛颇为宽裕"
+    "highlights": "金钟太古广场经典高空奢华，基础房42㎡在港岛颇为宽裕",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 113,
@@ -2257,7 +2539,9 @@
     "baseArea": 52,
     "maxArea": 320,
     "rooms": 659,
-    "highlights": "基础房52㎡起，以标志性康莱德小熊与高性价比行政礼遇著称"
+    "highlights": "基础房52㎡起，以标志性康莱德小熊与高性价比行政礼遇著称",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 114,
@@ -2277,7 +2561,9 @@
     "baseArea": 50,
     "maxArea": 260,
     "rooms": 100,
-    "highlights": "希尔顿×SLH深度合作顶奢，馆藏达利与安迪·沃霍尔真迹，多间套房带私人泳池"
+    "highlights": "希尔顿×SLH深度合作顶奢，馆藏达利与安迪·沃霍尔真迹，多间套房带私人泳池",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 115,
@@ -2297,7 +2583,9 @@
     "baseArea": 44,
     "maxArea": 172,
     "rooms": 201,
-    "highlights": "如恩设计温润极简隐奢美学，硅藻泥环保墙面与意式餐厅La Scala出众"
+    "highlights": "如恩设计温润极简隐奢美学，硅藻泥环保墙面与意式餐厅La Scala出众",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 116,
@@ -2317,7 +2605,9 @@
     "baseArea": 42,
     "maxArea": 210,
     "rooms": 381,
-    "highlights": "2024年重返静安核心，全新演绎海派Art Deco摩登高星标准"
+    "highlights": "2024年重返静安核心，全新演绎海派Art Deco摩登高星标准",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 117,
@@ -2337,7 +2627,9 @@
     "baseArea": 45,
     "maxArea": 220,
     "rooms": 313,
-    "highlights": "甘肃首家希尔顿旗舰，2021年底启幕，高空云端大堂俯瞰黄河之都"
+    "highlights": "甘肃首家希尔顿旗舰，2021年底启幕，高空云端大堂俯瞰黄河之都",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 118,
@@ -2357,7 +2649,9 @@
     "baseArea": 46,
     "maxArea": 220,
     "rooms": 331,
-    "highlights": "2021新开业，40层以上云端大堂直面一线闽江景致"
+    "highlights": "2021新开业，40层以上云端大堂直面一线闽江景致",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 119,
@@ -2377,7 +2671,9 @@
     "baseArea": 50,
     "maxArea": 240,
     "rooms": 255,
-    "highlights": "王府井黄金地段，基础房50㎡在京城核心商圈极具空间优势"
+    "highlights": "王府井黄金地段，基础房50㎡在京城核心商圈极具空间优势",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 120,
@@ -2397,7 +2693,11 @@
     "baseArea": 42,
     "maxArea": 220,
     "rooms": 541,
-    "highlights": "坐拥深圳湾一线海景与户外泳池，主楼与南海翼双楼配套丰富"
+    "highlights": "坐拥深圳湾一线海景与户外泳池，主楼与南海翼双楼配套丰富",
+    "stayType": "urban_resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 121,
@@ -2417,7 +2717,9 @@
     "baseArea": 45,
     "maxArea": 230,
     "rooms": 448,
-    "highlights": "金水路核心商务国际五星，设施齐全且交通便利"
+    "highlights": "金水路核心商务国际五星，设施齐全且交通便利",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 122,
@@ -2437,7 +2739,9 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 594,
-    "highlights": "毗邻河北博物院的超高层CBD地标，30层以上空中餐饮景观开阔"
+    "highlights": "毗邻河北博物院的超高层CBD地标，30层以上空中餐饮景观开阔",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 123,
@@ -2457,7 +2761,11 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 515,
-    "highlights": "临湖湿地度假风国际五星，配宽敞阳台与超大泳池群"
+    "highlights": "临湖湿地度假风国际五星，配宽敞阳台与超大泳池群",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 124,
@@ -2477,7 +2785,9 @@
     "baseArea": 41,
     "maxArea": 220,
     "rooms": 532,
-    "highlights": "安徽首家国际五星酒店，紧邻合肥站与淮河路商圈，配1600㎡无柱宴会厅"
+    "highlights": "安徽首家国际五星酒店，紧邻合肥站与淮河路商圈，配1600㎡无柱宴会厅",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 125,
@@ -2497,7 +2807,9 @@
     "baseArea": 40,
     "maxArea": 180,
     "rooms": 400,
-    "highlights": "希尔顿重返台湾旗舰，顶楼高空无边际泳池俯瞰大台北都会夜景"
+    "highlights": "希尔顿重返台湾旗舰，顶楼高空无边际泳池俯瞰大台北都会夜景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 126,
@@ -2517,7 +2829,11 @@
     "baseArea": 40,
     "maxArea": 160,
     "rooms": 215,
-    "highlights": "CCD操刀闽南渔村美学与海岛慢生活，格芮精选大中华区代表作"
+    "highlights": "CCD操刀闽南渔村美学与海岛慢生活，格芮精选大中华区代表作",
+    "stayType": "urban_resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 127,
@@ -2537,7 +2853,11 @@
     "baseArea": 45,
     "maxArea": 210,
     "rooms": 267,
-    "highlights": "滨海艺术设计度假村，远离喧嚣拥开阔日落海滩与设计感泳池"
+    "highlights": "滨海艺术设计度假村，远离喧嚣拥开阔日落海滩与设计感泳池",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 128,
@@ -2557,7 +2877,12 @@
     "baseArea": 52,
     "maxArea": 220,
     "rooms": 463,
-    "highlights": "基础房52㎡起，紧邻康莱德共享椰林海滩，家庭高性价比五星"
+    "highlights": "基础房52㎡起，紧邻康莱德共享椰林海滩，家庭高性价比五星",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 129,
@@ -2577,7 +2902,9 @@
     "baseArea": 32,
     "maxArea": 100,
     "rooms": 106,
-    "highlights": "中山商圈精品设计五星，森酒吧与热巧克力曲奇体验细腻"
+    "highlights": "中山商圈精品设计五星，森酒吧与热巧克力曲奇体验细腻",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 130,
@@ -2597,7 +2924,11 @@
     "baseArea": 78,
     "maxArea": 360,
     "rooms": 122,
-    "highlights": "中国首家六善顶奢生态康养度假村，基础套房78㎡起拥幽静私家庭院"
+    "highlights": "中国首家六善顶奢生态康养度假村，基础套房78㎡起拥幽静私家庭院",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 131,
@@ -2617,7 +2948,9 @@
     "baseArea": 40,
     "maxArea": 650,
     "rooms": 497,
-    "highlights": "卢志荣操刀耗资重装于2023回归，零距离维港海景与米其林二星丽晶轩"
+    "highlights": "卢志荣操刀耗资重装于2023回归，零距离维港海景与米其林二星丽晶轩",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 132,
@@ -2637,7 +2970,9 @@
     "baseArea": 45,
     "maxArea": 280,
     "rooms": 135,
-    "highlights": "2024年新开业，坐拥外滩源头绝版双江交汇视角，海派新装饰主义顶奢"
+    "highlights": "2024年新开业，坐拥外滩源头绝版双江交汇视角，海派新装饰主义顶奢",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 133,
@@ -2657,7 +2992,9 @@
     "baseArea": 48,
     "maxArea": 300,
     "rooms": 187,
-    "highlights": "原四季焕新为丽晶，41层高空无边际泳池直面东方明珠打卡圣地"
+    "highlights": "原四季焕新为丽晶，41层高空无边际泳池直面东方明珠打卡圣地",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 134,
@@ -2677,7 +3014,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 496,
-    "highlights": "王府井旁豪车云集金宝街，2023年翻新顶层丽晶俱乐部远眺故宫金瓦"
+    "highlights": "王府井旁豪车云集金宝街，2023年翻新顶层丽晶俱乐部远眺故宫金瓦",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 135,
@@ -2697,7 +3036,9 @@
     "baseArea": 57,
     "maxArea": 320,
     "rooms": 202,
-    "highlights": "基础房57㎡起，隔江正对洪崖洞与来福士，重庆口碑第一档顶奢标杆"
+    "highlights": "基础房57㎡起，隔江正对洪崖洞与来福士，重庆口碑第一档顶奢标杆",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 136,
@@ -2717,7 +3058,9 @@
     "baseArea": 45,
     "maxArea": 220,
     "rooms": 538,
-    "highlights": "丽晶传奇起源之一，台北政商名流首选，荟萃精品名店与柏丽厅美馔"
+    "highlights": "丽晶传奇起源之一，台北政商名流首选，荟萃精品名店与柏丽厅美馔",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 137,
@@ -2737,7 +3080,9 @@
     "baseArea": 38,
     "maxArea": 240,
     "rooms": 245,
-    "highlights": "2026年10月全新启幕，远雄与洲际再度联手，坐落大巨蛋核心地标"
+    "highlights": "2026年10月全新启幕，远雄与洲际再度联手，坐落大巨蛋核心地标",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 138,
@@ -2757,7 +3102,11 @@
     "baseArea": 54,
     "maxArea": 280,
     "rooms": 337,
-    "highlights": "2026年5月正式开业，湖州首家洲际，166米风帆地标337间全湖景客房（54㎡起）配溶洞泳池"
+    "highlights": "2026年5月正式开业，湖州首家洲际，166米风帆地标337间全湖景客房（54㎡起）配溶洞泳池",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 139,
@@ -2777,7 +3126,9 @@
     "baseArea": 40,
     "maxArea": 230,
     "rooms": 206,
-    "highlights": "2024年10月新开，垂直生态绿意建筑融入台中草悟道艺术氛围"
+    "highlights": "2024年10月新开，垂直生态绿意建筑融入台中草悟道艺术氛围",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 140,
@@ -2797,7 +3148,9 @@
     "baseArea": 36,
     "maxArea": 200,
     "rooms": 253,
-    "highlights": "智慧型海港奢华酒店，全智能声控客房与港湾地标景观"
+    "highlights": "智慧型海港奢华酒店，全智能声控客房与港湾地标景观",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 141,
@@ -2817,7 +3170,9 @@
     "baseArea": 50,
     "maxArea": 240,
     "rooms": 260,
-    "highlights": "2025新开业，伊犁河畔西北生态度假新标杆，基础房50㎡起"
+    "highlights": "2025新开业，伊犁河畔西北生态度假新标杆，基础房50㎡起",
+    "stayType": "resort",
+    "themes": []
   },
   {
     "id": 142,
@@ -2837,7 +3192,11 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 281,
-    "highlights": "2023年4月焕新开业（上海第七家洲际），独享滴水湖南岛五瓣桃花造型建筑与湖畔游艇草坪"
+    "highlights": "2023年4月焕新开业（上海第七家洲际），独享滴水湖南岛五瓣桃花造型建筑与湖畔游艇草坪",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 143,
@@ -2857,7 +3216,12 @@
     "baseArea": 50,
     "maxArea": 260,
     "rooms": 336,
-    "highlights": "全球唯一海拔负88米自然生态深坑酒店，水下复式套房震撼奇观"
+    "highlights": "全球唯一海拔负88米自然生态深坑酒店，水下复式套房震撼奇观",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "family"
+    ]
   },
   {
     "id": 144,
@@ -2877,7 +3241,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 536,
-    "highlights": "上海唯一坐落于国家会展中心综合体内的奢华酒店，8米空中连廊直通进博会展馆"
+    "highlights": "上海唯一坐落于国家会展中心综合体内的奢华酒店，8米空中连廊直通进博会展馆",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 145,
@@ -2897,7 +3263,11 @@
     "baseArea": 45,
     "maxArea": 250,
     "rooms": 237,
-    "highlights": "法租界百年历史花园洋房群落，闹中取静的老上海传奇宅邸"
+    "highlights": "法租界百年历史花园洋房群落，闹中取静的老上海传奇宅邸",
+    "stayType": "urban_resort",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 146,
@@ -2917,7 +3287,11 @@
     "baseArea": 42,
     "maxArea": 240,
     "rooms": 384,
-    "highlights": "紧邻南浦大桥与黄浦江世博滨江，江景客房直眺陆家嘴与世博园，配独立历史别墅群"
+    "highlights": "紧邻南浦大桥与黄浦江世博滨江，江景客房直眺陆家嘴与世博园，配独立历史别墅群",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 147,
@@ -2937,7 +3311,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 424,
-    "highlights": "原上海浦西洲际酒店，毗邻上海火车站与苏州河，基础房45㎡起配7间餐厅酒吧及附设服务式公寓"
+    "highlights": "原上海浦西洲际酒店，毗邻上海火车站与苏州河，基础房45㎡起配7间餐厅酒吧及附设服务式公寓",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 148,
@@ -2957,7 +3333,9 @@
     "baseArea": 35,
     "maxArea": 220,
     "rooms": 418,
-    "highlights": "浦东老牌经典洲际（上海首家洲际），踞八佰伴与陆家嘴核心商务区，商旅会展配套成熟"
+    "highlights": "浦东老牌经典洲际（上海首家洲际），踞八佰伴与陆家嘴核心商务区，商旅会展配套成熟",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 149,
@@ -2977,7 +3355,9 @@
     "baseArea": 45,
     "maxArea": 280,
     "rooms": 300,
-    "highlights": "三里屯核心时尚先锋代表，圆形落地浴缸与多间黑珍珠餐厅"
+    "highlights": "三里屯核心时尚先锋代表，圆形落地浴缸与多间黑珍珠餐厅",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 150,
@@ -2997,7 +3377,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 337,
-    "highlights": "毗邻鸟巢与水立方，直通国家会议中心，基础房45㎡起为奥林匹克公园商务会展旗舰"
+    "highlights": "毗邻鸟巢与水立方，直通国家会议中心，基础房45㎡起为奥林匹克公园商务会展旗舰",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 151,
@@ -3017,7 +3399,11 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 359,
-    "highlights": "2023年新开业，紧邻深圳国际会展中心与华发冰雪世界，大湾区新兴会展与微度假高星地标"
+    "highlights": "2023年新开业，紧邻深圳国际会展中心与华发冰雪世界，大湾区新兴会展与微度假高星地标",
+    "stayType": "urban_resort",
+    "themes": [
+      "ski"
+    ]
   },
   {
     "id": 152,
@@ -3037,7 +3423,12 @@
     "baseArea": 50,
     "maxArea": 300,
     "rooms": 432,
-    "highlights": "2023重金翻新并增设全海景行政俱乐部独栋，大湾区顶流海滨度假"
+    "highlights": "2023重金翻新并增设全海景行政俱乐部独栋，大湾区顶流海滨度假",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 153,
@@ -3057,7 +3448,11 @@
     "baseArea": 55,
     "maxArea": 688,
     "rooms": 540,
-    "highlights": "西班牙主题风情白金五星，基础房55㎡起超92%带阳台，拥1万㎡加勒比真沙沙滩泳池花园"
+    "highlights": "西班牙主题风情白金五星，基础房55㎡起超92%带阳台，拥1万㎡加勒比真沙沙滩泳池花园",
+    "stayType": "urban_resort",
+    "themes": [
+      "family"
+    ]
   },
   {
     "id": 154,
@@ -3077,7 +3472,9 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 350,
-    "highlights": "以海上丝绸之路为灵感，一线珠江全景与琶洲会展商务首选"
+    "highlights": "以海上丝绸之路为灵感，一线珠江全景与琶洲会展商务首选",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 155,
@@ -3097,7 +3494,11 @@
     "baseArea": 38,
     "maxArea": 240,
     "rooms": 445,
-    "highlights": "南海千灯湖畔广佛都市圈老牌奢华旗舰，毗邻千灯湖公园与环宇城，商务度假皆宜"
+    "highlights": "南海千灯湖畔广佛都市圈老牌奢华旗舰，毗邻千灯湖公园与环宇城，商务度假皆宜",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 156,
@@ -3117,7 +3518,9 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 380,
-    "highlights": "250米高空水晶连廊空中大堂，傲立长江与嘉陵江两江交汇点"
+    "highlights": "250米高空水晶连廊空中大堂，傲立长江与嘉陵江两江交汇点",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 157,
@@ -3137,7 +3540,11 @@
     "baseArea": 41,
     "maxArea": 280,
     "rooms": 975,
-    "highlights": "坐落全球最大单体建筑新世纪环球中心内，975间客房体量傲视西南并直通天堂岛海洋乐园"
+    "highlights": "坐落全球最大单体建筑新世纪环球中心内，975间客房体量傲视西南并直通天堂岛海洋乐园",
+    "stayType": "urban_resort",
+    "themes": [
+      "family"
+    ]
   },
   {
     "id": 158,
@@ -3157,7 +3564,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 555,
-    "highlights": "标志性全景玻璃穹顶中庭与老成都宽窄巷子风情，翻新后依然能打"
+    "highlights": "标志性全景玻璃穹顶中庭与老成都宽窄巷子风情，翻新后依然能打",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 159,
@@ -3177,7 +3586,9 @@
     "baseArea": 50,
     "maxArea": 260,
     "rooms": 320,
-    "highlights": "2023新开业，基础房50㎡起，现代光影演绎长安书院雅韵"
+    "highlights": "2023新开业，基础房50㎡起，现代光影演绎长安书院雅韵",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 160,
@@ -3197,7 +3608,11 @@
     "baseArea": 60,
     "maxArea": 350,
     "rooms": 343,
-    "highlights": "基础房60㎡起，背山面海三面环海私密半岛与海上中餐厅"
+    "highlights": "基础房60㎡起，背山面海三面环海私密半岛与海上中餐厅",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 161,
@@ -3217,7 +3632,12 @@
     "baseArea": 68,
     "maxArea": 380,
     "rooms": 295,
-    "highlights": "基础房68㎡起，国内首家全海水海底餐厅，亲子海景大房标杆"
+    "highlights": "基础房68㎡起，国内首家全海水海底餐厅，亲子海景大房标杆",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 162,
@@ -3237,7 +3657,11 @@
     "baseArea": 50,
     "maxArea": 320,
     "rooms": 541,
-    "highlights": "西南首家都市度假洲际，占地10万㎡私家园林毗邻滇池与西山，基础房50㎡起堪称昆明常青标杆"
+    "highlights": "西南首家都市度假洲际，占地10万㎡私家园林毗邻滇池与西山，基础房50㎡起堪称昆明常青标杆",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 163,
@@ -3257,7 +3681,12 @@
     "baseArea": 52,
     "maxArea": 240,
     "rooms": 265,
-    "highlights": "纳西院落直望玉龙雪山，基础房52㎡起步行即入丽江古城"
+    "highlights": "纳西院落直望玉龙雪山，基础房52㎡起步行即入丽江古城",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 164,
@@ -3277,7 +3706,9 @@
     "baseArea": 50,
     "maxArea": 280,
     "rooms": 405,
-    "highlights": "安徽首家洲际奢华旗舰，毗邻天鹅湖与合肥大剧院，全房型50㎡起且早餐口碑出众"
+    "highlights": "安徽首家洲际奢华旗舰，毗邻天鹅湖与合肥大剧院，全房型50㎡起且早餐口碑出众",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 165,
@@ -3297,7 +3728,9 @@
     "baseArea": 55,
     "maxArea": 560,
     "rooms": 485,
-    "highlights": "基础房55㎡起，一线长江江景配阳台与宏大国际会议中心"
+    "highlights": "基础房55㎡起，一线长江江景配阳台与宏大国际会议中心",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 166,
@@ -3317,7 +3750,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 396,
-    "highlights": "矗立湘江与浏阳河两江交汇北辰三角洲，基础房45㎡起拥开阔江景与完备大型会议配套"
+    "highlights": "矗立湘江与浏阳河两江交汇北辰三角洲，基础房45㎡起拥开阔江景与完备大型会议配套",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 167,
@@ -3337,7 +3772,9 @@
     "baseArea": 45,
     "maxArea": 270,
     "rooms": 336,
-    "highlights": "2022年开业，融合五千年良渚玉琮文化美学，基础房45㎡起三分离卫浴并近良渚文化艺术中心"
+    "highlights": "2022年开业，融合五千年良渚玉琮文化美学，基础房45㎡起三分离卫浴并近良渚文化艺术中心",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 168,
@@ -3357,7 +3794,9 @@
     "baseArea": 50,
     "maxArea": 320,
     "rooms": 384,
-    "highlights": "钱江新城标志性“大金球”地标建筑，基础房50㎡起直赏钱塘灯光秀"
+    "highlights": "钱江新城标志性“大金球”地标建筑，基础房50㎡起直赏钱塘灯光秀",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 169,
@@ -3377,7 +3816,11 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 427,
-    "highlights": "新月形地标矗立金鸡湖东岸，基础房45㎡起直赏湖光月色，毗邻诚品书店与月光码头"
+    "highlights": "新月形地标矗立金鸡湖东岸，基础房45㎡起直赏湖光月色，毗邻诚品书店与月光码头",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 170,
@@ -3397,7 +3840,9 @@
     "baseArea": 42,
     "maxArea": 260,
     "rooms": 445,
-    "highlights": "雄踞450米紫峰大厦高空，俯瞰玄武湖与紫金山全景"
+    "highlights": "雄踞450米紫峰大厦高空，俯瞰玄武湖与紫金山全景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 171,
@@ -3417,7 +3862,9 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 385,
-    "highlights": "太湖广场高空奢华代表，京杭大运河穿城视野极佳"
+    "highlights": "太湖广场高空奢华代表，京杭大运河穿城视野极佳",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 172,
@@ -3437,7 +3884,11 @@
     "baseArea": 42,
     "maxArea": 260,
     "rooms": 410,
-    "highlights": "坐落青岛奥林匹克帆船中心内，帆船海港一线海景与五四广场灯光秀尽收眼底"
+    "highlights": "坐落青岛奥林匹克帆船中心内，帆船海港一线海景与五四广场灯光秀尽收眼底",
+    "stayType": "urban_resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 173,
@@ -3457,7 +3908,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 366,
-    "highlights": "泉城核心地标奢华，拥有顶层露天花园与可开合玻璃天幕"
+    "highlights": "泉城核心地标奢华，拥有顶层露天花园与可开合玻璃天幕",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 174,
@@ -3477,7 +3930,9 @@
     "baseArea": 50,
     "maxArea": 260,
     "rooms": 500,
-    "highlights": "矗立大连中央商务区友好广场48层高楼，全系客房50㎡起俯瞰滨城广场与港湾景致"
+    "highlights": "矗立大连中央商务区友好广场48层高楼，全系客房50㎡起俯瞰滨城广场与港湾景致",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 175,
@@ -3497,7 +3952,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 316,
-    "highlights": "榕城中心58层超高层地标，毗邻三坊七巷与五一广场"
+    "highlights": "榕城中心58层超高层地标，毗邻三坊七巷与五一广场",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 176,
@@ -3517,7 +3974,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 294,
-    "highlights": "河北高端商务领军代表，直览世纪公园与电视塔夜景"
+    "highlights": "河北高端商务领军代表，直览世纪公园与电视塔夜景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 177,
@@ -3537,7 +3996,9 @@
     "baseArea": 36,
     "maxArea": 160,
     "rooms": 572,
-    "highlights": "尖东一线海港视野，翻新海景房雅致大气，海景轩粤菜闻名"
+    "highlights": "尖东一线海港视野，翻新海景房雅致大气，海景轩粤菜闻名",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 178,
@@ -3557,7 +4018,9 @@
     "baseArea": 43,
     "maxArea": 210,
     "rooms": 229,
-    "highlights": "2026年7月开业，上海第二家金普顿，毗邻七千亩林海与九棵树艺术中心，CCD设计配庭院泡池房与宠物友好"
+    "highlights": "2026年7月开业，上海第二家金普顿，毗邻七千亩林海与九棵树艺术中心，CCD设计配庭院泡池房与宠物友好",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 179,
@@ -3577,7 +4040,9 @@
     "baseArea": 28,
     "maxArea": 160,
     "rooms": 495,
-    "highlights": "2025年9月开业，香港首家金普顿，495间海景客房配50层天际无边泳池"
+    "highlights": "2025年9月开业，香港首家金普顿，495间海景客房配50层天际无边泳池",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 180,
@@ -3597,7 +4062,12 @@
     "baseArea": 48,
     "maxArea": 320,
     "rooms": 289,
-    "highlights": "2025年5月开业，金普顿在华首家海岛度假酒店，含泳池联通房、漂流河与私密泳池别墅"
+    "highlights": "2025年5月开业，金普顿在华首家海岛度假酒店，含泳池联通房、漂流河与私密泳池别墅",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 181,
@@ -3617,7 +4087,9 @@
     "baseArea": 48,
     "maxArea": 180,
     "rooms": 143,
-    "highlights": "时髦法式与海派交融，宠物友好、每日社交时光与顶楼温水无边泳池"
+    "highlights": "时髦法式与海派交融，宠物友好、每日社交时光与顶楼温水无边泳池",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 182,
@@ -3637,7 +4109,12 @@
     "baseArea": 48,
     "maxArea": 195,
     "rooms": 179,
-    "highlights": "中国大陆首家金普顿，经典竹辉饭店原址重建为当代苏式园林水院"
+    "highlights": "中国大陆首家金普顿，经典竹辉饭店原址重建为当代苏式园林水院",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake",
+      "heritage"
+    ]
   },
   {
     "id": 183,
@@ -3657,7 +4134,9 @@
     "baseArea": 36,
     "maxArea": 110,
     "rooms": 129,
-    "highlights": "亚洲首家金普顿，如恩设计大安静巷绿洲，顶楼The Tavernist口碑极高"
+    "highlights": "亚洲首家金普顿，如恩设计大安静巷绿洲，顶楼The Tavernist口碑极高",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 184,
@@ -3677,7 +4156,9 @@
     "baseArea": 30,
     "maxArea": 115,
     "rooms": 210,
-    "highlights": "2026年10月焕新加入洲至奢选，Tara Bernerd操刀英伦艺廊奢华氛围"
+    "highlights": "2026年10月焕新加入洲至奢选，Tara Bernerd操刀英伦艺廊奢华氛围",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 185,
@@ -3697,7 +4178,9 @@
     "baseArea": 38,
     "maxArea": 200,
     "rooms": 212,
-    "highlights": "2026年新开业，雄踞江北嘴51-66层高空，直览两江交汇、千厮门大桥与来福士夜景"
+    "highlights": "2026年新开业，雄踞江北嘴51-66层高空，直览两江交汇、千厮门大桥与来福士夜景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 186,
@@ -3717,7 +4200,9 @@
     "baseArea": 65,
     "maxArea": 220,
     "rooms": 168,
-    "highlights": "2026年2月启幕，全套房宽阔摩登居停，静安核心高区城景视野"
+    "highlights": "2026年2月启幕，全套房宽阔摩登居停，静安核心高区城景视野",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 187,
@@ -3737,7 +4222,12 @@
     "baseArea": 45,
     "maxArea": 210,
     "rooms": 272,
-    "highlights": "2024年开业，直连耀雪冰雪世界室内滑雪场，北欧雪山木屋设计开门即滑"
+    "highlights": "2024年开业，直连耀雪冰雪世界室内滑雪场，北欧雪山木屋设计开门即滑",
+    "stayType": "resort",
+    "themes": [
+      "ski",
+      "family"
+    ]
   },
   {
     "id": 188,
@@ -3757,7 +4247,11 @@
     "baseArea": 26,
     "maxArea": 140,
     "rooms": 260,
-    "highlights": "香港西贡海滨度假酒店，2024加入洲至奢选，多间套房设私人天台花园与海景阳台"
+    "highlights": "香港西贡海滨度假酒店，2024加入洲至奢选，多间套房设私人天台花园与海景阳台",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 189,
@@ -3777,7 +4271,9 @@
     "baseArea": 48,
     "maxArea": 240,
     "rooms": 276,
-    "highlights": "国际生物岛临江邮轮造型设计酒店，2024加入洲至奢选矩阵，江景开阔私密"
+    "highlights": "国际生物岛临江邮轮造型设计酒店，2024加入洲至奢选矩阵，江景开阔私密",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 190,
@@ -3797,7 +4293,9 @@
     "baseArea": 37,
     "maxArea": 190,
     "rooms": 185,
-    "highlights": "大中华区首家洲至奢选酒店（2023年11月启幕），紧邻阿里巴巴西溪园区与西溪湿地"
+    "highlights": "大中华区首家洲至奢选酒店（2023年11月启幕），紧邻阿里巴巴西溪园区与西溪湿地",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 191,
@@ -3817,7 +4315,9 @@
     "baseArea": 42,
     "maxArea": 180,
     "rooms": 214,
-    "highlights": "2026年11月正式启幕，重庆首家英迪格，高踞来福士帆楼直望长江嘉陵江两江交汇"
+    "highlights": "2026年11月正式启幕，重庆首家英迪格，高踞来福士帆楼直望长江嘉陵江两江交汇",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 192,
@@ -3837,7 +4337,9 @@
     "baseArea": 38,
     "maxArea": 160,
     "rooms": 184,
-    "highlights": "亚洲首家英迪格，邻间海派文化浓厚，顶层恰酒吧江景视野绝佳"
+    "highlights": "亚洲首家英迪格，邻间海派文化浓厚，顶层恰酒吧江景视野绝佳",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 193,
@@ -3857,7 +4359,11 @@
     "baseArea": 45,
     "maxArea": 180,
     "rooms": 260,
-    "highlights": "白族扎染美学与苍山洱海一线全景，屋顶日落视野极美"
+    "highlights": "白族扎染美学与苍山洱海一线全景，屋顶日落视野极美",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 194,
@@ -3877,7 +4383,11 @@
     "baseArea": 40,
     "maxArea": 120,
     "rooms": 84,
-    "highlights": "2023新开业，阿里山首家国际五星，顶楼观星云海无边际泳池"
+    "highlights": "2023新开业，阿里山首家国际五星，顶楼观星云海无边际泳池",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 195,
@@ -3897,7 +4407,9 @@
     "baseArea": 32,
     "maxArea": 90,
     "rooms": 138,
-    "highlights": "标志性悬空玻璃底天际泳池，沉浸式湾仔霓虹邻间文化"
+    "highlights": "标志性悬空玻璃底天际泳池，沉浸式湾仔霓虹邻间文化",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 196,
@@ -3917,7 +4429,12 @@
     "baseArea": 54,
     "maxArea": 230,
     "rooms": 405,
-    "highlights": "豪华邮轮造型建筑，基础房54㎡起配270°海景顶楼泳池，亲子口碑天花板"
+    "highlights": "豪华邮轮造型建筑，基础房54㎡起配270°海景顶楼泳池，亲子口碑天花板",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 197,
@@ -3937,7 +4454,11 @@
     "baseArea": 40,
     "maxArea": 170,
     "rooms": 231,
-    "highlights": "安平盐水溪口湿地生态景观，鱼篓意象挑空中庭极具设计感"
+    "highlights": "安平盐水溪口湿地生态景观，鱼篓意象挑空中庭极具设计感",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 198,
@@ -3957,7 +4478,11 @@
     "baseArea": 40,
     "maxArea": 190,
     "rooms": 523,
-    "highlights": "紧邻1912街区与蜀山商圈，配亲子主题房、儿童乐园及多个泳池"
+    "highlights": "紧邻1912街区与蜀山商圈，配亲子主题房、儿童乐园及多个泳池",
+    "stayType": "urban",
+    "themes": [
+      "family"
+    ]
   },
   {
     "id": 199,
@@ -3977,7 +4502,11 @@
     "baseArea": 42,
     "maxArea": 200,
     "rooms": 306,
-    "highlights": "康巴什新区国际五星代表，紧邻乌兰木伦景观湖与艺术中心"
+    "highlights": "康巴什新区国际五星代表，紧邻乌兰木伦景观湖与艺术中心",
+    "stayType": "urban",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 200,
@@ -3997,7 +4526,9 @@
     "baseArea": 42,
     "maxArea": 200,
     "rooms": 440,
-    "highlights": "依山傍黄河国际会展商圈经典五星，直赏黄河百里风情线"
+    "highlights": "依山傍黄河国际会展商圈经典五星，直赏黄河百里风情线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 201,
@@ -4017,7 +4548,11 @@
     "baseArea": 45,
     "maxArea": 180,
     "rooms": 168,
-    "highlights": "建筑大师张锦秋唐风名作2021全面焕新，步行直达大唐不夜城"
+    "highlights": "建筑大师张锦秋唐风名作2021全面焕新，步行直达大唐不夜城",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 202,
@@ -4037,7 +4572,11 @@
     "baseArea": 42,
     "maxArea": 190,
     "rooms": 171,
-    "highlights": "马里奥·博塔设计衡复风貌区庭院，2022焕新融合海派与中华美学"
+    "highlights": "马里奥·博塔设计衡复风貌区庭院，2022焕新融合海派与中华美学",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 203,
@@ -4057,7 +4596,11 @@
     "baseArea": 45,
     "maxArea": 210,
     "rooms": 287,
-    "highlights": "新中式临湖典雅风范，南昌高新艾溪湖湿地代表五星"
+    "highlights": "新中式临湖典雅风范，南昌高新艾溪湖湿地代表五星",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 204,
@@ -4077,7 +4620,9 @@
     "baseArea": 98,
     "maxArea": 380,
     "rooms": 450,
-    "highlights": "2023年璀璨启幕，全套房意大利宅邸设计，基础套房98㎡起配标志性管家"
+    "highlights": "2023年璀璨启幕，全套房意大利宅邸设计，基础套房98㎡起配标志性管家",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 205,
@@ -4097,7 +4642,9 @@
     "baseArea": 60,
     "maxArea": 400,
     "rooms": 168,
-    "highlights": "盘踞深圳湾一号顶层，基础房60㎡起，长廊酒吧与高空水疗定义华南顶奢"
+    "highlights": "盘踞深圳湾一号顶层，基础房60㎡起，长廊酒吧与高空水疗定义华南顶奢",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 206,
@@ -4117,7 +4664,11 @@
     "baseArea": 80,
     "maxArea": 500,
     "rooms": 320,
-    "highlights": "基础房即达80㎡起，独享12公里会唱歌的清水湾纯净白沙滩与高尔夫果岭"
+    "highlights": "基础房即达80㎡起，独享12公里会唱歌的清水湾纯净白沙滩与高尔夫果岭",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 207,
@@ -4137,7 +4688,11 @@
     "baseArea": 52,
     "maxArea": 200,
     "rooms": 71,
-    "highlights": "大中华区唯一索菲特传奇，1953年历史宫殿建筑改建，仅71间房配私人管家"
+    "highlights": "大中华区唯一索菲特传奇，1953年历史宫殿建筑改建，仅71间房配私人管家",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 208,
@@ -4157,7 +4712,9 @@
     "baseArea": 43,
     "maxArea": 260,
     "rooms": 414,
-    "highlights": "2025年4月正式启幕，福建首家费尔蒙，414间180°-270°海湾与城市景观客房"
+    "highlights": "2025年4月正式启幕，福建首家费尔蒙，414间180°-270°海湾与城市景观客房",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 209,
@@ -4177,7 +4734,11 @@
     "baseArea": 45,
     "maxArea": 270,
     "rooms": 270,
-    "highlights": "远东第一楼传奇地标，Art Deco九国套房与百年老年爵士酒吧风华绝代"
+    "highlights": "远东第一楼传奇地标，Art Deco九国套房与百年老年爵士酒吧风华绝代",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 210,
@@ -4197,7 +4758,9 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 222,
-    "highlights": "玫瑰金幕墙国贸地标，标志性空中连桥水疗与THE CUT顶级牛排馆"
+    "highlights": "玫瑰金幕墙国贸地标，标志性空中连桥水疗与THE CUT顶级牛排馆",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 211,
@@ -4217,7 +4780,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 359,
-    "highlights": "河西天际线高空酒店，60层云端景观泳池与挑空大堂光影迷人"
+    "highlights": "河西天际线高空酒店，60层云端景观泳池与挑空大堂光影迷人",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 212,
@@ -4237,7 +4802,9 @@
     "baseArea": 45,
     "maxArea": 280,
     "rooms": 336,
-    "highlights": "川蜀蜀绣与现代艺术融合，CUBE魔方酒吧与曼哈顿式都会格调"
+    "highlights": "川蜀蜀绣与现代艺术融合，CUBE魔方酒吧与曼哈顿式都会格调",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 213,
@@ -4257,7 +4824,9 @@
     "baseArea": 50,
     "maxArea": 290,
     "rooms": 318,
-    "highlights": "华中首家费尔蒙，基础房50㎡起，气派Art Deco大堂与极佳硬件维护"
+    "highlights": "华中首家费尔蒙，基础房50㎡起，气派Art Deco大堂与极佳硬件维护",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 214,
@@ -4277,7 +4846,12 @@
     "baseArea": 68,
     "maxArea": 360,
     "rooms": 523,
-    "highlights": "原开维费尔蒙，基础房68㎡起，1200米海水运河贯穿全园可乘木船泛舟直抵海滩"
+    "highlights": "原开维费尔蒙，基础房68㎡起，1200米海水运河贯穿全园可乘木船泛舟直抵海滩",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 215,
@@ -4297,7 +4871,11 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 199,
-    "highlights": "一线阳澄湖景与有机农场，秋季品蟹度假首选，2023翻新湖景客房"
+    "highlights": "一线阳澄湖景与有机农场，秋季品蟹度假首选，2023翻新湖景客房",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 216,
@@ -4317,7 +4895,12 @@
     "baseArea": 75,
     "maxArea": 280,
     "rooms": 130,
-    "highlights": "2026年8月启幕，峨眉山首家国际顶奢度假酒店，130间全私汤山居客房及溪谷别墅（75㎡起）"
+    "highlights": "2026年8月启幕，峨眉山首家国际顶奢度假酒店，130间全私汤山居客房及溪谷别墅（75㎡起）",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain"
+    ]
   },
   {
     "id": 217,
@@ -4337,7 +4920,12 @@
     "baseArea": 87,
     "maxArea": 340,
     "rooms": 83,
-    "highlights": "2025年10月开业，大湾区滨海顶奢，仅83间全套房与私汤海景别墅（87㎡起），远眺日月贝与港珠澳大桥"
+    "highlights": "2025年10月开业，大湾区滨海顶奢，仅83间全套房与私汤海景别墅（87㎡起），远眺日月贝与港珠澳大桥",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "beach"
+    ]
   },
   {
     "id": 218,
@@ -4357,7 +4945,12 @@
     "baseArea": 64,
     "maxArea": 280,
     "rooms": 60,
-    "highlights": "2024年新开业，仅60间奢阔套房与私汤庭院（64㎡起），城中隐世山水画卷"
+    "highlights": "2024年新开业，仅60间奢阔套房与私汤庭院（64㎡起），城中隐世山水画卷",
+    "stayType": "urban_resort",
+    "themes": [
+      "hotspring",
+      "lake"
+    ]
   },
   {
     "id": 219,
@@ -4377,7 +4970,11 @@
     "baseArea": 65,
     "maxArea": 300,
     "rooms": 159,
-    "highlights": "2024年新开业，岭南水乡与大湾区湖畔顶奢，基础房65㎡起带宽阔观景阳台"
+    "highlights": "2024年新开业，岭南水乡与大湾区湖畔顶奢，基础房65㎡起带宽阔观景阳台",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 220,
@@ -4397,7 +4994,9 @@
     "baseArea": 100,
     "maxArea": 450,
     "rooms": 256,
-    "highlights": "全套房100㎡起均配备室内悦心池，城市度假独栋泳池别墅极其稀缺"
+    "highlights": "全套房100㎡起均配备室内悦心池，城市度假独栋泳池别墅极其稀缺",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 221,
@@ -4417,7 +5016,9 @@
     "baseArea": 60,
     "maxArea": 340,
     "rooms": 130,
-    "highlights": "全江景设计，基础房60㎡起，顶楼TOPS露台270°无遮挡陆家嘴全景"
+    "highlights": "全江景设计，基础房60㎡起，顶楼TOPS露台270°无遮挡陆家嘴全景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 222,
@@ -4437,7 +5038,11 @@
     "baseArea": 120,
     "maxArea": 380,
     "rooms": 72,
-    "highlights": "白墙黑瓦江南水乡全套房与别墅（120㎡起），隐匿于西溪湿地深处"
+    "highlights": "白墙黑瓦江南水乡全套房与别墅（120㎡起），隐匿于西溪湿地深处",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 223,
@@ -4457,7 +5062,12 @@
     "baseArea": 102,
     "maxArea": 350,
     "rooms": 125,
-    "highlights": "全部纳西传统独立别墅（102㎡起），庭院正对玉龙雪山绝美雪顶"
+    "highlights": "全部纳西传统独立别墅（102㎡起），庭院正对玉龙雪山绝美雪顶",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 224,
@@ -4477,7 +5087,12 @@
     "baseArea": 54,
     "maxArea": 320,
     "rooms": 141,
-    "highlights": "喀斯特山水画廊核心，竹筏漂流漓江与桂北古镇庭院式奢华"
+    "highlights": "喀斯特山水画廊核心，竹筏漂流漓江与桂北古镇庭院式奢华",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "lake"
+    ]
   },
   {
     "id": 225,
@@ -4497,7 +5112,11 @@
     "baseArea": 61,
     "maxArea": 300,
     "rooms": 151,
-    "highlights": "万亩白茶与竹海环抱，基础房61㎡起，江浙沪周末高端康养首选"
+    "highlights": "万亩白茶与竹海环抱，基础房61㎡起，江浙沪周末高端康养首选",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 226,
@@ -4517,7 +5136,12 @@
     "baseArea": 66,
     "maxArea": 320,
     "rooms": 131,
-    "highlights": "徽派粉墙黛瓦水墨画卷，基础房66㎡起毗邻世界遗产宏村与卢村"
+    "highlights": "徽派粉墙黛瓦水墨画卷，基础房66㎡起毗邻世界遗产宏村与卢村",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 362,
@@ -4537,7 +5161,11 @@
     "baseArea": 40,
     "maxArea": 85,
     "rooms": 217,
-    "highlights": "2026年7月正式开业，雄踞199.95米安吉第一高楼21-36层云端，35层空中大堂与全景酒廊尽览灵峰竹海与城市天际线，配室内外空中泳池"
+    "highlights": "2026年7月正式开业，雄踞199.95米安吉第一高楼21-36层云端，35层空中大堂与全景酒廊尽览灵峰竹海与城市天际线，配室内外空中泳池",
+    "stayType": "urban_resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 363,
@@ -4557,7 +5185,11 @@
     "baseArea": 41,
     "maxArea": 80,
     "rooms": 293,
-    "highlights": "2026年3月正式启幕（雅高大中华区第800家里程碑），常州首家索菲特，坐落高铁新城新龙湖畔，法式优雅融汇龙城运河韵味，配湖景水疗泳池"
+    "highlights": "2026年3月正式启幕（雅高大中华区第800家里程碑），常州首家索菲特，坐落高铁新城新龙湖畔，法式优雅融汇龙城运河韵味，配湖景水疗泳池",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 227,
@@ -4577,7 +5209,9 @@
     "baseArea": 32,
     "maxArea": 180,
     "rooms": 315,
-    "highlights": "2024年5月启幕（雅高大中华区第700家里程碑），毗邻1933老场坊与音乐谷，法式音乐艺术主题"
+    "highlights": "2024年5月启幕（雅高大中华区第700家里程碑），毗邻1933老场坊与音乐谷，法式音乐艺术主题",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 228,
@@ -4597,7 +5231,9 @@
     "baseArea": 40,
     "maxArea": 220,
     "rooms": 356,
-    "highlights": "紧邻虹桥枢纽与国家会展中心，经典法式宫廷装潢配356间客房（40㎡起）与大型宴会设施"
+    "highlights": "紧邻虹桥枢纽与国家会展中心，经典法式宫廷装潢配356间客房（40㎡起）与大型宴会设施",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 229,
@@ -4617,7 +5253,9 @@
     "baseArea": 42,
     "maxArea": 260,
     "rooms": 345,
-    "highlights": "原北京W换牌焕新，法式摩登设计与黄金长安街区位"
+    "highlights": "原北京W换牌焕新，法式摩登设计与黄金长安街区位",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 230,
@@ -4637,7 +5275,9 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 274,
-    "highlights": "贵州云端法式奢华代表，高空大堂尽览爽爽贵阳山水城景"
+    "highlights": "贵州云端法式奢华代表，高空大堂尽览爽爽贵阳山水城景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 231,
@@ -4657,7 +5297,9 @@
     "baseArea": 40,
     "maxArea": 240,
     "rooms": 492,
-    "highlights": "青藏高原门户法式奢华标杆，海湖新区核心地标"
+    "highlights": "青藏高原门户法式奢华标杆，海湖新区核心地标",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 232,
@@ -4677,7 +5319,9 @@
     "baseArea": 42,
     "maxArea": 260,
     "rooms": 493,
-    "highlights": "法式华丽风情代表，高挑水晶吊灯大堂与标志性音乐水底泳池"
+    "highlights": "法式华丽风情代表，高挑水晶吊灯大堂与标志性音乐水底泳池",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 233,
@@ -4697,7 +5341,11 @@
     "baseArea": 36,
     "maxArea": 180,
     "rooms": 233,
-    "highlights": "步行即抵西湖涌金门，2023翻新法式优雅客房，屋顶花园直览湖光"
+    "highlights": "步行即抵西湖涌金门，2023翻新法式优雅客房，屋顶花园直览湖光",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 234,
@@ -4717,7 +5365,11 @@
     "baseArea": 42,
     "maxArea": 240,
     "rooms": 408,
-    "highlights": "澳门历史城区稀缺国际奢华五星，漫步可达大三巴牌坊与福隆新街"
+    "highlights": "澳门历史城区稀缺国际奢华五星，漫步可达大三巴牌坊与福隆新街",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 235,
@@ -4737,7 +5389,12 @@
     "baseArea": 55,
     "maxArea": 290,
     "rooms": 477,
-    "highlights": "法式度假美学，基础房55㎡起，大草坪直升机坪与高性价比海景"
+    "highlights": "法式度假美学，基础房55㎡起，大草坪直升机坪与高性价比海景",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 236,
@@ -4757,7 +5414,9 @@
     "baseArea": 50,
     "maxArea": 200,
     "rooms": 232,
-    "highlights": "红砖艺术建筑群落奇观，CCD打造滇东南现象级设计精品五星，基础房50㎡起"
+    "highlights": "红砖艺术建筑群落奇观，CCD打造滇东南现象级设计精品五星，基础房50㎡起",
+    "stayType": "resort",
+    "themes": []
   },
   {
     "id": 237,
@@ -4777,7 +5436,9 @@
     "baseArea": 25,
     "maxArea": 65,
     "rooms": 173,
-    "highlights": "2022新开业，港岛罕见日式榻榻米设计精品与顶层Uncle Ming's威士忌吧"
+    "highlights": "2022新开业，港岛罕见日式榻榻米设计精品与顶层Uncle Ming's威士忌吧",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 238,
@@ -4797,7 +5458,9 @@
     "baseArea": 48,
     "maxArea": 200,
     "rooms": 309,
-    "highlights": "52层高空商务五星，基础房48㎡在浦西老城区极为宽敞"
+    "highlights": "52层高空商务五星，基础房48㎡在浦西老城区极为宽敞",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 239,
@@ -4817,7 +5480,12 @@
     "baseArea": 33,
     "maxArea": 140,
     "rooms": 404,
-    "highlights": "滨湖新区巢湖畔文旅城代表五星，湖景与会展度假兼顾"
+    "highlights": "滨湖新区巢湖畔文旅城代表五星，湖景与会展度假兼顾",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake",
+      "family"
+    ]
   },
   {
     "id": 240,
@@ -4837,7 +5505,9 @@
     "baseArea": 36,
     "maxArea": 180,
     "rooms": 467,
-    "highlights": "2023耗资全面翻新重启，紧邻工体与三里屯，呈现清爽瑞士现代质感"
+    "highlights": "2023耗资全面翻新重启，紧邻工体与三里屯，呈现清爽瑞士现代质感",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 241,
@@ -4857,7 +5527,9 @@
     "baseArea": 38,
     "maxArea": 190,
     "rooms": 467,
-    "highlights": "坐拥静安寺绝对核心黄金区位，翻新客房高效雅致"
+    "highlights": "坐拥静安寺绝对核心黄金区位，翻新客房高效雅致",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 242,
@@ -4877,7 +5549,9 @@
     "baseArea": 45,
     "maxArea": 180,
     "rooms": 256,
-    "highlights": "2024新开业，瑞享高端瑞士品质代表，融合大千文化与巧克力时光"
+    "highlights": "2024新开业，瑞享高端瑞士品质代表，融合大千文化与巧克力时光",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 243,
@@ -4897,7 +5571,9 @@
     "baseArea": 50,
     "maxArea": 260,
     "rooms": 230,
-    "highlights": "2024年6月盛大启幕，盘踞长沙IFS T2顶层，50㎡起俯瞰湘江与橘子洲"
+    "highlights": "2024年6月盛大启幕，盘踞长沙IFS T2顶层，50㎡起俯瞰湘江与橘子洲",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 244,
@@ -4917,7 +5593,9 @@
     "baseArea": 55,
     "maxArea": 340,
     "rooms": 173,
-    "highlights": "季裕棠操刀79-93层云端中式私宅，基础房55㎡起，静谧质感经久不衰"
+    "highlights": "季裕棠操刀79-93层云端中式私宅，基础房55㎡起，静谧质感经久不衰",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 245,
@@ -4937,7 +5615,9 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 246,
-    "highlights": "长安街云端地标63楼大堂，北京亮全景餐厅与私密低调奢华气质"
+    "highlights": "长安街云端地标63楼大堂，北京亮全景餐厅与私密低调奢华气质",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 246,
@@ -4957,7 +5637,9 @@
     "baseArea": 48,
     "maxArea": 300,
     "rooms": 195,
-    "highlights": "Yabu Pushelberg设计现代中式空中府邸，艺术藏品与大湾区云端视野"
+    "highlights": "Yabu Pushelberg设计现代中式空中府邸，艺术藏品与大湾区云端视野",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 247,
@@ -4977,7 +5659,9 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 208,
-    "highlights": "高空岭南府邸美学，68层悦景轩与70层露天酒吧直面广州塔小蛮腰"
+    "highlights": "高空岭南府邸美学，68层悦景轩与70层露天酒吧直面广州塔小蛮腰",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 248,
@@ -4997,7 +5681,9 @@
     "baseArea": 55,
     "maxArea": 240,
     "rooms": 242,
-    "highlights": "Yabu Pushelberg设计现代江南大宅，基础房55㎡起配高空星空泳池"
+    "highlights": "Yabu Pushelberg设计现代江南大宅，基础房55㎡起配高空星空泳池",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 249,
@@ -5017,7 +5703,11 @@
     "baseArea": 50,
     "maxArea": 280,
     "rooms": 178,
-    "highlights": "KPF与HBA联袂重塑苏州古典园林府邸，西洲轩与庭院海棠花语极美"
+    "highlights": "KPF与HBA联袂重塑苏州古典园林府邸，西洲轩与庭院海棠花语极美",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 250,
@@ -5037,7 +5727,12 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 236,
-    "highlights": "江南水乡古村落依山傍湖而建，茶苑与钱湖渔港美食口碑堪称一绝"
+    "highlights": "江南水乡古村落依山傍湖而建，茶苑与钱湖渔港美食口碑堪称一绝",
+    "stayType": "resort",
+    "themes": [
+      "lake",
+      "heritage"
+    ]
   },
   {
     "id": 251,
@@ -5057,7 +5752,11 @@
     "baseArea": 62,
     "maxArea": 450,
     "rooms": 205,
-    "highlights": "Jean-Michel Gathy建筑美术馆级顶奢，62㎡起、130米超大泳池与私家海湾"
+    "highlights": "Jean-Michel Gathy建筑美术馆级顶奢，62㎡起、130米超大泳池与私家海湾",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 252,
@@ -5077,7 +5776,13 @@
     "baseArea": 55,
     "maxArea": 280,
     "rooms": 163,
-    "highlights": "中国顶级滑进滑出雪山顶奢，55㎡起配私人滑雪屋与雪地户外热泉"
+    "highlights": "中国顶级滑进滑出雪山顶奢，55㎡起配私人滑雪屋与雪地户外热泉",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "ski",
+      "mountain"
+    ]
   },
   {
     "id": 253,
@@ -5097,7 +5802,11 @@
     "baseArea": 86,
     "maxArea": 320,
     "rooms": 103,
-    "highlights": "2025年4月启幕，中国首家阿丽拉海岛全套房度假酒店，103间套房86㎡起配悬崖无边际泳池"
+    "highlights": "2025年4月启幕，中国首家阿丽拉海岛全套房度假酒店，103间套房86㎡起配悬崖无边际泳池",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 254,
@@ -5117,7 +5826,9 @@
     "baseArea": 48,
     "maxArea": 240,
     "rooms": 186,
-    "highlights": "2024年9月全新启幕，中国首家城市阿丽拉，琚宾操刀东方静谧疗愈庭院"
+    "highlights": "2024年9月全新启幕，中国首家城市阿丽拉，琚宾操刀东方静谧疗愈庭院",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 255,
@@ -5137,7 +5848,12 @@
     "baseArea": 85,
     "maxArea": 260,
     "rooms": 125,
-    "highlights": "GOA大象设计极简水乡几何建筑群，全套房与泳池别墅（85㎡起）"
+    "highlights": "GOA大象设计极简水乡几何建筑群，全套房与泳池别墅（85㎡起）",
+    "stayType": "resort",
+    "themes": [
+      "lake",
+      "heritage"
+    ]
   },
   {
     "id": 256,
@@ -5157,7 +5873,9 @@
     "baseArea": 48,
     "maxArea": 220,
     "rooms": 267,
-    "highlights": "2026年2月全新启幕，魔都第二家安达仕，融合海派摩登与徐家汇文脉"
+    "highlights": "2026年2月全新启幕，魔都第二家安达仕，融合海派摩登与徐家汇文脉",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 257,
@@ -5177,7 +5895,9 @@
     "baseArea": 41,
     "maxArea": 210,
     "rooms": 307,
-    "highlights": "新天地潮流地标，2023分阶段翻新焕亮，免费迷你吧与黄金区位"
+    "highlights": "新天地潮流地标，2023分阶段翻新焕亮，免费迷你吧与黄金区位",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 258,
@@ -5197,7 +5917,9 @@
     "baseArea": 50,
     "maxArea": 240,
     "rooms": 362,
-    "highlights": "2023新开业，Avalon Collective操刀融合江南贡院书香，基础房50㎡起"
+    "highlights": "2023新开业，Avalon Collective操刀融合江南贡院书香，基础房50㎡起",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 259,
@@ -5217,7 +5939,9 @@
     "baseArea": 50,
     "maxArea": 250,
     "rooms": 220,
-    "highlights": "季裕棠封神之作，50㎡起演绎南洋精英社交会所与高定美学"
+    "highlights": "季裕棠封神之作，50㎡起演绎南洋精英社交会所与高定美学",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 260,
@@ -5237,7 +5961,9 @@
     "baseArea": 50,
     "maxArea": 240,
     "rooms": 304,
-    "highlights": "Jaya事务所遗作，50㎡起展现浓烈南洋骑楼花砖与华侨庄园风韵"
+    "highlights": "Jaya事务所遗作，50㎡起展现浓烈南洋骑楼花砖与华侨庄园风韵",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 261,
@@ -5257,7 +5983,9 @@
     "baseArea": 35,
     "maxArea": 160,
     "rooms": 715,
-    "highlights": "2023新开业，全球最大安达仕，融合中葡艺术与全天候安达仕酒廊体验"
+    "highlights": "2023新开业，全球最大安达仕，融合中葡艺术与全天候安达仕酒廊体验",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 262,
@@ -5277,7 +6005,9 @@
     "baseArea": 45,
     "maxArea": 210,
     "rooms": 254,
-    "highlights": "2025年10月开业，亚洲首家桐森品牌酒店，以馆中馆先锋建筑打造文化社交秀场"
+    "highlights": "2025年10月开业，亚洲首家桐森品牌酒店，以馆中馆先锋建筑打造文化社交秀场",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 263,
@@ -5297,7 +6027,9 @@
     "baseArea": 42,
     "maxArea": 240,
     "rooms": 331,
-    "highlights": "2024年8月开业，云南首家君悦，融入铜韵茶马文化与春城摩登天际线"
+    "highlights": "2024年8月开业，云南首家君悦，融入铜韵茶马文化与春城摩登天际线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 264,
@@ -5317,7 +6049,9 @@
     "baseArea": 40,
     "maxArea": 260,
     "rooms": 518,
-    "highlights": "长安街王府井黄金坐标，翻新客房与经典绿洲室内热带泳池极具辨识度"
+    "highlights": "长安街王府井黄金坐标，翻新客房与经典绿洲室内热带泳池极具辨识度",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 265,
@@ -5337,7 +6071,9 @@
     "baseArea": 40,
     "maxArea": 290,
     "rooms": 548,
-    "highlights": "盘踞金茂大厦53-87层，震撼33层时空隧道中庭见证陆家嘴传奇"
+    "highlights": "盘踞金茂大厦53-87层，震撼33层时空隧道中庭见证陆家嘴传奇",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 266,
@@ -5357,7 +6093,9 @@
     "baseArea": 45,
     "maxArea": 250,
     "rooms": 368,
-    "highlights": "2021全面翻新升级智能灯光与水韵雅居，直望广州塔与花城广场"
+    "highlights": "2021全面翻新升级智能灯光与水韵雅居，直望广州塔与花城广场",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 267,
@@ -5377,7 +6115,9 @@
     "baseArea": 45,
     "maxArea": 280,
     "rooms": 471,
-    "highlights": "紧邻万象城，2026年客房焕新升级，33层空中大堂与全城顶尖多国料理矩阵长期高口碑"
+    "highlights": "紧邻万象城，2026年客房焕新升级，33层空中大堂与全城顶尖多国料理矩阵长期高口碑",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 268,
@@ -5397,7 +6137,11 @@
     "baseArea": 38,
     "maxArea": 220,
     "rooms": 388,
-    "highlights": "西湖一线绝版湖滨C位，湖滨28中餐厅常年黑珍珠榜单名店"
+    "highlights": "西湖一线绝版湖滨C位，湖滨28中餐厅常年黑珍珠榜单名店",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 269,
@@ -5417,7 +6161,9 @@
     "baseArea": 40,
     "maxArea": 230,
     "rooms": 370,
-    "highlights": "季裕棠设计春熙路法式老洋房与川剧秘境，火锅中餐厅8号极具特色"
+    "highlights": "季裕棠设计春熙路法式老洋房与川剧秘境，火锅中餐厅8号极具特色",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 270,
@@ -5437,7 +6183,9 @@
     "baseArea": 46,
     "maxArea": 270,
     "rooms": 396,
-    "highlights": "绿洲沙漠丝路美学设计，长安高新商务高星地标"
+    "highlights": "绿洲沙漠丝路美学设计，长安高新商务高星地标",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 271,
@@ -5457,7 +6205,9 @@
     "baseArea": 45,
     "maxArea": 240,
     "rooms": 354,
-    "highlights": "雄踞华润大厦38-55层城市之巅，紧邻万象城与天鹅湖天际线"
+    "highlights": "雄踞华润大厦38-55层城市之巅，紧邻万象城与天鹅湖天际线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 272,
@@ -5477,7 +6227,9 @@
     "baseArea": 45,
     "maxArea": 250,
     "rooms": 353,
-    "highlights": "直连沈阳万象城，金廊核心高口碑奢华商务标杆"
+    "highlights": "直连沈阳万象城，金廊核心高口碑奢华商务标杆",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 273,
@@ -5497,7 +6249,11 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 360,
-    "highlights": "星海广场一线绝佳海景，东北滨海君悦口碑之王"
+    "highlights": "星海广场一线绝佳海景，东北滨海君悦口碑之王",
+    "stayType": "urban_resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 274,
@@ -5517,7 +6273,12 @@
     "baseArea": 68,
     "maxArea": 360,
     "rooms": 435,
-    "highlights": "基础房68㎡起，现代渔村灯笼意象建筑、超丰盛餐饮与宽阔海滩泳池"
+    "highlights": "基础房68㎡起，现代渔村灯笼意象建筑、超丰盛餐饮与宽阔海滩泳池",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "family"
+    ]
   },
   {
     "id": 275,
@@ -5537,7 +6298,9 @@
     "baseArea": 40,
     "maxArea": 350,
     "rooms": 542,
-    "highlights": "维港一线政商传奇，嘉宾轩酒廊与50米户外恒温泳池口碑常年封神"
+    "highlights": "维港一线政商传奇，嘉宾轩酒廊与50米户外恒温泳池口碑常年封神",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 276,
@@ -5557,7 +6320,9 @@
     "baseArea": 52,
     "maxArea": 260,
     "rooms": 791,
-    "highlights": "基础房52㎡起，双塔建筑配顶级嘉宾轩及满堂彩北京烤鸭名店"
+    "highlights": "基础房52㎡起，双塔建筑配顶级嘉宾轩及满堂彩北京烤鸭名店",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 277,
@@ -5577,7 +6342,9 @@
     "baseArea": 33,
     "maxArea": 220,
     "rooms": 850,
-    "highlights": "紧邻台北101与世贸中心，台北最具规模的国际豪华五星地标"
+    "highlights": "紧邻台北101与世贸中心，台北最具规模的国际豪华五星地标",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 278,
@@ -5597,7 +6364,12 @@
     "baseArea": 45,
     "maxArea": 420,
     "rooms": 176,
-    "highlights": "12位亚洲建筑大师操刀现代建筑博物馆（含隈研吾竹屋），2021全面翻新"
+    "highlights": "12位亚洲建筑大师操刀现代建筑博物馆（含隈研吾竹屋），2021全面翻新",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 279,
@@ -5617,7 +6389,11 @@
     "baseArea": 45,
     "maxArea": 190,
     "rooms": 196,
-    "highlights": "大卫·奇普菲尔德设计青砖瓷韵建筑，瓷都文化朝圣级奢华精选"
+    "highlights": "大卫·奇普菲尔德设计青砖瓷韵建筑，瓷都文化朝圣级奢华精选",
+    "stayType": "urban_resort",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 280,
@@ -5637,7 +6413,11 @@
     "baseArea": 54,
     "maxArea": 280,
     "rooms": 264,
-    "highlights": "2025年翻牌加入凯悦臻选，鄂温克森林驯鹿文化主题，基础房54㎡起毗邻冰雪大世界"
+    "highlights": "2025年翻牌加入凯悦臻选，鄂温克森林驯鹿文化主题，基础房54㎡起毗邻冰雪大世界",
+    "stayType": "urban_resort",
+    "themes": [
+      "ski"
+    ]
   },
   {
     "id": 281,
@@ -5657,7 +6437,9 @@
     "baseArea": 41,
     "maxArea": 210,
     "rooms": 329,
-    "highlights": "2025年7月正式启幕，上海首家凯悦臻选，世博天地公馆秘园海派美学配1700㎡逐光屋顶花园"
+    "highlights": "2025年7月正式启幕，上海首家凯悦臻选，世博天地公馆秘园海派美学配1700㎡逐光屋顶花园",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 282,
@@ -5677,7 +6459,9 @@
     "baseArea": 45,
     "maxArea": 220,
     "rooms": 300,
-    "highlights": "2022新开业，217米黄河滨河地标，全景俯瞰奔流黄河"
+    "highlights": "2022新开业，217米黄河滨河地标，全景俯瞰奔流黄河",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 283,
@@ -5697,7 +6481,9 @@
     "baseArea": 45,
     "maxArea": 210,
     "rooms": 348,
-    "highlights": "隈研吾操刀都市森林可呼吸空间，竹林中庭与自然原木禅意美学"
+    "highlights": "隈研吾操刀都市森林可呼吸空间，竹林中庭与自然原木禅意美学",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 284,
@@ -5717,7 +6503,9 @@
     "baseArea": 42,
     "maxArea": 190,
     "rooms": 314,
-    "highlights": "普陀地标高空全服务五星，交通便利且高楼层视野开阔"
+    "highlights": "普陀地标高空全服务五星，交通便利且高楼层视野开阔",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 285,
@@ -5737,7 +6525,9 @@
     "baseArea": 45,
     "maxArea": 210,
     "rooms": 226,
-    "highlights": "乌龙江畔清幽江景全服务五星，近旗山风貌"
+    "highlights": "乌龙江畔清幽江景全服务五星，近旗山风貌",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 286,
@@ -5757,7 +6547,9 @@
     "baseArea": 42,
     "maxArea": 210,
     "rooms": 427,
-    "highlights": "人民大街核心商务地标，冰雪季长春首选国际五星"
+    "highlights": "人民大街核心商务地标，冰雪季长春首选国际五星",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 287,
@@ -5777,7 +6569,9 @@
     "baseArea": 45,
     "maxArea": 220,
     "rooms": 366,
-    "highlights": "观山湖会展中心旁标杆五星，紧邻生态湿地公园"
+    "highlights": "观山湖会展中心旁标杆五星，紧邻生态湿地公园",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 288,
@@ -5797,7 +6591,9 @@
     "baseArea": 32,
     "maxArea": 140,
     "rooms": 381,
-    "highlights": "直通K11与双地铁站，高楼层可赏维港与九龙城景，口碑极稳"
+    "highlights": "直通K11与双地铁站，高楼层可赏维港与九龙城景，口碑极稳",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 289,
@@ -5817,7 +6613,9 @@
     "baseArea": 42,
     "maxArea": 160,
     "rooms": 256,
-    "highlights": "2025年12月盛大启幕，凯悦尚萃首进中国西南，串联成都在地潮玩文化"
+    "highlights": "2025年12月盛大启幕，凯悦尚萃首进中国西南，串联成都在地潮玩文化",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 290,
@@ -5837,7 +6635,9 @@
     "baseArea": 40,
     "maxArea": 150,
     "rooms": 262,
-    "highlights": "2024年新开业，将海派复古裁缝店与绿意公园融入城市潮流五星"
+    "highlights": "2024年新开业，将海派复古裁缝店与绿意公园融入城市潮流五星",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 291,
@@ -5857,7 +6657,9 @@
     "baseArea": 26,
     "maxArea": 110,
     "rooms": 665,
-    "highlights": "北角临海超高性价比之选，顶楼无边际泳池横览维多利亚港全貌"
+    "highlights": "北角临海超高性价比之选，顶楼无边际泳池横览维多利亚港全貌",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 292,
@@ -5877,7 +6679,11 @@
     "baseArea": 99,
     "maxArea": 1000,
     "rooms": 37,
-    "highlights": "历时10年迁建50座江西明清古宅与万棵古樟树，基础套房99㎡起、古宅院落极尽隐逸，中国顶奢天花板"
+    "highlights": "历时10年迁建50座江西明清古宅与万棵古樟树，基础套房99㎡起、古宅院落极尽隐逸，中国顶奢天花板",
+    "stayType": "resort",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 293,
@@ -5897,7 +6703,12 @@
     "baseArea": 72,
     "maxArea": 140,
     "rooms": 35,
-    "highlights": "盘踞丽江古城狮子山之巅，35间全纳西木构套房（72㎡起）坐拥玉龙雪山与古城屋瓦全景"
+    "highlights": "盘踞丽江古城狮子山之巅，35间全纳西木构套房（72㎡起）坐拥玉龙雪山与古城屋瓦全景",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 294,
@@ -5917,7 +6728,12 @@
     "baseArea": 66,
     "maxArea": 290,
     "rooms": 46,
-    "highlights": "隐匿灵隐寺旁百年法云古村落，46座夯土灰瓦村舍庭院（66㎡起），禅茶清幽之境"
+    "highlights": "隐匿灵隐寺旁百年法云古村落，46座夯土灰瓦村舍庭院（66㎡起），禅茶清幽之境",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 295,
@@ -5937,7 +6753,11 @@
     "baseArea": 103,
     "maxArea": 372,
     "rooms": 42,
-    "highlights": "2024年9月盛大启幕，仅42座散落前门草厂胡同的独门独院四合院套房（103㎡起），京城胡同顶奢孤品"
+    "highlights": "2024年9月盛大启幕，仅42座散落前门草厂胡同的独门独院四合院套房（103㎡起），京城胡同顶奢孤品",
+    "stayType": "urban_resort",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 296,
@@ -5957,7 +6777,9 @@
     "baseArea": 56,
     "maxArea": 400,
     "rooms": 178,
-    "highlights": "2022年开业，高踞深业上城高空，基础房56㎡起俯瞰莲花山与笔架山双公园，云端泳池惊艳"
+    "highlights": "2022年开业，高踞深业上城高空，基础房56㎡起俯瞰莲花山与笔架山双公园，云端泳池惊艳",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 297,
@@ -5977,7 +6799,9 @@
     "baseArea": 65,
     "maxArea": 260,
     "rooms": 73,
-    "highlights": "仅73间奢阔客房（65㎡起），大露台直望紫禁城琉璃金瓦，米其林指南与福布斯五星常客"
+    "highlights": "仅73间奢阔客房（65㎡起），大露台直望紫禁城琉璃金瓦，米其林指南与福布斯五星常客",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 298,
@@ -5997,7 +6821,9 @@
     "baseArea": 55,
     "maxArea": 400,
     "rooms": 303,
-    "highlights": "欧式古典宫殿建筑地标，基础房55㎡起领跑台北奢华尺度，蝉联福布斯五星与米其林雅阁中餐厅"
+    "highlights": "欧式古典宫殿建筑地标，基础房55㎡起领跑台北奢华尺度，蝉联福布斯五星与米其林雅阁中餐厅",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 299,
@@ -6017,7 +6843,9 @@
     "baseArea": 50,
     "maxArea": 788,
     "rooms": 362,
-    "highlights": "坐落黄浦江东岸一线滨江，基础房50㎡起配788㎡沪上传奇总统套房，雍颐庭江南美馔久负盛名"
+    "highlights": "坐落黄浦江东岸一线滨江，基础房50㎡起配788㎡沪上传奇总统套房，雍颐庭江南美馔久负盛名",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 300,
@@ -6037,7 +6865,9 @@
     "baseArea": 60,
     "maxArea": 240,
     "rooms": 263,
-    "highlights": "季裕棠操刀当代东方美学，基础房60㎡起直连太古汇，江-由辉师傅主理蝉联米其林二星"
+    "highlights": "季裕棠操刀当代东方美学，基础房60㎡起直连太古汇，江-由辉师傅主理蝉联米其林二星",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 301,
@@ -6057,7 +6887,9 @@
     "baseArea": 43,
     "maxArea": 377,
     "rooms": 213,
-    "highlights": "澳门罕见的无博彩纯净静谧顶奢，一线南湾湖与澳门塔景致，服务细腻如归"
+    "highlights": "澳门罕见的无博彩纯净静谧顶奢，一线南湾湖与澳门塔景致，服务细腻如归",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 302,
@@ -6077,7 +6909,11 @@
     "baseArea": 52,
     "maxArea": 360,
     "rooms": 278,
-    "highlights": "独享1.2公里私密珊瑚湾热带园林，低密海景阁与泳池别墅错落山海之间，水疗谷堪称经典"
+    "highlights": "独享1.2公里私密珊瑚湾热带园林，低密海景阁与泳池别墅错落山海之间，水疗谷堪称经典",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 303,
@@ -6097,7 +6933,9 @@
     "baseArea": 42,
     "maxArea": 210,
     "rooms": 111,
-    "highlights": "中环精英名流私密行宫，仅111间前卫设计客房配标志性圆形浴缸，米其林三星Amber坐镇"
+    "highlights": "中环精英名流私密行宫，仅111间前卫设计客房配标志性圆形浴缸，米其林三星Amber坐镇",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 304,
@@ -6117,7 +6955,11 @@
     "baseArea": 40,
     "maxArea": 360,
     "rooms": 447,
-    "highlights": "文华东方品牌发源传奇旗舰，坐拥文华厅、文华扒房等多间米其林星级餐饮与百年香港记忆"
+    "highlights": "文华东方品牌发源传奇旗舰，坐拥文华厅、文华扒房等多间米其林星级餐饮与百年香港记忆",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 305,
@@ -6137,7 +6979,9 @@
     "baseArea": 52,
     "maxArea": 300,
     "rooms": 214,
-    "highlights": "2024年9月启幕，杭州第二家四季，云端俯瞰京杭大运河与西湖全景，30层繁星香槟吧惊艳"
+    "highlights": "2024年9月启幕，杭州第二家四季，云端俯瞰京杭大运河与西湖全景，30层繁星香槟吧惊艳",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 306,
@@ -6157,7 +7001,9 @@
     "baseArea": 44,
     "maxArea": 260,
     "rooms": 254,
-    "highlights": "2024年3月启幕，东北首家四季酒店，38层全落地窗高空无边际泳池直望东港海湾与帆影"
+    "highlights": "2024年3月启幕，东北首家四季酒店，38层全落地窗高空无边际泳池直望东港海湾与帆影",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 307,
@@ -6177,7 +7023,11 @@
     "baseArea": 55,
     "maxArea": 380,
     "rooms": 210,
-    "highlights": "2023年底启幕，独享金鸡湖9公顷“一岛一酒店”私人岛屿，基础房55㎡起配中式园林与湖景泳池"
+    "highlights": "2023年底启幕，独享金鸡湖9公顷“一岛一酒店”私人岛屿，基础房55㎡起配中式园林与湖景泳池",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 308,
@@ -6197,7 +7047,9 @@
     "baseArea": 160,
     "maxArea": 455,
     "rooms": 289,
-    "highlights": "2020年开业全套房顶奢大楼，基础套房即达160㎡起配私人厨房与管家，澳门顶级豪奢标杆"
+    "highlights": "2020年开业全套房顶奢大楼，基础套房即达160㎡起配私人厨房与管家，澳门顶级豪奢标杆",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 309,
@@ -6217,7 +7069,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 259,
-    "highlights": "傲立天津核心和平商圈，高挑艺术大堂与细腻四季式服务，华北城中商务度假高分之选"
+    "highlights": "傲立天津核心和平商圈，高挑艺术大堂与细腻四季式服务，华北城中商务度假高分之选",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 310,
@@ -6237,7 +7091,9 @@
     "baseArea": 47,
     "maxArea": 280,
     "rooms": 266,
-    "highlights": "福田CBD会展核心老牌顶奢，卓粤轩黑珍珠中餐厅与四季稳定服务品质备受商务菁英青睐"
+    "highlights": "福田CBD会展核心老牌顶奢，卓粤轩黑珍珠中餐厅与四季稳定服务品质备受商务菁英青睐",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 311,
@@ -6257,7 +7113,9 @@
     "baseArea": 48,
     "maxArea": 420,
     "rooms": 313,
-    "highlights": "使馆区亮马河畔当代艺术地标，震撼挑空中庭配米其林采逸轩与Mio意餐，2023客房焕新"
+    "highlights": "使馆区亮马河畔当代艺术地标，震撼挑空中庭配米其林采逸轩与Mio意餐，2023客房焕新",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 312,
@@ -6277,7 +7135,9 @@
     "baseArea": 52,
     "maxArea": 380,
     "rooms": 344,
-    "highlights": "雄踞广州西塔70-100层云端，30层中庭天际震撼感拉满，基础房52㎡起直面广州塔小蛮腰"
+    "highlights": "雄踞广州西塔70-100层云端，30层中庭天际震撼感拉满，基础房52㎡起直面广州塔小蛮腰",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 313,
@@ -6297,7 +7157,11 @@
     "baseArea": 63,
     "maxArea": 400,
     "rooms": 78,
-    "highlights": "江南园林顶奢殿堂级标杆，仅78间低密雅居（63㎡起），金沙厅黑珍珠三钻一席难求"
+    "highlights": "江南园林顶奢殿堂级标杆，仅78间低密雅居（63㎡起），金沙厅黑珍珠三钻一席难求",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 314,
@@ -6317,7 +7181,9 @@
     "baseArea": 46,
     "maxArea": 340,
     "rooms": 360,
-    "highlights": "直连四季名店豪华购物廊，欧陆典雅风韵与米其林紫逸轩粤菜，五座户外园林泳池静谧舒心"
+    "highlights": "直连四季名店豪华购物廊，欧陆典雅风韵与米其林紫逸轩粤菜，五座户外园林泳池静谧舒心",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 315,
@@ -6337,7 +7203,9 @@
     "baseArea": 45,
     "maxArea": 319,
     "rooms": 399,
-    "highlights": "全港金融顶奢殿堂，2021翻新现代雅居并汇聚龙景轩、Caprice等全港最高密度米其林星级餐饮"
+    "highlights": "全港金融顶奢殿堂，2021翻新现代雅居并汇聚龙景轩、Caprice等全港最高密度米其林星级餐饮",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 316,
@@ -6357,7 +7225,9 @@
     "baseArea": 53,
     "maxArea": 600,
     "rooms": 413,
-    "highlights": "季裕棠封神之作，蝉联全球50佳酒店榜首梯队，基础房53㎡起坐拥维港绝景与彤福轩美食"
+    "highlights": "季裕棠封神之作，蝉联全球50佳酒店榜首梯队，基础房53㎡起坐拥维港绝景与彤福轩美食",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 317,
@@ -6377,7 +7247,9 @@
     "baseArea": 55,
     "maxArea": 380,
     "rooms": 251,
-    "highlights": "盘踞530米东塔95-108层全球最高瑰丽，基础房55㎡起，广御轩与107层云端酒吧极具格调"
+    "highlights": "盘踞530米东塔95-108层全球最高瑰丽，基础房55㎡起，广御轩与107层云端酒吧极具格调",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 318,
@@ -6397,7 +7269,11 @@
     "baseArea": 68,
     "maxArea": 460,
     "rooms": 246,
-    "highlights": "AB Concept设计全海景艺术度假酒店（68㎡起），13层110米高空天际无边泳池堪称海棠湾名片"
+    "highlights": "AB Concept设计全海景艺术度假酒店（68㎡起），13层110米高空天际无边泳池堪称海棠湾名片",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 319,
@@ -6417,7 +7293,9 @@
     "baseArea": 45,
     "maxArea": 320,
     "rooms": 283,
-    "highlights": "中国首家瑰丽，绿植外墙与私人府邸温润美学，赤火锅、乡味小厨与魅酒吧常年稳居京城顶流"
+    "highlights": "中国首家瑰丽，绿植外墙与私人府邸温润美学，赤火锅、乡味小厨与魅酒吧常年稳居京城顶流",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 320,
@@ -6437,7 +7315,9 @@
     "baseArea": 128,
     "maxArea": 700,
     "rooms": 95,
-    "highlights": "2026年2月盛大启幕，95间全套房与天际泳池别墅（128㎡起至近700㎡），巴黎Moinard Bétaille操刀丛林金箔美学"
+    "highlights": "2026年2月盛大启幕，95间全套房与天际泳池别墅（128㎡起至近700㎡），巴黎Moinard Bétaille操刀丛林金箔美学",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 321,
@@ -6457,7 +7337,9 @@
     "baseArea": 53,
     "maxArea": 228,
     "rooms": 86,
-    "highlights": "2025年4月盛大开幕，台湾首家嘉佩乐，傅厚民操刀86间林荫私邸客房（53㎡起）与5间精致美馔空间"
+    "highlights": "2025年4月盛大开幕，台湾首家嘉佩乐，傅厚民操刀86间林荫私邸客房（53㎡起）与5间精致美馔空间",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 322,
@@ -6477,7 +7359,11 @@
     "baseArea": 88,
     "maxArea": 500,
     "rooms": 190,
-    "highlights": "Jean-Michel Gathy与Bill Bensley双大师联袂，基础房88㎡起演绎海上丝绸之路，海南口碑第一梯队"
+    "highlights": "Jean-Michel Gathy与Bill Bensley双大师联袂，基础房88㎡起演绎海上丝绸之路，海南口碑第一梯队",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 323,
@@ -6497,7 +7383,11 @@
     "baseArea": 111,
     "maxArea": 252,
     "rooms": 55,
-    "highlights": "上海市区唯一全石库门历史别墅顶奢（55栋独栋111㎡起），法式红砖弄堂配米其林餐厅le Comptoir de Pierre Gagnaire"
+    "highlights": "上海市区唯一全石库门历史别墅顶奢（55栋独栋111㎡起），法式红砖弄堂配米其林餐厅le Comptoir de Pierre Gagnaire",
+    "stayType": "urban_resort",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 324,
@@ -6517,7 +7407,11 @@
     "baseArea": 53,
     "maxArea": 400,
     "rooms": 235,
-    "highlights": "外滩百年复兴Art Deco经典传奇，基础房53㎡起，米其林二星逸龙阁与劳斯莱斯车队彰显老钱风范"
+    "highlights": "外滩百年复兴Art Deco经典传奇，基础房53㎡起，米其林二星逸龙阁与劳斯莱斯车队彰显老钱风范",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 325,
@@ -6537,7 +7431,9 @@
     "baseArea": 60,
     "maxArea": 660,
     "rooms": 230,
-    "highlights": "耗资重装升级为全套房顶奢酒店（230间全套房60㎡起），米其林Jing餐厅与半岛精品廊云集大牌"
+    "highlights": "耗资重装升级为全套房顶奢酒店（230间全套房60㎡起），米其林Jing餐厅与半岛精品廊云集大牌",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 326,
@@ -6557,7 +7453,11 @@
     "baseArea": 45,
     "maxArea": 377,
     "rooms": 300,
-    "highlights": "1928年启幕的“远东贵妇”，经典大堂茶座下午茶、绿色劳斯莱斯车队与顶楼直升机坪传奇不衰"
+    "highlights": "1928年启幕的“远东贵妇”，经典大堂茶座下午茶、绿色劳斯莱斯车队与顶楼直升机坪传奇不衰",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 327,
@@ -6577,7 +7477,9 @@
     "baseArea": 50,
     "maxArea": 660,
     "rooms": 111,
-    "highlights": "Piero Lissoni操刀海派极简顶奢（2025焕新统一名上海居舍），基础房50㎡起，谧寻水疗与随堂里极具格调"
+    "highlights": "Piero Lissoni操刀海派极简顶奢（2025焕新统一名上海居舍），基础房50㎡起，谧寻水疗与随堂里极具格调",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 328,
@@ -6597,7 +7499,11 @@
     "baseArea": 60,
     "maxArea": 400,
     "rooms": 100,
-    "highlights": "百年清代中式院落笔帖式与当代竹编幕墙完美共生，基础房60㎡起隐于成都太古里繁华核心"
+    "highlights": "百年清代中式院落笔帖式与当代竹编幕墙完美共生，基础房60㎡起隐于成都太古里繁华核心",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 329,
@@ -6617,7 +7523,9 @@
     "baseArea": 68,
     "maxArea": 182,
     "rooms": 117,
-    "highlights": "傅厚民成名封神之作，基础房68㎡傲视港岛、无前台私密入住，Salisterra高空餐厅俯瞰维港"
+    "highlights": "傅厚民成名封神之作，基础房68㎡傲视港岛、无前台私密入住，Salisterra高空餐厅俯瞰维港",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 330,
@@ -6637,7 +7545,9 @@
     "baseArea": 50,
     "maxArea": 300,
     "rooms": 114,
-    "highlights": "迪拜七星帆船酒店同门华南旗舰，基础房50㎡起演绎现代阿拉伯与岭南商旅雅奢"
+    "highlights": "迪拜七星帆船酒店同门华南旗舰，基础房50㎡起演绎现代阿拉伯与岭南商旅雅奢",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 331,
@@ -6657,7 +7567,9 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 261,
-    "highlights": "扎哈·哈迪德帆船地标建筑，63层云端泳池俯瞰长江与南京眼步行桥，金陵设计顶奢名片"
+    "highlights": "扎哈·哈迪德帆船地标建筑，63层云端泳池俯瞰长江与南京眼步行桥，金陵设计顶奢名片",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 332,
@@ -6677,7 +7589,12 @@
     "baseArea": 75,
     "maxArea": 216,
     "rooms": 50,
-    "highlights": "日本星野顶奢品牌大中华区唯一门店，仅50间全复式山谷温泉套房（75㎡起），半露天天然美人汤私汤"
+    "highlights": "日本星野顶奢品牌大中华区唯一门店，仅50间全复式山谷温泉套房（75㎡起），半露天天然美人汤私汤",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain"
+    ]
   },
   {
     "id": 333,
@@ -6697,7 +7614,9 @@
     "baseArea": 55,
     "maxArea": 350,
     "rooms": 271,
-    "highlights": "2024年3月启幕，亚洲首家范思哲高定奢华酒店，由Donatella Versace团队亲自操刀意式宫廷美学"
+    "highlights": "2024年3月启幕，亚洲首家范思哲高定奢华酒店，由Donatella Versace团队亲自操刀意式宫廷美学",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 334,
@@ -6717,7 +7636,9 @@
     "baseArea": 60,
     "maxArea": 350,
     "rooms": 271,
-    "highlights": "全球唯一由时尚传奇“老佛爷”卡尔·拉格斐亲自操刀室内设计的顶奢酒店，黑金中式摩登与博览廊藏书4000册"
+    "highlights": "全球唯一由时尚传奇“老佛爷”卡尔·拉格斐亲自操刀室内设计的顶奢酒店，黑金中式摩登与博览廊藏书4000册",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 335,
@@ -6737,7 +7658,9 @@
     "baseArea": 58,
     "maxArea": 510,
     "rooms": 772,
-    "highlights": "扎哈·哈迪德自由形态外骨骼建筑绝唱，基础房58㎡起配40层天际泳池与米其林二星杜卡斯餐厅"
+    "highlights": "扎哈·哈迪德自由形态外骨骼建筑绝唱，基础房58㎡起配40层天际泳池与米其林二星杜卡斯餐厅",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 336,
@@ -6757,7 +7680,9 @@
     "baseArea": 68,
     "maxArea": 740,
     "rooms": 1706,
-    "highlights": "福布斯五星常驻传奇，基础房68㎡起，以观光缆车穿越表演湖入店与亿级艺术花卉装置闻名全球"
+    "highlights": "福布斯五星常驻传奇，基础房68㎡起，以观光缆车穿越表演湖入店与亿级艺术花卉装置闻名全球",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 337,
@@ -6777,7 +7702,9 @@
     "baseArea": 61,
     "maxArea": 380,
     "rooms": 165,
-    "highlights": "锦江国际集团自主打造的云端顶奢旗舰，傲踞632米中国第一高楼86-98层（165间房61㎡起），120层天之锦餐厅直入云霄"
+    "highlights": "锦江国际集团自主打造的云端顶奢旗舰，傲踞632米中国第一高楼86-98层（165间房61㎡起），120层天之锦餐厅直入云霄",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 338,
@@ -6797,7 +7724,9 @@
     "baseArea": 45,
     "maxArea": 377,
     "rooms": 229,
-    "highlights": "中国首家“都会桃源”顶奢传奇，2025-2026历经开业16年首次大焕新重开并增设377㎡顶层露台套房"
+    "highlights": "中国首家“都会桃源”顶奢传奇，2025-2026历经开业16年首次大焕新重开并增设377㎡顶层露台套房",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 339,
@@ -6817,7 +7746,9 @@
     "baseArea": 50,
     "maxArea": 260,
     "rooms": 116,
-    "highlights": "奥雷·舍人设计嘉德艺术中心云端府邸，基础房50㎡起直望景山与故宫，富春居米其林一星加持"
+    "highlights": "奥雷·舍人设计嘉德艺术中心云端府邸，基础房50㎡起直望景山与故宫，富春居米其林一星加持",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 340,
@@ -6837,7 +7768,12 @@
     "baseArea": 70,
     "maxArea": 260,
     "rooms": 65,
-    "highlights": "距亚洲第一大瀑布黄果树仅500米，19.3万㎡私密山水园林，全房型70㎡起带独立露台天然温泉私汤"
+    "highlights": "距亚洲第一大瀑布黄果树仅500米，19.3万㎡私密山水园林，全房型70㎡起带独立露台天然温泉私汤",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain"
+    ]
   },
   {
     "id": 341,
@@ -6857,7 +7793,13 @@
     "baseArea": 75,
     "maxArea": 300,
     "rooms": 52,
-    "highlights": "毗邻六百年和顺古镇与火山湿地，全系温泉私汤庭院（75㎡起），享百年火山热海天然矿泉理疗"
+    "highlights": "毗邻六百年和顺古镇与火山湿地，全系温泉私汤庭院（75㎡起），享百年火山热海天然矿泉理疗",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 342,
@@ -6877,7 +7819,13 @@
     "baseArea": 80,
     "maxArea": 260,
     "rooms": 30,
-    "highlights": "隐于世界文化遗产景迈山万亩有机茶庄园，仅30间全茶山私汤雅居（80㎡起），沉浸普洱茶文化慢生活"
+    "highlights": "隐于世界文化遗产景迈山万亩有机茶庄园，仅30间全茶山私汤雅居（80㎡起），沉浸普洱茶文化慢生活",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 343,
@@ -6897,7 +7845,13 @@
     "baseArea": 100,
     "maxArea": 360,
     "rooms": 31,
-    "highlights": "依千年温泉古寺与嘉陵江峡谷而建，仅31栋全独栋私汤泳池别墅（100㎡起），西南温泉顶奢鼻祖"
+    "highlights": "依千年温泉古寺与嘉陵江峡谷而建，仅31栋全独栋私汤泳池别墅（100㎡起），西南温泉顶奢鼻祖",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 344,
@@ -6917,7 +7871,12 @@
     "baseArea": 90,
     "maxArea": 320,
     "rooms": 25,
-    "highlights": "柏联创立首店，独享阳宗海湖岸25栋隐秘私汤别墅（90㎡起），中国顶级温泉SPA度假开山之作"
+    "highlights": "柏联创立首店，独享阳宗海湖岸25栋隐秘私汤别墅（90㎡起），中国顶级温泉SPA度假开山之作",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "lake"
+    ]
   },
   {
     "id": 345,
@@ -6937,7 +7896,11 @@
     "baseArea": 72,
     "maxArea": 350,
     "rooms": 187,
-    "highlights": "2025年新启幕，粤港澳大湾区与国内首家海岛安麓，187间客房别墅（72㎡起）全朝东观海上日出"
+    "highlights": "2025年新启幕，粤港澳大湾区与国内首家海岛安麓，187间客房别墅（72㎡起）全朝东观海上日出",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 346,
@@ -6957,7 +7920,11 @@
     "baseArea": 80,
     "maxArea": 400,
     "rooms": 84,
-    "highlights": "独享千岛湖西南灵岩半岛，84栋一线湖景中式别墅（80㎡起），文渊狮城旁静享湖山云水"
+    "highlights": "独享千岛湖西南灵岩半岛，84栋一线湖景中式别墅（80㎡起），文渊狮城旁静享湖山云水",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 347,
@@ -6977,7 +7944,12 @@
     "baseArea": 65,
     "maxArea": 350,
     "rooms": 88,
-    "highlights": "Jaya遗作，移建明清徽派古宅与将军府，88间客房别墅（65㎡起）枕山临溪宛若水墨古画"
+    "highlights": "Jaya遗作，移建明清徽派古宅与将军府，88间客房别墅（65㎡起）枕山临溪宛若水墨古画",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 348,
@@ -6997,7 +7969,12 @@
     "baseArea": 120,
     "maxArea": 400,
     "rooms": 35,
-    "highlights": "中国首家安麓，以600年明代“五凤楼”与古戏台为核心，仅35栋带私家庭院全别墅（120㎡起）"
+    "highlights": "中国首家安麓，以600年明代“五凤楼”与古戏台为核心，仅35栋带私家庭院全别墅（120㎡起）",
+    "stayType": "resort",
+    "themes": [
+      "lake",
+      "heritage"
+    ]
   },
   {
     "id": 349,
@@ -7017,7 +7994,11 @@
     "baseArea": 48,
     "maxArea": 195,
     "rooms": 33,
-    "highlights": "藏于雅鲁藏布大峡谷深处海拔3300米，33间藏式奢华房型正对7782米“羞女峰”南迦巴瓦雪山"
+    "highlights": "藏于雅鲁藏布大峡谷深处海拔3300米，33间藏式奢华房型正对7782米“羞女峰”南迦巴瓦雪山",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 350,
@@ -7037,7 +8018,11 @@
     "baseArea": 50,
     "maxArea": 164,
     "rooms": 40,
-    "highlights": "坐落“西藏瑞士”波密冰川森林秘境，基础房50㎡起全系直面雪峰、云杉与碧绿帕隆藏布江"
+    "highlights": "坐落“西藏瑞士”波密冰川森林秘境，基础房50㎡起全系直面雪峰、云杉与碧绿帕隆藏布江",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 351,
@@ -7057,7 +8042,12 @@
     "baseArea": 50,
     "maxArea": 150,
     "rooms": 42,
-    "highlights": "滇藏茶马古道起点藏纳文化院落，42间宽敞居停（50㎡起）遍布梨树林与手工藏毯艺术"
+    "highlights": "滇藏茶马古道起点藏纳文化院落，42间宽敞居停（50㎡起）遍布梨树林与手工藏毯艺术",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 352,
@@ -7077,7 +8067,12 @@
     "baseArea": 45,
     "maxArea": 140,
     "rooms": 50,
-    "highlights": "10座传统藏式堡垒建筑构成藏地文化博物馆，高处远眺布达拉宫金顶，弥散供氧与藏医药理疗出众"
+    "highlights": "10座传统藏式堡垒建筑构成藏地文化博物馆，高处远眺布达拉宫金顶，弥散供氧与藏医药理疗出众",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 353,
@@ -7097,7 +8092,12 @@
     "baseArea": 37,
     "maxArea": 140,
     "rooms": 92,
-    "highlights": "松赞传奇旗帜大本营，与松赞林寺隔谷相望，2021扩建焕新成为探索滇藏线的心灵驿站"
+    "highlights": "松赞传奇旗帜大本营，与松赞林寺隔谷相望，2021扩建焕新成为探索滇藏线的心灵驿站",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 354,
@@ -7117,7 +8117,9 @@
     "baseArea": 60,
     "maxArea": 280,
     "rooms": 282,
-    "highlights": "SCDA操刀民国院落与十里竹林美学，基础房60㎡起直面长江落日与夹江湿地"
+    "highlights": "SCDA操刀民国院落与十里竹林美学，基础房60㎡起直面长江落日与夹江湿地",
+    "stayType": "urban_resort",
+    "themes": []
   },
   {
     "id": 355,
@@ -7137,7 +8139,12 @@
     "baseArea": 100,
     "maxArea": 400,
     "rooms": 161,
-    "highlights": "Kerry Hill中国大陆唯一涵碧楼遗作，161间全100㎡起一线海景套房与悬崖独栋别墅配深海温泉"
+    "highlights": "Kerry Hill中国大陆唯一涵碧楼遗作，161间全100㎡起一线海景套房与悬崖独栋别墅配深海温泉",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "beach"
+    ]
   },
   {
     "id": 356,
@@ -7157,7 +8164,11 @@
     "baseArea": 66,
     "maxArea": 260,
     "rooms": 96,
-    "highlights": "建筑大师Kerry Hill极简禅风永恒经典，96间全湖景套房（66㎡起）与60米无边际镜面泳池名垂青史"
+    "highlights": "建筑大师Kerry Hill极简禅风永恒经典，96间全湖景套房（66㎡起）与60米无边际镜面泳池名垂青史",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 357,
@@ -7177,7 +8188,11 @@
     "baseArea": 55,
     "maxArea": 240,
     "rooms": 80,
-    "highlights": "2025年12月启幕，大湾区首个茶旅疗愈裸心度假村，融千年柏塘山茶文化与五感自然疗愈"
+    "highlights": "2025年12月启幕，大湾区首个茶旅疗愈裸心度假村，融千年柏塘山茶文化与五感自然疗愈",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 358,
@@ -7197,7 +8212,12 @@
     "baseArea": 65,
     "maxArea": 300,
     "rooms": 169,
-    "highlights": "坐落太湖西京湾生态半岛，169间苏式水乡别墅与临水木屋（65㎡起），自带水上帆船与苏绣体验"
+    "highlights": "坐落太湖西京湾生态半岛，169间苏式水乡别墅与临水木屋（65㎡起），自带水上帆船与苏绣体验",
+    "stayType": "resort",
+    "themes": [
+      "lake",
+      "family"
+    ]
   },
   {
     "id": 359,
@@ -7217,7 +8237,13 @@
     "baseArea": 55,
     "maxArea": 350,
     "rooms": 95,
-    "highlights": "雄踞海拔800米莫干山巅的百年英式城堡复兴之作，95间崖景套房与城堡主题房领跑江浙沪奢华民宿度假"
+    "highlights": "雄踞海拔800米莫干山巅的百年英式城堡复兴之作，95间崖景套房与城堡主题房领跑江浙沪奢华民宿度假",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "family",
+      "heritage"
+    ]
   },
   {
     "id": 360,
@@ -7237,7 +8263,11 @@
     "baseArea": 45,
     "maxArea": 260,
     "rooms": 400,
-    "highlights": "以清代圆明园皇家园林为灵感，紧邻环球影城私密入园通道，400间典雅中式客房（45㎡起）"
+    "highlights": "以清代圆明园皇家园林为灵感，紧邻环球影城私密入园通道，400间典雅中式客房（45㎡起）",
+    "stayType": "urban_resort",
+    "themes": [
+      "family"
+    ]
   },
   {
     "id": 361,
@@ -7257,7 +8287,9 @@
     "baseArea": 41,
     "maxArea": 280,
     "rooms": 438,
-    "highlights": "首旅集团民族奢华开山旗舰，融汇明代文人雅韵、曾梵志当代艺术藏品与缘亭中式茶道美学"
+    "highlights": "首旅集团民族奢华开山旗舰，融汇明代文人雅韵、曾梵志当代艺术藏品与缘亭中式茶道美学",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 364,
@@ -7279,7 +8311,11 @@
     "baseArea": 60,
     "maxArea": 343,
     "rooms": 180,
-    "highlights": "预计2026年底启幕，嘉佩乐全球第13城新作，普利兹克奖得主David Chipperfield修缮1930年代钟岚里红砖历史别墅并与新建主楼并置，环抱360年古银杏庭院，配Auriga水疗及六大餐饮空间"
+    "highlights": "预计2026年底启幕，嘉佩乐全球第13城新作，普利兹克奖得主David Chipperfield修缮1930年代钟岚里红砖历史别墅并与新建主楼并置，环抱360年古银杏庭院，配Auriga水疗及六大餐饮空间",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 365,
@@ -7301,7 +8337,9 @@
     "baseArea": 52,
     "maxArea": 280,
     "rooms": 194,
-    "highlights": "预计2027年春季启幕，浙江首家文华东方，独占恒隆广场13层63米KPF塔楼，以南宋美学与西湖山水为脉络，构建武林核心“购物+顶奢旅居”地标，配4间餐厅酒吧及标志性水疗与室内泳池"
+    "highlights": "预计2027年春季启幕，浙江首家文华东方，独占恒隆广场13层63米KPF塔楼，以南宋美学与西湖山水为脉络，构建武林核心“购物+顶奢旅居”地标，配4间餐厅酒吧及标志性水疗与室内泳池",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 366,
@@ -7323,7 +8361,11 @@
     "baseArea": 55,
     "maxArea": 260,
     "rooms": 146,
-    "highlights": "预计2027年启幕，苏州首家文华东方，ZNA建筑与CCD室内以低密花园式城市度假村嵌入金鸡湖东岸，西望东方之门，将中国漆艺、檀香扇与苏式灯笼转译入湖畔空间，多数客房配观景阳台"
+    "highlights": "预计2027年启幕，苏州首家文华东方，ZNA建筑与CCD室内以低密花园式城市度假村嵌入金鸡湖东岸，西望东方之门，将中国漆艺、檀香扇与苏式灯笼转译入湖畔空间，多数客房配观景阳台",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 367,
@@ -7345,7 +8387,11 @@
     "baseArea": 52,
     "maxArea": 320,
     "rooms": 160,
-    "highlights": "预计2027年回归上海，雄踞淮海中路尚贤坊44层210米摩登地标，底部完整保留上海传统石库门里弄，由Ricardo Bofill联合P&T操刀建筑、Jean-Michel Gathy执笔室内"
+    "highlights": "预计2027年回归上海，雄踞淮海中路尚贤坊44层210米摩登地标，底部完整保留上海传统石库门里弄，由Ricardo Bofill联合P&T操刀建筑、Jean-Michel Gathy执笔室内",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 368,
@@ -7367,7 +8413,9 @@
     "baseArea": 50,
     "maxArea": 300,
     "rooms": 260,
-    "highlights": "预计2027年下半年启幕，台湾首家四季酒店，由元利建设携手RSHP建筑事务所于台北101正对面打造31层180米超现代地标，配备高空户外泳池、水疗中心及多间精致餐饮酒廊"
+    "highlights": "预计2027年下半年启幕，台湾首家四季酒店，由元利建设携手RSHP建筑事务所于台北101正对面打造31层180米超现代地标，配备高空户外泳池、水疗中心及多间精致餐饮酒廊",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 369,
@@ -7389,7 +8437,9 @@
     "baseArea": 55,
     "maxArea": 280,
     "rooms": 140,
-    "highlights": "预计2027年Q4启幕，浙江首家瑰丽，落址逾230亿元新世界K11城市艺术中心，奥雷·舍人以“城市峡谷”与龙井梯田立体园林构筑建筑，如恩设计(Neri&Hu)担纲室内，含17间艺术套房"
+    "highlights": "预计2027年Q4启幕，浙江首家瑰丽，落址逾230亿元新世界K11城市艺术中心，奥雷·舍人以“城市峡谷”与龙井梯田立体园林构筑建筑，如恩设计(Neri&Hu)担纲室内，含17间艺术套房",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 370,
@@ -7411,7 +8461,9 @@
     "baseArea": 60,
     "maxArea": 240,
     "rooms": 115,
-    "highlights": "预计2027年下半年启幕，太古居舍系列粤港澳大湾区首站、近九年首个全新项目，奥雷·舍人四塔空中连廊建筑与傅厚民(André Fu)静谧水岸室内相得益彰，另配44间服务式住宅直面深圳湾"
+    "highlights": "预计2027年下半年启幕，太古居舍系列粤港澳大湾区首站、近九年首个全新项目，奥雷·舍人四塔空中连廊建筑与傅厚民(André Fu)静谧水岸室内相得益彰，另配44间服务式住宅直面深圳湾",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 371,
@@ -7433,7 +8485,9 @@
     "baseArea": 50,
     "maxArea": 180,
     "rooms": 100,
-    "highlights": "预计2027年启幕，毛里求斯丽世（LUX*）上海城市奢华首秀，落子北外滩一线江畔，约100间客房基础面积50㎡起，多数客房同时纵览黄浦江、陆家嘴天际线与外滩万国建筑群"
+    "highlights": "预计2027年启幕，毛里求斯丽世（LUX*）上海城市奢华首秀，落子北外滩一线江畔，约100间客房基础面积50㎡起，多数客房同时纵览黄浦江、陆家嘴天际线与外滩万国建筑群",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 372,
@@ -7455,7 +8509,11 @@
     "baseArea": 65,
     "maxArea": 280,
     "rooms": 90,
-    "highlights": "预计2027年10月启幕，美诺酒店集团安纳塔拉重返海南力作，坐拥陵水清水湾绝美海岸线与热带私密园林，仅设90间海景客房与泳池别墅，主打标志性泰式安纳塔拉水疗与海岛慢奢度假"
+    "highlights": "预计2027年10月启幕，美诺酒店集团安纳塔拉重返海南力作，坐拥陵水清水湾绝美海岸线与热带私密园林，仅设90间海景客房与泳池别墅，主打标志性泰式安纳塔拉水疗与海岛慢奢度假",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 373,
@@ -7477,7 +8535,9 @@
     "baseArea": 50,
     "maxArea": 320,
     "rooms": 282,
-    "highlights": "预计2027年初启幕，北京第三家丽思卡尔顿（使北京成为亚洲首个三丽思城市），紧邻鸟巢与水立方，与北辰万豪侯爵组成国家会议中心二期双品牌旗舰，配六大餐饮与丽思水疗"
+    "highlights": "预计2027年初启幕，北京第三家丽思卡尔顿（使北京成为亚洲首个三丽思城市），紧邻鸟巢与水立方，与北辰万豪侯爵组成国家会议中心二期双品牌旗舰，配六大餐饮与丽思水疗",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 374,
@@ -7499,7 +8559,9 @@
     "baseArea": 50,
     "maxArea": 310,
     "rooms": 257,
-    "highlights": "预计2027年9月启幕，浙江首家丽思卡尔顿，雄踞409米浙江第一高楼宁波中心大厦62–80层云端，SOM建筑与CCD室内联袂呈现，配长三角最高天际泳池、顶层酒吧及逾1700㎡无柱宴会厅"
+    "highlights": "预计2027年9月启幕，浙江首家丽思卡尔顿，雄踞409米浙江第一高楼宁波中心大厦62–80层云端，SOM建筑与CCD室内联袂呈现，配长三角最高天际泳池、顶层酒吧及逾1700㎡无柱宴会厅",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 375,
@@ -7521,7 +8583,9 @@
     "baseArea": 55,
     "maxArea": 320,
     "rooms": 250,
-    "highlights": "预计2027年启幕，深圳第二家丽思卡尔顿，进驻374米“蛇口之光”招商局太子湾大厦高区，基础房55㎡起，首创双景观浴室系统同揽深圳湾海景与太子湾邮轮母港城景"
+    "highlights": "预计2027年启幕，深圳第二家丽思卡尔顿，进驻374米“蛇口之光”招商局太子湾大厦高区，基础房55㎡起，首创双景观浴室系统同揽深圳湾海景与太子湾邮轮母港城景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 376,
@@ -7543,7 +8607,9 @@
     "baseArea": 50,
     "maxArea": 280,
     "rooms": 230,
-    "highlights": "预计2027年启幕，上海第三家瑞吉酒店，落址浦东“上海·金环”330米地标T1塔楼高区，延续百年瑞吉管家服务与入夜仪式，云端俯瞰金桥城市绿肺与陆家嘴天际线"
+    "highlights": "预计2027年启幕，上海第三家瑞吉酒店，落址浦东“上海·金环”330米地标T1塔楼高区，延续百年瑞吉管家服务与入夜仪式，云端俯瞰金桥城市绿肺与陆家嘴天际线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 377,
@@ -7565,7 +8631,9 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 180,
-    "highlights": "预计2027年启幕，上海第二家艾迪逊（全国第四家），由Ian Schrager携手万豪演绎极简摩登生活方式奢华，坐拥长风公园湖林景致并便捷通达虹桥国际枢纽"
+    "highlights": "预计2027年启幕，上海第二家艾迪逊（全国第四家），由Ian Schrager携手万豪演绎极简摩登生活方式奢华，坐拥长风公园湖林景致并便捷通达虹桥国际枢纽",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 378,
@@ -7587,7 +8655,12 @@
     "baseArea": 50,
     "maxArea": 240,
     "rooms": 260,
-    "highlights": "预计2027年启幕，中国绿发29亿元赛里木湖高端度假集群核心旗舰，北疆首家JW万豪，毗邻“大西洋最后一滴眼泪”赛里木湖，全季呈现雪山蓝湖视野与静谧JW蔬苑疗愈体验"
+    "highlights": "预计2027年启幕，中国绿发29亿元赛里木湖高端度假集群核心旗舰，北疆首家JW万豪，毗邻“大西洋最后一滴眼泪”赛里木湖，全季呈现雪山蓝湖视野与静谧JW蔬苑疗愈体验",
+    "stayType": "resort",
+    "themes": [
+      "mountain",
+      "lake"
+    ]
   },
   {
     "id": 379,
@@ -7609,7 +8682,9 @@
     "baseArea": 42,
     "maxArea": 180,
     "rooms": 332,
-    "highlights": "预计2027年启幕，宝山区首家万豪品牌国际五星旗舰，定位北上海滨江商务与微度假新地标，332间客房全系配全景落地玻璃窗，纵享一线长江入海口与国际邮轮港视野"
+    "highlights": "预计2027年启幕，宝山区首家万豪品牌国际五星旗舰，定位北上海滨江商务与微度假新地标，332间客房全系配全景落地玻璃窗，纵享一线长江入海口与国际邮轮港视野",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 380,
@@ -7631,7 +8706,9 @@
     "baseArea": 40,
     "maxArea": 180,
     "rooms": 471,
-    "highlights": "预计2027年启幕，喜来登以全新一代设计语言回归上海市中心黄金三角，471间全景落地窗客房揽尽北外滩烟火风貌与陆家嘴摩登天际线"
+    "highlights": "预计2027年启幕，喜来登以全新一代设计语言回归上海市中心黄金三角，471间全景落地窗客房揽尽北外滩烟火风貌与陆家嘴摩登天际线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 381,
@@ -7653,7 +8730,11 @@
     "baseArea": 62,
     "maxArea": 420,
     "rooms": 317,
-    "highlights": "预计2027年春季启幕，海南首家丽晶，奥雷·舍人31层155米“垂直绿洲”单侧全海景布房+75米六层通高“海棠之窗”开放天台，Yabu Pushelberg操刀室内，含10套别墅并直连免税城"
+    "highlights": "预计2027年春季启幕，海南首家丽晶，奥雷·舍人31层155米“垂直绿洲”单侧全海景布房+75米六层通高“海棠之窗”开放天台，Yabu Pushelberg操刀室内，含10套别墅并直连免税城",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 382,
@@ -7675,7 +8756,11 @@
     "baseArea": 48,
     "maxArea": 180,
     "rooms": 175,
-    "highlights": "预计2027年启幕，与三亚海棠湾丽晶同驻奥雷·舍人垂直绿洲地标，Studio Carter操刀海岛邻间美学，175间客房全配私人露台，顶部打造横跨153米的云端无边泳池"
+    "highlights": "预计2027年启幕，与三亚海棠湾丽晶同驻奥雷·舍人垂直绿洲地标，Studio Carter操刀海岛邻间美学，175间客房全配私人露台，顶部打造横跨153米的云端无边泳池",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 383,
@@ -7697,7 +8782,9 @@
     "baseArea": 48,
     "maxArea": 220,
     "rooms": 268,
-    "highlights": "预计2027年启幕，落址南京首座超400米摩天地标金融城C1塔楼61–81层，开业后将成为全球最高金普顿酒店，云端纵览长江与河西天际线，延续宠物友好与标志性社交时光"
+    "highlights": "预计2027年启幕，落址南京首座超400米摩天地标金融城C1塔楼61–81层，开业后将成为全球最高金普顿酒店，云端纵览长江与河西天际线，延续宠物友好与标志性社交时光",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 384,
@@ -7719,7 +8806,9 @@
     "baseArea": 44,
     "maxArea": 210,
     "rooms": 471,
-    "highlights": "预计2027年Q2启幕，补齐上海东大门国际航空枢纽奢华旗舰，471间静谧隔音客房可俯瞰机场跑道全景，精准服务国际中转与东方枢纽高端商务客群"
+    "highlights": "预计2027年Q2启幕，补齐上海东大门国际航空枢纽奢华旗舰，471间静谧隔音客房可俯瞰机场跑道全景，精准服务国际中转与东方枢纽高端商务客群",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 385,
@@ -7741,7 +8830,11 @@
     "baseArea": 48,
     "maxArea": 260,
     "rooms": 270,
-    "highlights": "预计2027年3月启幕，苏州第二家洲际，270间全湖景客房拥揽浩渺太湖，独创百米龙湫“水街贯双湖”格局与乘船入住体验，重构江南当代水乡奢华度假范式"
+    "highlights": "预计2027年3月启幕，苏州第二家洲际，270间全湖景客房拥揽浩渺太湖，独创百米龙湫“水街贯双湖”格局与乘船入住体验，重构江南当代水乡奢华度假范式",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 386,
@@ -7763,7 +8856,11 @@
     "baseArea": 52,
     "maxArea": 280,
     "rooms": 320,
-    "highlights": "预计2027年启幕，由“度假村之王”Bill Bensley倾力操刀，藏身逾30亿元安吉金银岛群山花园间，规划逾320间山居客房与双村落别墅群，堪称华东最受瞩目山野洲际旗舰"
+    "highlights": "预计2027年启幕，由“度假村之王”Bill Bensley倾力操刀，藏身逾30亿元安吉金银岛群山花园间，规划逾320间山居客房与双村落别墅群，堪称华东最受瞩目山野洲际旗舰",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 387,
@@ -7785,7 +8882,9 @@
     "baseArea": 48,
     "maxArea": 220,
     "rooms": 244,
-    "highlights": "预计2027年启幕，广州第二家洲际，以150米/80米三维扭转双塔及30米跨度“飞天梯”空中大堂刷新黄埔科创高地地标天际线"
+    "highlights": "预计2027年启幕，广州第二家洲际，以150米/80米三维扭转双塔及30米跨度“飞天梯”空中大堂刷新黄埔科创高地地标天际线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 388,
@@ -7807,7 +8906,9 @@
     "baseArea": 46,
     "maxArea": 240,
     "rooms": 311,
-    "highlights": "预计2027年4月启幕，乌鲁木齐首家洲际酒店，CCD操刀21层百米丝路门户旗舰，融合西域人文肌理与现代商务奢华，补齐西北省会顶配国际会展接待版图"
+    "highlights": "预计2027年4月启幕，乌鲁木齐首家洲际酒店，CCD操刀21层百米丝路门户旗舰，融合西域人文肌理与现代商务奢华，补齐西北省会顶配国际会展接待版图",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 389,
@@ -7829,7 +8930,11 @@
     "baseArea": 48,
     "maxArea": 240,
     "rooms": 300,
-    "highlights": "预计2027年7月启幕，南疆首个国际顶配奢华旗舰，绿发29亿元喀什华美胜地集群核心之作，隔河对望千年喀什古城，开启丝路南疆奢华旅居新纪元"
+    "highlights": "预计2027年7月启幕，南疆首个国际顶配奢华旗舰，绿发29亿元喀什华美胜地集群核心之作，隔河对望千年喀什古城，开启丝路南疆奢华旅居新纪元",
+    "stayType": "resort",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 390,
@@ -7851,7 +8956,11 @@
     "baseArea": 50,
     "maxArea": 260,
     "rooms": 190,
-    "highlights": "预计2027年上半年启幕，填补黄果树大瀑布世界级景区国际奢华空白，190间山水客房融喀斯特峰林瀑布意象于现代隐奢度假体验"
+    "highlights": "预计2027年上半年启幕，填补黄果树大瀑布世界级景区国际奢华空白，190间山水客房融喀斯特峰林瀑布意象于现代隐奢度假体验",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 391,
@@ -7873,7 +8982,12 @@
     "baseArea": 48,
     "maxArea": 180,
     "rooms": 140,
-    "highlights": "预计2026年底亮相，继禾木康莱德后吉克普林粉雪秘境又一国际设计奢华力作，将图瓦木屋、泰加林雪原与现代滑雪度假美学融为一体"
+    "highlights": "预计2026年底亮相，继禾木康莱德后吉克普林粉雪秘境又一国际设计奢华力作，将图瓦木屋、泰加林雪原与现代滑雪度假美学融为一体",
+    "stayType": "resort",
+    "themes": [
+      "ski",
+      "mountain"
+    ]
   },
   {
     "id": 392,
@@ -7895,7 +9009,9 @@
     "baseArea": 52,
     "maxArea": 280,
     "rooms": 178,
-    "highlights": "预计2027年年中启幕，台湾首家柏悦，落址280米台北第二高楼The Sky Taipei 16–28层，意大利ACPV ARCHITECTS执笔建筑与意式当代私邸室内，大堂点缀Lasvit定制玻璃艺术"
+    "highlights": "预计2027年年中启幕，台湾首家柏悦，落址280米台北第二高楼The Sky Taipei 16–28层，意大利ACPV ARCHITECTS执笔建筑与意式当代私邸室内，大堂点缀Lasvit定制玻璃艺术",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 393,
@@ -7917,7 +9033,9 @@
     "baseArea": 45,
     "maxArea": 210,
     "rooms": 243,
-    "highlights": "预计2027年启幕，台湾首家安达仕，与台北柏悦同驻The Sky Taipei双奢摩天塔楼，如恩设计(Neri&Hu)打造4.3米挑高竹藤工艺客房，共享傅厚民设计直面101的户外无边泳池俱乐部"
+    "highlights": "预计2027年启幕，台湾首家安达仕，与台北柏悦同驻The Sky Taipei双奢摩天塔楼，如恩设计(Neri&Hu)打造4.3米挑高竹藤工艺客房，共享傅厚民设计直面101的户外无边泳池俱乐部",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 394,
@@ -7939,7 +9057,11 @@
     "baseArea": 42,
     "maxArea": 180,
     "rooms": 125,
-    "highlights": "预计2027年启幕，香港首家安达仕酒店，选址中环百年街区威灵顿街核心艺术商业体Central Crossing，125间高定精品客房融合港岛历史肌理与前卫艺术脉动"
+    "highlights": "预计2027年启幕，香港首家安达仕酒店，选址中环百年街区威灵顿街核心艺术商业体Central Crossing，125间高定精品客房融合港岛历史肌理与前卫艺术脉动",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 395,
@@ -7961,7 +9083,9 @@
     "baseArea": 48,
     "maxArea": 220,
     "rooms": 150,
-    "highlights": "预计2027年启幕，进驻Thomas Heatherwick工作室打造的“古巴比伦空中花园”山形艺术地标，沿苏州河展开千树层叠露台与一店一故事的沉浸式设计奢华体验"
+    "highlights": "预计2027年启幕，进驻Thomas Heatherwick工作室打造的“古巴比伦空中花园”山形艺术地标，沿苏州河展开千树层叠露台与一店一故事的沉浸式设计奢华体验",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 396,
@@ -7983,7 +9107,12 @@
     "baseArea": 52,
     "maxArea": 240,
     "rooms": 130,
-    "highlights": "预计2027年启幕，由原东湖碧波宾馆历经六年精雕焕新并定名凯悦臻选，坐拥东湖一线半岛湖景与园林水韵，兼具历史风貌记忆与当代隐逸度假格调"
+    "highlights": "预计2027年启幕，由原东湖碧波宾馆历经六年精雕焕新并定名凯悦臻选，坐拥东湖一线半岛湖景与园林水韵，兼具历史风貌记忆与当代隐逸度假格调",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake",
+      "heritage"
+    ]
   },
   {
     "id": 397,
@@ -8005,7 +9134,9 @@
     "baseArea": 40,
     "maxArea": 140,
     "rooms": 224,
-    "highlights": "预计2027年启幕，紧邻“白玉碗”上汽浦东足球场与3.44平方公里碧云绿地，将赛场律动与浦东科创活力转化为年轻摩登的生活方式国际五星体验"
+    "highlights": "预计2027年启幕，紧邻“白玉碗”上汽浦东足球场与3.44平方公里碧云绿地，将赛场律动与浦东科创活力转化为年轻摩登的生活方式国际五星体验",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 398,
@@ -8027,7 +9158,9 @@
     "baseArea": 55,
     "maxArea": 320,
     "rooms": 220,
-    "highlights": "预计2027年亮相，浙江首家华尔道夫，希尔顿旗下最高层级顶奢品牌落子杭州，融汇经典孔雀廊礼序与杭城山水气韵，定位城市奢华商务与度假双栖标杆"
+    "highlights": "预计2027年亮相，浙江首家华尔道夫，希尔顿旗下最高层级顶奢品牌落子杭州，融汇经典孔雀廊礼序与杭城山水气韵，定位城市奢华商务与度假双栖标杆",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 399,
@@ -8049,7 +9182,9 @@
     "baseArea": 50,
     "maxArea": 260,
     "rooms": 300,
-    "highlights": "预计2027年启幕，苏州首家康莱德酒店，进驻高新区地标TFC苏州双子金融广场超高层，约300间摩登雅致客房俯瞰狮山文化广场与姑苏山水天际线"
+    "highlights": "预计2027年启幕，苏州首家康莱德酒店，进驻高新区地标TFC苏州双子金融广场超高层，约300间摩登雅致客房俯瞰狮山文化广场与姑苏山水天际线",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 400,
@@ -8071,7 +9206,9 @@
     "baseArea": 50,
     "maxArea": 250,
     "rooms": 300,
-    "highlights": "预计2027年启幕，希尔顿集团南京首家奢华品牌旗舰，ARQUITECTONICA操刀300米江北地标顶层区域，配275米高空水疗与透明玻璃泳道，300间客房尽览长江与金陵城景"
+    "highlights": "预计2027年启幕，希尔顿集团南京首家奢华品牌旗舰，ARQUITECTONICA操刀300米江北地标顶层区域，配275米高空水疗与透明玻璃泳道，300间客房尽览长江与金陵城景",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 401,
@@ -8093,7 +9230,9 @@
     "baseArea": 42,
     "maxArea": 220,
     "rooms": 315,
-    "highlights": "预计2026年底启幕，希尔顿高端会奖与康体品牌Signia by Hilton大中华区首秀，由台湾福泰集团斥资10亿元将原台南大亿丽致全面焕新升级，融合古都人文与前沿会务设施"
+    "highlights": "预计2026年底启幕，希尔顿高端会奖与康体品牌Signia by Hilton大中华区首秀，由台湾福泰集团斥资10亿元将原台南大亿丽致全面焕新升级，融合古都人文与前沿会务设施",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 402,
@@ -8115,7 +9254,9 @@
     "baseArea": 42,
     "maxArea": 160,
     "rooms": 250,
-    "highlights": "预计2027年启幕，“静安希尔顿”阔别近十年重返上海，致敬1988年中国内地首家希尔顿传奇记忆，250间新世代商务国际五星客房服务静安北部科创走廊"
+    "highlights": "预计2027年启幕，“静安希尔顿”阔别近十年重返上海，致敬1988年中国内地首家希尔顿传奇记忆，250间新世代商务国际五星客房服务静安北部科创走廊",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 403,
@@ -8137,7 +9278,9 @@
     "baseArea": 42,
     "maxArea": 150,
     "rooms": 248,
-    "highlights": "预计2027年启幕，希尔顿格芮精选（Curio Collection）上海首秀，以御桥“煮海熬波”千年盐场文脉入画，打造248间兼具故事感与摩登舒适的目的地五星酒店"
+    "highlights": "预计2027年启幕，希尔顿格芮精选（Curio Collection）上海首秀，以御桥“煮海熬波”千年盐场文脉入画，打造248间兼具故事感与摩登舒适的目的地五星酒店",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 404,
@@ -8159,7 +9302,9 @@
     "baseArea": 42,
     "maxArea": 180,
     "rooms": 276,
-    "highlights": "预计2026年底启幕，潍坊首家国际五星希尔顿旗舰，落址高新核心区，融入鸢都风筝人文工艺与全维度会务宴会设施，填补鲁中高端国际商旅空白"
+    "highlights": "预计2026年底启幕，潍坊首家国际五星希尔顿旗舰，落址高新核心区，融入鸢都风筝人文工艺与全维度会务宴会设施，填补鲁中高端国际商旅空白",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 405,
@@ -8181,7 +9326,11 @@
     "baseArea": 48,
     "maxArea": 240,
     "rooms": 59,
-    "highlights": "预计2026年12月盛大开业，东北首家费尔蒙！1909年全国重点文保百年欧式建筑“大连宾馆”修旧如旧重生，HBA致敬东方快车Art Deco美学，仅59间臻品客房直面中山广场"
+    "highlights": "预计2026年12月盛大开业，东北首家费尔蒙！1909年全国重点文保百年欧式建筑“大连宾馆”修旧如旧重生，HBA致敬东方快车Art Deco美学，仅59间臻品客房直面中山广场",
+    "stayType": "urban",
+    "themes": [
+      "heritage"
+    ]
   },
   {
     "id": 406,
@@ -8203,7 +9352,11 @@
     "baseArea": 52,
     "maxArea": 260,
     "rooms": 126,
-    "highlights": "预计2027年上半年启幕，浙江首家费尔蒙，由杨公堤传奇老店减量提质精简至126间阔绰客房，CCD以宋韵园林重构江南诗画，推窗即见花港观鱼与西湖山水"
+    "highlights": "预计2027年上半年启幕，浙江首家费尔蒙，由杨公堤传奇老店减量提质精简至126间阔绰客房，CCD以宋韵园林重构江南诗画，推窗即见花港观鱼与西湖山水",
+    "stayType": "resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 407,
@@ -8225,7 +9378,11 @@
     "baseArea": 48,
     "maxArea": 220,
     "rooms": 220,
-    "highlights": "预计2027年底启幕，取意《诗经·小雅·鹿鸣》的沪上首个滨水低密“绿奢”索菲特，建筑限高18米融隐于黄浦江南岸生态涵养林，将法式生活艺术与东方待客礼序诗意交融"
+    "highlights": "预计2027年底启幕，取意《诗经·小雅·鹿鸣》的沪上首个滨水低密“绿奢”索菲特，建筑限高18米融隐于黄浦江南岸生态涵养林，将法式生活艺术与东方待客礼序诗意交融",
+    "stayType": "urban_resort",
+    "themes": [
+      "lake"
+    ]
   },
   {
     "id": 408,
@@ -8247,7 +9404,13 @@
     "baseArea": 45,
     "maxArea": 180,
     "rooms": 193,
-    "highlights": "预计2026年底启幕，雅高美憬阁精选系列进驻亚洲顶级粉雪胜地北大湖，以原木铁艺勾勒“山林原野”冰雪美学，配滑进滑出雪具室、天然温泉泡池与暖炉酒廊"
+    "highlights": "预计2026年底启幕，雅高美憬阁精选系列进驻亚洲顶级粉雪胜地北大湖，以原木铁艺勾勒“山林原野”冰雪美学，配滑进滑出雪具室、天然温泉泡池与暖炉酒廊",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "ski",
+      "mountain"
+    ]
   },
   {
     "id": 409,
@@ -8269,7 +9432,11 @@
     "baseArea": 70,
     "maxArea": 360,
     "rooms": 220,
-    "highlights": "预计2027年启幕，安麓全新山居顶奢力作，隐于莫干山大仙潭幽谷之中，64栋低密单体建筑与太极康养水疗融于竹海清泉，演绎东方归隐生活哲学"
+    "highlights": "预计2027年启幕，安麓全新山居顶奢力作，隐于莫干山大仙潭幽谷之中，64栋低密单体建筑与太极康养水疗融于竹海清泉，演绎东方归隐生活哲学",
+    "stayType": "resort",
+    "themes": [
+      "mountain"
+    ]
   },
   {
     "id": 410,
@@ -8291,7 +9458,13 @@
     "baseArea": 75,
     "maxArea": 380,
     "rooms": 80,
-    "highlights": "预计2027年启幕，以南宋名画《四景山水图》为灵感复刻宋式山海古建群，精选福建三明古民宅大木梁架异地重生，打造博物馆级中式顶奢秘境"
+    "highlights": "预计2027年启幕，以南宋名画《四景山水图》为灵感复刻宋式山海古建群，精选福建三明古民宅大木梁架异地重生，打造博物馆级中式顶奢秘境",
+    "stayType": "resort",
+    "themes": [
+      "beach",
+      "mountain",
+      "heritage"
+    ]
   },
   {
     "id": 411,
@@ -8313,7 +9486,11 @@
     "baseArea": 70,
     "maxArea": 280,
     "rooms": 42,
-    "highlights": "预计2027年年中启幕，落址珠海外伶仃岛世外桃源，顺应海岛原生礁石肌理营造18间庭院客房与24套独栋海景别墅，基础面积70㎡起，配悬崖日落观景泳池与东方禅意茶空间"
+    "highlights": "预计2027年年中启幕，落址珠海外伶仃岛世外桃源，顺应海岛原生礁石肌理营造18间庭院客房与24套独栋海景别墅，基础面积70㎡起，配悬崖日落观景泳池与东方禅意茶空间",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 412,
@@ -8335,7 +9512,9 @@
     "baseArea": 48,
     "maxArea": 210,
     "rooms": 205,
-    "highlights": "预计2027年启幕，钓鱼台美高梅集团进驻奥雷·舍人280米双塔“智慧之眼”云际尚浦B座，205间活力奢华客房配五层连池空中露台与演艺级宴会社交空间"
+    "highlights": "预计2027年启幕，钓鱼台美高梅集团进驻奥雷·舍人280米双塔“智慧之眼”云际尚浦B座，205间活力奢华客房配五层连池空中露台与演艺级宴会社交空间",
+    "stayType": "urban",
+    "themes": []
   },
   {
     "id": 413,
@@ -8357,7 +9536,11 @@
     "baseArea": 50,
     "maxArea": 240,
     "rooms": 230,
-    "highlights": "预计2026年底启幕，钓鱼台美高梅全新时尚奢华品牌美高梅美幻（Mirage）中国首店，毗邻深圳小梅沙美高梅酒店，约230间全海景客房主打滨海演艺社交与当代娱乐度假"
+    "highlights": "预计2026年底启幕，钓鱼台美高梅全新时尚奢华品牌美高梅美幻（Mirage）中国首店，毗邻深圳小梅沙美高梅酒店，约230间全海景客房主打滨海演艺社交与当代娱乐度假",
+    "stayType": "resort",
+    "themes": [
+      "beach"
+    ]
   },
   {
     "id": 414,
@@ -8377,6 +9560,525 @@
     "baseArea": 66,
     "maxArea": 116,
     "rooms": 70,
-    "highlights": "2024年8月开业，坐落阳澄湖“美人腿”半岛东侧、三面环水，由B+H与YANG联袂以“湖光叠梦”理念打造，70间客房及别墅（66㎡起）全配露台私汤泡池，运河水系贯通全园，与阳澄湖悦柳酒店双品牌毗邻"
+    "highlights": "2024年8月开业，坐落阳澄湖“美人腿”半岛东侧、三面环水，由B+H与YANG联袂以“湖光叠梦”理念打造，70间客房及别墅（66㎡起）全配露台私汤泡池，运河水系贯通全园，与阳澄湖悦柳酒店双品牌毗邻",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "lake"
+    ]
+  },
+  {
+    "id": 415,
+    "name": "阿勒泰禾木康莱德酒店",
+    "en": "Conrad Altay Hemu",
+    "group": "hilton",
+    "brand": "康莱德",
+    "tier": "luxury",
+    "region": "mainland",
+    "province": "新疆",
+    "city": "阿勒泰",
+    "district": "布尔津县禾木吉克普林滑雪度假区",
+    "lon": 87.435,
+    "lat": 48.572,
+    "openYear": 2025,
+    "renoYear": null,
+    "baseArea": 61,
+    "maxArea": 300,
+    "rooms": 131,
+    "highlights": "2025年12月揭幕，北疆粉雪顶配康莱德旗舰，距吉克普林国际滑雪度假区仅百余米，基础房61㎡起推窗见雪山并配冬季户外雪景热泉泡池",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "ski",
+      "mountain"
+    ]
+  },
+  {
+    "id": 416,
+    "name": "阿勒泰禾木希尔顿酒店",
+    "en": "Hilton Altay Hemu",
+    "group": "hilton",
+    "brand": "希尔顿",
+    "tier": "premium",
+    "region": "mainland",
+    "province": "新疆",
+    "city": "阿勒泰",
+    "district": "布尔津县禾木吉克普林滑雪度假区西区",
+    "lon": 87.428,
+    "lat": 48.57,
+    "openYear": 2025,
+    "renoYear": null,
+    "baseArea": 45,
+    "maxArea": 160,
+    "rooms": 200,
+    "highlights": "2025年11月开业，紧邻吉克普林国际滑雪度假区西区服务大厅，200间泰加林雪山观景客房（45㎡起），畅享新疆阿勒泰顶级粉雪度假",
+    "stayType": "resort",
+    "themes": [
+      "ski",
+      "mountain",
+      "family"
+    ]
+  },
+  {
+    "id": 417,
+    "name": "崇礼洲际酒店",
+    "en": "InterContinental Chongli",
+    "group": "ihg",
+    "brand": "洲际",
+    "tier": "luxury",
+    "region": "mainland",
+    "province": "河北",
+    "city": "张家口",
+    "district": "崇礼区太子城国际文旅小镇",
+    "lon": 115.454,
+    "lat": 40.911,
+    "openYear": 2024,
+    "renoYear": null,
+    "baseArea": 45,
+    "maxArea": 180,
+    "rooms": 188,
+    "highlights": "2024年6月开业，冬奥太子城核心国际奢华滑雪标杆，紧邻高铁站与雪如意，欧式木屋美学45㎡起配专属雪具寄存及接驳直达太舞与云顶雪场",
+    "stayType": "resort",
+    "themes": [
+      "ski",
+      "mountain"
+    ]
+  },
+  {
+    "id": 418,
+    "name": "长白山凯悦酒店",
+    "en": "Hyatt Regency Changbaishan",
+    "group": "hyatt",
+    "brand": "凯悦",
+    "tier": "premium",
+    "region": "mainland",
+    "province": "吉林",
+    "city": "白山",
+    "district": "抚松县长白山国际度假区南区",
+    "lon": 127.518,
+    "lat": 42.101,
+    "openYear": 2013,
+    "renoYear": null,
+    "baseArea": 45,
+    "maxArea": 180,
+    "rooms": 278,
+    "highlights": "长白山国际度假区核心滑进滑出五星旗舰，北美山野木屋配专属滑雪屋、水下音乐泳池与室外天然矿物质雪地温泉泡池",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "ski",
+      "mountain",
+      "family"
+    ]
+  },
+  {
+    "id": 419,
+    "name": "长白山万达威斯汀度假酒店",
+    "en": "The Westin Changbaishan Resort",
+    "group": "marriott",
+    "brand": "威斯汀",
+    "tier": "premium",
+    "region": "mainland",
+    "province": "吉林",
+    "city": "白山",
+    "district": "抚松县长白山国际度假区北区",
+    "lon": 127.51,
+    "lat": 42.106,
+    "openYear": 2012,
+    "renoYear": null,
+    "baseArea": 45,
+    "maxArea": 148,
+    "rooms": 262,
+    "highlights": "长白山国际度假区直通雪道滑进滑出标杆，设专属滑雪屋、儿童俱乐部与户外雪景热泉泡池，亲子家庭与粉雪度假兼优",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "ski",
+      "mountain",
+      "family"
+    ]
+  },
+  {
+    "id": 420,
+    "name": "长白山温泉皇冠假日酒店",
+    "en": "Crowne Plaza Resort Changbaishan Hot Spring",
+    "group": "ihg",
+    "brand": "皇冠假日",
+    "tier": "premium",
+    "region": "mainland",
+    "province": "吉林",
+    "city": "延边",
+    "district": "安图县长白山北景区老山门旁",
+    "lon": 128.14,
+    "lat": 42.41,
+    "openYear": 2016,
+    "renoYear": null,
+    "baseArea": 42,
+    "maxArea": 240,
+    "rooms": 297,
+    "highlights": "紧邻长白山北景区山门，直引长白山聚龙火山自溢真温泉，在林海雪原中畅享“冰火两重天”室外天然火山温泉与冰雪度假",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "ski",
+      "mountain",
+      "family"
+    ]
+  },
+  {
+    "id": 421,
+    "name": "长白山鲁能胜地瑞士酒店度假村",
+    "en": "Swissôtel Resort Changbaishan",
+    "group": "accor",
+    "brand": "瑞士酒店",
+    "tier": "premium",
+    "region": "mainland",
+    "province": "吉林",
+    "city": "白山",
+    "district": "抚松县漫江镇长白山华美胜地",
+    "lon": 127.516,
+    "lat": 41.961,
+    "openYear": 2019,
+    "renoYear": null,
+    "baseArea": 36,
+    "maxArea": 448,
+    "rooms": 453,
+    "highlights": "坐落长白山华美胜地旅游度假区核心，距滑雪场仅约300米，阿尔卑斯原木风情木屋村落融于广袤森林雪景，全季亲子滑雪热门之选",
+    "stayType": "resort",
+    "themes": [
+      "ski",
+      "mountain",
+      "family"
+    ]
+  },
+  {
+    "id": 422,
+    "name": "松花湖西武王子大饭店",
+    "en": "Seibu Prince Hotel Songhua Lake",
+    "group": "indep_intl",
+    "brand": "独立奢华地标",
+    "tier": "luxury",
+    "region": "mainland",
+    "province": "吉林",
+    "city": "吉林",
+    "district": "丰满区松花湖滑雪度假区核心",
+    "lon": 126.625,
+    "lat": 43.667,
+    "openYear": 2014,
+    "renoYear": null,
+    "baseArea": 50,
+    "maxArea": 225,
+    "rooms": 208,
+    "highlights": "日本西武王子酒店集团在华滑雪旗舰，基础房50㎡起配专属王子雪屋实现滑进滑出，融合日式精细款待与松花湖四季山林雪韵",
+    "stayType": "resort",
+    "themes": [
+      "ski",
+      "mountain",
+      "lake",
+      "family"
+    ]
+  },
+  {
+    "id": 423,
+    "name": "南京园博园悦榕庄",
+    "en": "Banyan Tree Nanjing Garden Expo",
+    "group": "accor",
+    "brand": "悦榕庄",
+    "tier": "ultra",
+    "region": "mainland",
+    "province": "江苏",
+    "city": "南京",
+    "district": "江宁区汤山街道园博园矿谷崖壁",
+    "lon": 119.016,
+    "lat": 32.08,
+    "openYear": 2021,
+    "renoYear": null,
+    "baseArea": 60,
+    "maxArea": 380,
+    "rooms": 115,
+    "highlights": "依百年废弃矿坑崖壁与瀑布奇观而建，115间客房（60㎡起）全系私汤引入千年汤山天然温泉，华东顶奢温泉现象级地标",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain"
+    ]
+  },
+  {
+    "id": 424,
+    "name": "南京珺懋酒店·傲途格精选",
+    "en": "Nanjing, Jiangning, Autograph Collection",
+    "group": "marriott",
+    "brand": "傲途格精选",
+    "tier": "premium",
+    "region": "mainland",
+    "province": "江苏",
+    "city": "南京",
+    "district": "江宁区汤山街道园博园水泥厂旧址",
+    "lon": 119.02,
+    "lat": 32.083,
+    "openYear": 2021,
+    "renoYear": null,
+    "baseArea": 60,
+    "maxArea": 210,
+    "rooms": 110,
+    "highlights": "百年江南水泥厂工业遗址改造重生，基础房60㎡起引汤山天然温泉入户，复古砖窑工业美学与沉浸式私汤体验独树一帜",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "heritage"
+    ]
+  },
+  {
+    "id": 425,
+    "name": "南京威斯汀温泉度假酒店",
+    "en": "The Westin Nanjing Resort & Spa",
+    "group": "marriott",
+    "brand": "威斯汀",
+    "tier": "premium",
+    "region": "mainland",
+    "province": "江苏",
+    "city": "南京",
+    "district": "江宁区汤山街道园博园梦悦路",
+    "lon": 119.024,
+    "lat": 32.078,
+    "openYear": 2021,
+    "renoYear": null,
+    "baseArea": 50,
+    "maxArea": 265,
+    "rooms": 247,
+    "highlights": "2021年随南京园博园启幕，基础房50㎡起标配独立阳台温泉汤池直通汤山温泉水，兼顾亲子家庭设施与园林水景",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "family"
+    ]
+  },
+  {
+    "id": 426,
+    "name": "南京园博园英迪格酒店",
+    "en": "Hotel Indigo Nanjing Garden Expo",
+    "group": "ihg",
+    "brand": "英迪格",
+    "tier": "premium",
+    "region": "mainland",
+    "province": "江苏",
+    "city": "南京",
+    "district": "江宁区汤山街道园博园崖壁院落",
+    "lon": 119.012,
+    "lat": 32.076,
+    "openYear": 2021,
+    "renoYear": null,
+    "baseArea": 40,
+    "maxArea": 100,
+    "rooms": 86,
+    "highlights": "86间客房散落于矿谷山林院落之间，以汤山地质矿石与邻间故事为灵感，坐拥中庭天然温泉泡池与室内星空恒温泳池",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain"
+    ]
+  },
+  {
+    "id": 427,
+    "name": "宁海安岚",
+    "en": "The Chedi Ninghai",
+    "group": "domestic_lux",
+    "brand": "本土隐奢新秀",
+    "tier": "ultra",
+    "region": "mainland",
+    "province": "浙江",
+    "city": "宁波",
+    "district": "宁海县深甽镇温泉路1888号",
+    "lon": 121.36,
+    "lat": 29.47,
+    "openYear": 2019,
+    "renoYear": null,
+    "baseArea": 100,
+    "maxArea": 260,
+    "rooms": 100,
+    "highlights": "中国首家安岚（The Chedi）隐奢旗舰，隐匿千亩竹海幽谷，100栋全独栋别墅（100㎡起）引南溪天然温泉入户并配山顶天际泳池与马术中心",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain"
+    ]
+  },
+  {
+    "id": 428,
+    "name": "重庆北碚悦榕庄",
+    "en": "Banyan Tree Chongqing Beibei",
+    "group": "accor",
+    "brand": "悦榕庄",
+    "tier": "ultra",
+    "region": "mainland",
+    "province": "重庆",
+    "city": "重庆",
+    "district": "北碚区澄江镇温泉路缙云山麓",
+    "lon": 106.387,
+    "lat": 29.862,
+    "openYear": 2013,
+    "renoYear": null,
+    "baseArea": 65,
+    "maxArea": 400,
+    "rooms": 96,
+    "highlights": "隐于北碚缙云山麓自然保护区，96间民国与巴渝风情温泉套房及私汤别墅（65㎡起），坐享千年北温泉天然矿泉理疗与悦榕SPA",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain"
+    ]
+  },
+  {
+    "id": 429,
+    "name": "腾冲玛御谷悦榕庄",
+    "en": "Banyan Tree Tengchong",
+    "group": "accor",
+    "brand": "悦榕庄",
+    "tier": "ultra",
+    "region": "mainland",
+    "province": "云南",
+    "city": "腾冲",
+    "district": "北海乡玛御谷温泉小镇",
+    "lon": 98.53,
+    "lat": 25.08,
+    "openYear": 2013,
+    "renoYear": 2018,
+    "baseArea": 81,
+    "maxArea": 1700,
+    "rooms": 37,
+    "highlights": "仅37间全汤屋与独栋温泉别墅（81㎡起），每户自带天然氟化偏硅酸温泉私汤，毗邻高黎贡山与腾冲火山热海秘境",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain"
+    ]
+  },
+  {
+    "id": 430,
+    "name": "广州从都国际庄园",
+    "en": "Imperial Springs Guangzhou",
+    "group": "domestic_lux",
+    "brand": "本土隐奢新秀",
+    "tier": "ultra",
+    "region": "mainland",
+    "province": "广东",
+    "city": "广州",
+    "district": "从化区从都大道凤凰山麓",
+    "lon": 113.678,
+    "lat": 23.686,
+    "openYear": 2011,
+    "renoYear": null,
+    "baseArea": 109,
+    "maxArea": 9968,
+    "rooms": 148,
+    "highlights": "盛唐与岭南建筑大成的华南顶奢温泉庄园，套房109㎡起及私家温泉泳池别墅，坐拥世界珍稀含氡苏打天然温泉与锦标赛高尔夫景观",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain",
+      "heritage"
+    ]
+  },
+  {
+    "id": 431,
+    "name": "广州从化都喜泰丽温泉度假酒店",
+    "en": "Dusit Devarana Hot Springs & Spa Conghua",
+    "group": "indep_intl",
+    "brand": "独立奢华地标",
+    "tier": "luxury",
+    "region": "mainland",
+    "province": "广东",
+    "city": "广州",
+    "district": "从化区良口镇御泉大道",
+    "lon": 113.716,
+    "lat": 23.695,
+    "openYear": 2014,
+    "renoYear": null,
+    "baseArea": 70,
+    "maxArea": 1202,
+    "rooms": 133,
+    "highlights": "泰国都喜国际奢华温泉旗舰，基础房70㎡起及泰式兰纳私汤别墅，坐拥20余座山谷露天含氡苏打温泉泡池与正宗泰丽水疗",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain",
+      "family"
+    ]
+  },
+  {
+    "id": 432,
+    "name": "西安华清御汤酒店",
+    "en": "Huaqing Aegean International Hot Springs Resort",
+    "group": "domestic_lux",
+    "brand": "本土隐奢新秀",
+    "tier": "luxury",
+    "region": "mainland",
+    "province": "陕西",
+    "city": "西安",
+    "district": "临潼区骊山北麓华清宫九龙湖畔",
+    "lon": 109.207,
+    "lat": 34.365,
+    "openYear": 2016,
+    "renoYear": null,
+    "baseArea": 45,
+    "maxArea": 260,
+    "rooms": 95,
+    "highlights": "依骊山与唐代华清宫皇家御汤遗址而建，“一区九苑”唐风庭院引同脉千年温泉水入户，私汤泡池与长恨歌实景演艺举步即达",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain",
+      "heritage"
+    ]
+  },
+  {
+    "id": 433,
+    "name": "台北北投丽禧温泉酒店",
+    "en": "Grand View Resort Beitou",
+    "group": "indep_intl",
+    "brand": "独立奢华地标",
+    "tier": "ultra",
+    "region": "taiwan",
+    "province": "台湾",
+    "city": "台北",
+    "district": "北投区幽雅路30号制高点",
+    "lon": 121.515,
+    "lat": 25.138,
+    "openYear": 2011,
+    "renoYear": null,
+    "baseArea": 53,
+    "maxArea": 100,
+    "rooms": 66,
+    "highlights": "李祖原操刀的台湾顶奢白磺温泉第一标杆，仅66间山景汤屋（53㎡起）全配冷热双池私人温泉，俯瞰丹凤山与北投谷地",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "mountain"
+    ]
+  },
+  {
+    "id": 434,
+    "name": "台北日胜生加贺屋国际温泉饭店",
+    "en": "Radium Kagaya International Hotel Taipei",
+    "group": "indep_intl",
+    "brand": "独立奢华地标",
+    "tier": "luxury",
+    "region": "taiwan",
+    "province": "台湾",
+    "city": "台北",
+    "district": "北投区光明路236号北投公园旁",
+    "lon": 121.502,
+    "lat": 25.137,
+    "openYear": 2010,
+    "renoYear": null,
+    "baseArea": 43,
+    "maxArea": 106,
+    "rooms": 90,
+    "highlights": "日本百年温泉名宿加贺屋海外唯一分号，纯正数寄屋和风建筑与专属日式管家款待，享北投白磺温泉大浴场与客房私汤",
+    "stayType": "resort",
+    "themes": [
+      "hotspring",
+      "heritage"
+    ]
   }
 ]
