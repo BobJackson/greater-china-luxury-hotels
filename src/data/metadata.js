@@ -21,6 +21,71 @@ export const REGION_LABELS = {
   taiwan: '中国台湾',
 };
 
+export const STAY_TYPES = {
+  resort:       { id: 'resort',       label: '目的地度假', short: '度假',   desc: '远离都市核心的纯正温泉、滑雪、海滨海岛与山林隐世度假村' },
+  urban_resort: { id: 'urban_resort', label: '城市微度假', short: '微度假', desc: '坐落于大都市山水、海湾、乐园或古宅秘境的度假型酒店' },
+  urban:        { id: 'urban',        label: '城市地标',   short: '城市',   desc: '核心商圈、金融中心与摩天云端商务奢华地标' },
+};
+
+export const THEMES = {
+  hotspring: {
+    id: 'hotspring',
+    label: '温泉私汤',
+    short: '温泉私汤',
+    color: 'var(--theme-hotspring)',
+    desc: '天然温泉、火山矿泉、客房私汤或雪地户外热泉',
+    keywords: '温泉 私汤 泡汤 汤泉 热泉 美人汤 白磺泉 氡温泉',
+  },
+  ski: {
+    id: 'ski',
+    label: '滑雪冰雪',
+    short: '滑雪冰雪',
+    color: 'var(--theme-ski)',
+    desc: '滑进滑出雪场、顶级粉雪胜地、室内大型滑雪场或冰雪主题度假',
+    keywords: '滑雪 雪场 粉雪 滑进滑出 冰雪 雪道',
+  },
+  beach: {
+    id: 'beach',
+    label: '海滨海岛',
+    short: '海滨海岛',
+    color: 'var(--theme-beach)',
+    desc: '私属白沙滩、热带海湾、海岛秘境或一线海景度假',
+    keywords: '海滨 海岛 海滩 沙滩 海湾 椰林 悬崖海景',
+  },
+  mountain: {
+    id: 'mountain',
+    label: '山林隐世',
+    short: '山林隐世',
+    color: 'var(--theme-mountain)',
+    desc: '雪山峡谷、竹海茶园、高山高原或静谧山野秘境',
+    keywords: '山林 隐世 山居 雪山 竹海 茶园 峡谷 高原 秘境',
+  },
+  lake: {
+    id: 'lake',
+    label: '湖景水乡',
+    short: '湖景水乡',
+    color: 'var(--theme-lake)',
+    desc: '名湖半岛、国家湿地、江南水乡古镇或山水园林',
+    keywords: '湖景 水乡 湿地 古镇 园林 湖畔 运河',
+  },
+  family: {
+    id: 'family',
+    label: '亲子乐园',
+    short: '亲子乐园',
+    color: 'var(--theme-family)',
+    desc: '主题乐园、水世界、儿童俱乐部或高口碑家庭亲子度假',
+    keywords: '亲子 家庭 乐园 儿童 水乐园 海洋乐园 环球影城',
+  },
+  heritage: {
+    id: 'heritage',
+    label: '历史文保',
+    short: '历史文保',
+    color: 'var(--theme-heritage)',
+    desc: '百年文保建筑、明清古宅、历史洋房、四合院或遗址修缮',
+    keywords: '历史 文保 古建 古宅 洋房 四合院 石库门 古城 遗址 百年',
+  },
+};
+
 export const FOCUS_PRESETS = {
   all:    { label: '全国全景',     vb: { x: 40,  y: 20,  w: 910, h: 730 } },
   jjj:    { label: '京津冀',       vb: { x: 585, y: 245, w: 175, h: 140 } },
@@ -45,7 +110,7 @@ export const BRAND_SCOPE = {
   '居舍系列':           { type: 'full',    marketTotal: '3家',      note: '隶属英国太古集团，大中华区在营全量收录 3 家（香港奕居、上海居舍、成都博舍；北京瑜舍已于 2024.06 停业）；同步追踪 2027 下半年筹开深圳居舍' },
   '卓美亚':             { type: 'full',    marketTotal: '2家',      note: '隶属迪拜控股集团，大中华区在营全量收录（南京卓美亚、广州卓美亚共 2 家）' },
   '虹夕诺雅':           { type: 'full',    marketTotal: '1家',      note: '日本星野集团顶奢旗舰，大中华区在营全量收录（台湾台中虹夕诺雅 谷关 1 家）' },
-  '独立奢华地标':       { type: 'curated', marketTotal: '代表精选', note: '收录澳门路氹摩珀斯/永利皇宫/卡尔拉格斐/范思哲宫殿 4 家在营高定地标，并追踪 2027 筹开上海外滩丽世（LUX*）与三亚清水湾安纳塔拉' },
+  '独立奢华地标':       { type: 'curated', marketTotal: '代表精选', note: '收录澳门路氹摩珀斯/永利皇宫/卡尔拉格斐/范思哲宫殿、松花湖西武王子、广州从化都喜泰丽、台北北投丽禧与日胜生加贺屋等 8 家独立/海外精品奢华旗舰，并追踪 2027 筹开上海外滩丽世（LUX*）与三亚清水湾安纳塔拉' },
   // --- 本土顶奢 / 隐奢 ---
   'J酒店(锦江)':        { type: 'full',    marketTotal: '1家',      note: '隶属锦江国际集团（锦江丽笙运营），大中华区在营全量收录（上海中心 J 酒店 1 家，傲踞中国第一高楼 86–98 层）' },
   'URC璞系列':          { type: 'full',    marketTotal: '2家',      note: '中国本土都会桃源顶奢先驱，大中华区在营全量收录（2026 焕新重开的上海璞丽、北京璞瑄共 2 家）' },
@@ -56,7 +121,7 @@ export const BRAND_SCOPE = {
   '裸心':               { type: 'full',    marketTotal: '5家',      note: '自然疗愈高端度假先驱，大中华区在营旗舰度假村全量收录 5 家（莫干山裸心谷、莫干山裸心堡、苏州裸心泊、南京裸心岭及 2025.12 启幕的广东惠州博罗裸心酒店；郑州裸心园已关闭，轻度假子品牌裸心隐乡及游艇裸心帆不单列）' },
   '诺金':               { type: 'full',    marketTotal: '3家',      note: '首旅集团旗下民族奢华旗舰品牌，大中华区在营全量收录 3 家（北京诺金酒店、北京饭店诺金、北京环球度假区诺金度假酒店）' },
   '钓鱼台美高梅':       { type: 'curated', marketTotal: '筹开新秀', note: '钓鱼台国宾馆与美高梅集团合资奢华阵营，追踪 2026 年底中国首店深圳美高梅美幻与 2027 上海云际尚浦美高梅美幻 2 座筹开旗舰' },
-  '本土隐奢新秀':       { type: 'curated', marketTotal: '筹开代表', note: '精选收录具备国际顶奢硬件水准的本土原创隐奢新作（含 2027 年中珠海外伶仃岛昌盛臻诺丹度假酒店）' },
+  '本土隐奢新秀':       { type: 'curated', marketTotal: '代表精选', note: '精选收录具备国际顶奢硬件水准的本土原创隐奢与温泉庄园代表（含宁海安岚、广州从都国际庄园、西安华清御汤酒店及 2027 筹开珠海外伶仃岛昌盛臻诺丹度假酒店）' },
   // --- 五大国际集团全量与精选 ---
   '宝格丽':             { type: 'full',    marketTotal: '2家',      note: '大中华区在营全量收录（北京、上海共 2 家）' },
   '丽思卡尔顿隐世':     { type: 'full',    marketTotal: '1家',      note: '大中华区在营全量收录（日赛谷 1 家）' },
@@ -73,7 +138,7 @@ export const BRAND_SCOPE = {
   '阿丽拉':             { type: 'full',    marketTotal: '3家',      note: '大中华区在营全量收录（上海、乌镇、2025 珠海东澳岛共 3 家）' },
   '安达仕':             { type: 'full',    marketTotal: '6家',      note: '大中华区在营全量收录 6 家（含 2026 上海徐家汇中心）；同步追踪 2027 筹开台北安达仕与香港中环安达仕' },
   '桐森(汤普森)':       { type: 'full',    marketTotal: '1家',      note: '大中华区在营全量收录（2025 上海世博桐森，亚太首店）' },
-  '洲际':               { type: 'curated', marketTotal: '约68家',   note: '大中华区在营约 68 家，本库收录 41 家在营旗舰（沪京深台全量，已剔除 2026.04 撤牌千岛湖洲际），并追踪 2027 筹开浦东机场、苏州湾太湖、安吉、广州科学城、乌鲁木齐、喀什、黄果树 7 家重磅新作' },
+  '洲际':               { type: 'curated', marketTotal: '约68家',   note: '大中华区在营约 68 家，本库收录 42 家在营旗舰（含 2024 崇礼洲际及沪京深台全量，已剔除 2026.04 撤牌千岛湖洲际），并追踪 2027 筹开浦东机场、苏州湾太湖、安吉、广州科学城、乌鲁木齐、喀什、黄果树 7 家重磅新作' },
   'JW万豪':             { type: 'curated', marketTotal: '约24家',   note: '大中华区在营约 24 家，本库收录 14 家在营旗舰（含 2026.11 北京东直门），并追踪 2027 筹开北疆旗舰赛里木湖 JW 万豪' },
   '索菲特':             { type: 'curated', marketTotal: '约24家',   note: '大中华区在营约 24 家，本库收录 11 家在营旗舰（含 2026 安吉、常州高新及上海在营 2 家），并追踪 2027 年底上海鑫广索菲特小雅·鹿鸣' },
   '丽思卡尔顿':         { type: 'full',    marketTotal: '17家',     note: '大中华区在营全量收录 17 家（含 2026 武汉、2025 苏州及沪京广深成宁西津哈琼港澳）；同步追踪 2027 筹开北京北辰、宁波中心、深圳太子湾 3 座云端新地标' },

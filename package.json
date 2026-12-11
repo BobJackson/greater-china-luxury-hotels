@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "大中华区顶奢与五星级酒店交互分布图鉴（中国大陆及港澳台 · 7 大阵营 · 378 家在营 + 52 家 2026年底–2027 即将开业）",
+  "description": "大中华区顶奢与五星级酒店交互分布图鉴（中国大陆及港澳台 · 7 大阵营 · 394 家在营 + 52 家 2026年底–2027 即将开业 · 37 个全量品牌 · 支持度假定位与温泉/滑雪等特色筛选）",
   "scripts": {
     "dev": "vite",
     "build": "npm run validate && vite build",

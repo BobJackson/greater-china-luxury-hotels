@@ -26,6 +26,14 @@
   --chart-5: #059669; /* 凯悦集团 */
   --chart-6: #b47818; /* 独立国际顶奢 */
   --chart-7: #be123c; /* 本土顶奢/隐奢 */
+
+  --theme-hotspring: #c2410c; /* 温泉私汤 */
+  --theme-ski: #0284c7;       /* 滑雪冰雪 */
+  --theme-beach: #0891b2;     /* 海滨海岛 */
+  --theme-mountain: #15803d;  /* 山林隐世 */
+  --theme-lake: #0d9488;      /* 湖景水乡 */
+  --theme-family: #d97706;    /* 亲子乐园 */
+  --theme-heritage: #854d0e;  /* 历史文保 */
 }
 
 :root[data-theme="dark"] {
@@ -53,6 +61,14 @@
   --chart-5: #34d399; /* 凯悦集团 */
   --chart-6: #eab308; /* 独立国际顶奢 */
   --chart-7: #fb7185; /* 本土顶奢/隐奢 */
+
+  --theme-hotspring: #fb923c; /* 温泉私汤 */
+  --theme-ski: #38bdf8;       /* 滑雪冰雪 */
+  --theme-beach: #22d3ee;     /* 海滨海岛 */
+  --theme-mountain: #4ade80;  /* 山林隐世 */
+  --theme-lake: #2dd4bf;      /* 湖景水乡 */
+  --theme-family: #fbbf24;    /* 亲子乐园 */
+  --theme-heritage: #d4a373;  /* 历史文保 */
 }
 
 * {

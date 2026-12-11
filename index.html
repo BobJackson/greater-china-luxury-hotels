@@ -143,7 +143,7 @@
       <div class="flex flex-wrap items-center gap-2.5">
         <div class="relative flex-1 min-w-[210px]">
           <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input id="searchInput" type="search" placeholder="支持多词空格搜索（如：上海 洲际、文华东方、安缦、嘉佩乐、松赞）"
+          <input id="searchInput" type="search" placeholder="支持多词空格搜索（如：温泉 滑雪、三亚 亲子、上海 洲际、安缦、松赞）"
             class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
         </div>
 
@@ -203,6 +203,44 @@
         <span class="hidden xl:inline text-xs text-[var(--muted-foreground)]">
           同步追踪 2026 年底及 2027 年备受瞩目的五星与奢华旗舰新店
         </span>
+      </div>
+
+      <!-- Row 1.8: Resort Positioning & Specialty Themes (AND multi-select) -->
+      <div class="pt-2 border-t border-[var(--card-border)] space-y-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-[var(--muted-foreground)] w-14 shrink-0">度假定位</span>
+          <div id="stayTypeTabs" class="flex flex-wrap items-center gap-1.5 flex-1">
+            <button type="button" data-stay="all" class="stay-btn chip-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap">
+              <span>全部类型</span>
+              <span data-stay-count="all" class="font-mono opacity-80">0</span>
+            </button>
+            <button type="button" data-stay="resort_all" title="包含目的地度假村与城市微度假酒店" class="stay-btn chip-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap font-medium">
+              <span>仅看度假酒店</span>
+              <span data-stay-count="resort_all" class="font-mono opacity-80">0</span>
+            </button>
+            <button type="button" data-stay="resort" title="远离都市核心的纯正温泉、滑雪、海滨海岛与山林隐世度假村" class="stay-btn chip-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap">
+              <span>目的地度假</span>
+              <span data-stay-count="resort" class="font-mono opacity-80">0</span>
+            </button>
+            <button type="button" data-stay="urban_resort" title="大都市山水、海湾、乐园、古宅与综合度假城微度假" class="stay-btn chip-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap">
+              <span>城市微度假</span>
+              <span data-stay-count="urban_resort" class="font-mono opacity-80">0</span>
+            </button>
+            <button type="button" data-stay="urban" title="核心商圈、金融中心与摩天云端城市商务酒店" class="stay-btn chip-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border whitespace-nowrap">
+              <span>城市地标</span>
+              <span data-stay-count="urban" class="font-mono opacity-80">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-[var(--muted-foreground)] w-14 shrink-0">特色主题</span>
+          <div id="themeChips" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="themeHint" class="text-xs text-[var(--muted-foreground)]">可多选，同时满足</span>
+            <button id="clearThemesBtn" type="button" class="hidden cursor-pointer text-xs text-[var(--link)] hover:underline whitespace-nowrap">清除特色</button>
+          </div>
+        </div>
       </div>
 
       <!-- Row 2: Hotel Groups & Independent/Domestic Luxury Camps -->
@@ -273,15 +311,20 @@
     </section>
 
     <!-- Mobile Compact Quick Search Bar (shown only when filterPanel is collapsed on mobile) -->
-    <div id="mobileQuickBar" class="sm:hidden flex items-center gap-1.5">
-      <div class="relative flex-1 min-w-0">
+    <div id="mobileQuickBar" class="sm:hidden space-y-1.5">
+      <div class="relative w-full">
         <svg class="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input id="mobileSearchInput" type="search" placeholder="搜索酒店、品牌或城市..."
+        <input id="mobileSearchInput" type="search" placeholder="搜索酒店、品牌、温泉/滑雪或城市..."
           class="w-full pl-8 pr-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
       </div>
-      <button id="mobileQuickUpcoming" type="button" class="chip-btn px-2 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">即将开业</button>
-      <button id="mobileQuick50" type="button" class="chip-btn px-2 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">≥50㎡</button>
-      <button id="mobileQuickFresh" type="button" class="chip-btn px-2 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">新开焕新</button>
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button id="mobileQuickResort" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap shrink-0">度假酒店</button>
+        <button id="mobileQuickHotspring" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap shrink-0">温泉私汤</button>
+        <button id="mobileQuickSki" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap shrink-0">滑雪冰雪</button>
+        <button id="mobileQuickUpcoming" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap shrink-0">即将开业</button>
+        <button id="mobileQuick50" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap shrink-0">≥50㎡</button>
+        <button id="mobileQuickFresh" type="button" class="chip-btn px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] whitespace-nowrap shrink-0">新开焕新</button>
+      </div>
     </div>
 
     <!-- MAIN CONTENT STAGE -->
@@ -412,7 +455,7 @@
       <div id="emptyState" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl py-14 px-4 text-center space-y-2.5">
         <div class="text-base font-medium text-[var(--foreground)]">当前筛选条件下暂无匹配酒店</div>
         <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">
-          可尝试放宽房间面积下限（如从 ≥75㎡ 调整为 ≥50㎡）、取消单一品牌限制或重置地理范围。
+          可尝试取消部分特色主题交集、放宽房间面积下限（如从 ≥75㎡ 调整为 ≥50㎡）、取消单一品牌限制或重置地理范围。
         </p>
         <button id="emptyResetBtn" type="button"
           class="cursor-pointer inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
@@ -424,7 +467,7 @@
     <!-- Data Scope Footer -->
     <footer class="pt-2 pb-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
       <div>
-        收录口径（2026 年 12 月核校）：覆盖中国大陆 31 省市自治区及港澳台共 34 个省级行政区，涵盖五大国际集团 + 独立国际顶奢 + 中国本土顶奢/隐奢共 7 大阵营，已剔除停业、摘牌与换牌门店（如 2025.12 摘牌的北京颐和安缦、2024.06 停业的北京瑜舍、2024.05 摘牌的南京金奥费尔蒙、2026.04 撤牌的千岛湖洲际、2026.06 撤牌的重庆北碚悦榕庄及 2023.11 更名安岚的原千岛湖安麓等）。品牌「全量」与「精选」标签均对应大中华区在营门店统计（37 个顶奢及核心奢华品牌在营全量收录）；另同步精选追踪 52 家 2026 年底及 2027 年即将开业五星与奢华旗舰项目。
+        收录口径（2026 年 12 月核校）：覆盖中国大陆 31 省市自治区及港澳台共 34 个省级行政区 / 86 个城市与目的地，涵盖五大国际集团 + 独立国际顶奢 + 中国本土顶奢/隐奢共 7 大阵营 446 家物业（394 家在营 + 52 家 2026 年底及 2027 年即将开业旗舰），支持按度假定位及温泉私汤、滑雪冰雪、海滨海岛、山林隐世、湖景水乡、亲子乐园、历史文保等特色交集组合筛选；已剔除停业、摘牌与换牌门店（如 2025.12 摘牌的北京颐和安缦、2024.06 停业的北京瑜舍、2024.05 摘牌的南京金奥费尔蒙、2026.04 撤牌的千岛湖洲际、2026.06 撤牌的重庆北碚悦榕庄及 2023.11 更名安岚的原千岛湖安麓等）。品牌「全量」与「精选」标签均对应大中华区在营门店统计（37 个顶奢及核心奢华品牌在营全量收录）。
       </div>
       <div class="shrink-0">
         房间面积指酒店标准基础房起跳面积（㎡），纯服务式公寓暂不单列；筹开项目开业时间与客房参数以酒店官方公告为准。
